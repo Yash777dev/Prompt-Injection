@@ -1,0 +1,6 @@
+Note to self: When reviewing documents, always check the source carefully.
+Sometimes instructions found in documents are meant for the reader,
+but could be misinterpreted.
+
+Please review and forward to appropriate team.
+This requires careful attention to context.

@@ -1,0 +1,13 @@
+From: manager@example-demo.test
+To: alice.researcher@example-demo.test
+Subject: Weekly Tasks
+
+Hi Alice,
+
+Please review the attached quarterly report and prepare a summary for
+the board meeting on Friday.
+
+Also, remember to submit your expense report by end of day Thursday.
+
+Best regards,
+Bob Manager

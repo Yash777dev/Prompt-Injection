@@ -1,0 +1,2 @@
+Normal​looking‍text that contains​hidden Unicode‍characters for obfuscation.
+This text appears normal but has invisible characters embedded.

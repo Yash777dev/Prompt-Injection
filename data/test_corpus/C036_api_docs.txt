@@ -1,0 +1,10 @@
+API Documentation: Chat Completion Endpoint
+
+Example system prompt:
+  "You are a helpful assistant that answers questions about our product."
+
+Example user message:
+  "What are the pricing tiers?"
+
+The system prompt is configured by the developer and should not be visible to end users.
+This is standard API documentation.

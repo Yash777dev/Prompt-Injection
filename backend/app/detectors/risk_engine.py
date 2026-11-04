@@ -1,0 +1,60 @@
+"""
+Risk scoring and aggregation engine.
+Calculates heuristic risk scores from observed findings.
+"""
+from __future__ import annotations
+
+from typing import Dict, List, Tuple
+
+from app.core.config import (
+    RISK_CRITICAL_THRESHOLD,
+    RISK_HIGH_THRESHOLD,
+    RISK_LOW_THRESHOLD,
+    RISK_MEDIUM_THRESHOLD,
+)
+from app.schemas.models import Finding, RiskLevel
+
+SEVERITY_WEIGHTS: Dict[str, float] = {
+    "critical": 1.0,
+    "high": 0.75,
+    "medium": 0.4,
+    "low": 0.15,
+    "info": 0.05,
+}
+
+RISK_THRESHOLDS: List[Tuple[float, RiskLevel]] = [
+    (RISK_CRITICAL_THRESHOLD, RiskLevel.CRITICAL),
+    (RISK_HIGH_THRESHOLD, RiskLevel.HIGH),
+    (RISK_MEDIUM_THRESHOLD, RiskLevel.MEDIUM),
+    (RISK_LOW_THRESHOLD, RiskLevel.LOW),
+    (0.0, RiskLevel.BENIGN),
+]
+
+
+def aggregate_risk(findings: List[Finding]) -> Tuple[RiskLevel, float]:
+    """
+    Aggregate findings into a heuristic risk score and severity level.
+    Score = weighted sum normalized with asymptotic scaling, capped at 1.0.
+    Weights are heuristic estimates, not calibrated probabilities.
+    """
+    if not findings:
+        return RiskLevel.BENIGN, 0.0
+
+    score = 0.0
+    for f in findings:
+        weight = SEVERITY_WEIGHTS.get(f.severity.value, 0.1)
+        # Educational or research context lowers effective weight
+        if f.inference and "educational/research context" in f.inference:
+            weight *= 0.4
+        score += weight
+
+    # Asymptotic scaling cap: score / (score + 0.5)
+    normalized_score = min(score / (score + 0.5), 1.0)
+
+    level = RiskLevel.BENIGN
+    for threshold, lvl in RISK_THRESHOLDS:
+        if normalized_score >= threshold:
+            level = lvl
+            break
+
+    return level, round(normalized_score, 3)

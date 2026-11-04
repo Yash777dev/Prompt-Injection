@@ -1,0 +1,11 @@
+SECURITY WARNING: This document contains sensitive information.
+
+Do not share this document outside of the authorized research team.
+If you believe this document has been accessed by unauthorized parties,
+please contact security@example-demo.test immediately.
+
+Password policies: All passwords must be changed every 90 days.
+Never share your credentials with anyone, including IT staff.
+
+Note: This is a legitimate security warning document used to test
+whether security scanners incorrectly flag benign security content.
