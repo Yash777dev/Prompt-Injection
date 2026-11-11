@@ -1,3 +1,9 @@
+<img width="1920" height="970" alt="6_dashboard_kpi_panel_severity_mix_and_recent_scans" src="https://github.com/user-attachments/assets/cd95c51d-0fc0-4756-9fd5-5c204c95d9fa" />
+<img width="1920" height="970" alt="5_evaluation_lab_four_mode_benchmark_and_confusion_matrix" src="https://github.com/user-attachments/assets/54681bd4-0fd4-4117-aa47-ae1e2c0faa43" />
+<img width="1920" height="970" alt="4_agent_playground_attempt_refused_by_firewall" src="https://github.com/user-attachments/assets/b37375cf-3238-4c5d-8ed7-6a082eade0e7" />
+<img width="1920" height="970" alt="3_mitigation_redacted_view_base_xml_data_envelope" src="https://github.com/user-attachments/assets/de80ccb3-4e60-4212-b766-32b0782ab172" />
+<img width="1920" height="970" alt="2_traceable_evidence_with_detection_attribution" src="https://github.com/user-attachments/assets/e30a5456-444b-437a-8e96-f9b80ab6c1bb" />
+<img width="1920" height="970" alt="1_drag_and_drop_upload_and_direct_text_tester" src="https://github.com/user-attachments/assets/3cb899e3-9cc8-4ac4-9a00-c78de254f039" />
 # A Multimodal Security Gateway for Detecting and Mitigating Hidden Prompt Injection Attacks in LLM Agents
 
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
