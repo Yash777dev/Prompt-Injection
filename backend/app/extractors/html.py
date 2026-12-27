@@ -43,12 +43,12 @@ def extract_html(content: bytes) -> ExtractionResult:
     for tag in soup(["script", "style", "noscript"]):
         tag.decompose()
 
-    visible_text = soup.get_text(separator="\n", strip=True)
-
     # Inspect hidden elements before removing them
     hidden_elements: List[Dict[str, Any]] = []
+    hidden_tags: List[Any] = []
+    hidden_tag_ids: set = set()
 
-    for tag in soup.find_all(True):
+    for tag in list(soup.find_all(True)):
         style = tag.get("style", "") or ""
         style_lower = style.lower().replace(" ", "")
 
@@ -76,19 +76,35 @@ def extract_html(content: bytes) -> ExtractionResult:
             hidden_reasons.append("html-hidden-attribute")
             tag_hidden = True
 
-        if tag_hidden:
-            text_content = tag.get_text(separator=" ", strip=True)
-            if text_content:
-                hidden_elements.append(
-                    {
-                        "tag": tag.name,
-                        "text": text_content[:500],
-                        "reasons": hidden_reasons,
-                        "style": style[:200],
-                    }
-                )
+        if not tag_hidden:
+            continue
+
+        # Skip descendants of an already-detected hidden element to avoid
+        # duplicate hidden-element signals/findings for nested markup.
+        if any(id(parent) in hidden_tag_ids for parent in tag.parents):
+            continue
+
+        text_content = tag.get_text(separator=" ", strip=True)
+        if text_content:
+            hidden_elements.append(
+                {
+                    "tag": tag.name,
+                    "text": text_content[:500],
+                    "reasons": hidden_reasons,
+                    "style": style[:200],
+                }
+            )
+            hidden_tags.append(tag)
+            hidden_tag_ids.add(id(tag))
 
     comments = [str(c).strip() for c in soup.find_all(string=lambda t: isinstance(t, Comment))]
+
+    # Remove hidden elements so visible text does not duplicate concealed content.
+    # Hidden content remains analyzed through the formatting signals above.
+    for tag in hidden_tags:
+        tag.decompose()
+
+    visible_text = soup.get_text(separator="\n", strip=True)
 
     formatting_signals: Dict[str, Any] = {
         "hidden_elements": hidden_elements,

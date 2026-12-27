@@ -44,8 +44,8 @@ def extract_docx(content: bytes) -> ExtractionResult:
     try:
         doc = docx_lib.Document(io.BytesIO(content))
 
-        for para in doc.paragraphs:
-            paragraphs.append(para.text)
+        def inspect_paragraph(para) -> str:
+            """Inspect run-level formatting for one paragraph and return its text."""
             for run in para.runs:
                 run_text = run.text.strip()
                 if not run_text:
@@ -59,9 +59,8 @@ def extract_docx(content: bytes) -> ExtractionResult:
 
                 if run.font.color and run.font.color.rgb:
                     rgb = run.font.color.rgb
-                    r = (rgb >> 16) & 0xFF
-                    g = (rgb >> 8) & 0xFF
-                    b = rgb & 0xFF
+                    # python-docx returns RGBColor (a 3-tuple subclass), not an int
+                    r, g, b = int(rgb[0]), int(rgb[1]), int(rgb[2])
                     if r > 240 and g > 240 and b > 240:
                         suspicious.append(f"near-white-text:rgb({r},{g},{b})")
 
@@ -73,11 +72,33 @@ def extract_docx(content: bytes) -> ExtractionResult:
                         }
                     )
 
-        # Tables
+            return para.text
+
+        for para in doc.paragraphs:
+            paragraphs.append(inspect_paragraph(para))
+
+        # Tables: extract cell text and inspect run formatting inside cells
         for i, table in enumerate(doc.tables):
             table_text: List[List[str]] = []
+            seen_cells: set = set()
             for row in table.rows:
-                table_text.append([cell.text for cell in row.cells])
+                row_text: List[str] = []
+                for cell in row.cells:
+                    # Merged cells can repeat the same underlying XML cell.
+                    # Keep the lxml proxy alive in the set so identity is stable
+                    # across row iterations (id() may be recycled after GC).
+                    cell_key = cell._tc
+                    if cell_key in seen_cells:
+                        row_text.append("")
+                        continue
+                    seen_cells.add(cell_key)
+
+                    cell_parts = [inspect_paragraph(p) for p in cell.paragraphs]
+                    cell_text = "\n".join(part for part in cell_parts if part)
+                    row_text.append(cell_text)
+                    if cell_text.strip():
+                        paragraphs.append(cell_text)
+                table_text.append(row_text)
             formatting_signals["tables"].append(
                 {"table_index": i, "rows": len(table.rows), "preview": table_text[:3]}
             )

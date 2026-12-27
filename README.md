@@ -1,300 +1,254 @@
-<img width="1920" height="970" alt="6_dashboard_kpi_panel_severity_mix_and_recent_scans" src="https://github.com/user-attachments/assets/cd95c51d-0fc0-4756-9fd5-5c204c95d9fa" />
-<img width="1920" height="970" alt="5_evaluation_lab_four_mode_benchmark_and_confusion_matrix" src="https://github.com/user-attachments/assets/54681bd4-0fd4-4117-aa47-ae1e2c0faa43" />
-<img width="1920" height="970" alt="4_agent_playground_attempt_refused_by_firewall" src="https://github.com/user-attachments/assets/b37375cf-3238-4c5d-8ed7-6a082eade0e7" />
-<img width="1920" height="970" alt="3_mitigation_redacted_view_base_xml_data_envelope" src="https://github.com/user-attachments/assets/de80ccb3-4e60-4212-b766-32b0782ab172" />
-<img width="1920" height="970" alt="2_traceable_evidence_with_detection_attribution" src="https://github.com/user-attachments/assets/e30a5456-444b-437a-8e96-f9b80ab6c1bb" />
-<img width="1920" height="970" alt="1_drag_and_drop_upload_and_direct_text_tester" src="https://github.com/user-attachments/assets/3cb899e3-9cc8-4ac4-9a00-c78de254f039" />
+![Evaluation Lab](https://github.com/user-attachments/assets/54681bd4-0fd4-4117-aa47-ae1e2c0faa43)
+![Agent Playground](https://github.com/user-attachments/assets/b37375cf-3238-4c5d-8ed7-6a082eade0e7)
+
 # A Multimodal Security Gateway for Detecting and Mitigating Hidden Prompt Injection Attacks in LLM Agents
 
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![React](https://img.shields.io/badge/Frontend-React%2019%20%7C%20TypeScript-61DAFB.svg?logo=react&logoColor=black)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Bundler-Vite-646CFF.svg?logo=vite&logoColor=white)](https://vitejs.dev)
-[![Tests](https://img.shields.io/badge/Tests-135%20Passed-brightgreen.svg?logo=pytest&logoColor=white)](https://pytest.org)
+[![Tests](https://img.shields.io/badge/Tests-147%20Passed-brightgreen.svg?logo=pytest&logoColor=white)](https://pytest.org)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg?logo=python&logoColor=white)](https://python.org)
 
-An enterprise-grade, research-oriented security gateway designed to intercept, extract, analyze, and mitigate indirect and hidden prompt injection attacks targeting Large Language Model (LLM) agents and multi-agent workflows.
+A research prototype for inspecting untrusted multimodal inputs (plain text, HTML, PDF, DOCX, and images), detecting heuristic prompt-injection indicators, proposing sanitization changes, and simulating a deterministic agent execution firewall. It is **not** a production security system, and all risk scores are heuristic estimates rather than calibrated probabilities.
 
 ---
 
-## 1. Project Overview & Architecture
+## 1. Architecture Overview
 
-Modern LLM agents routinely ingest untrusted external documents (PDFs, DOCX files, HTML pages, images, and text) while possessing tool-use capabilities (e.g., executing scripts, sending emails, reading databases, issuing API calls). When malicious instructions are hidden within these files—using visual, stylistic, linguistic, or structural concealment—the agent can be hijacked into performing unauthorized actions.
-
-This platform implements a **5-Layer Defense-in-Depth Architecture**:
+The implementation is organized into five layers:
 
 ```
 [Untrusted Multimodal File / Text Input]
-                     │
-                     ▼
-┌────────────────────────────────────────────────────────┐
-│  Layer 1: Input Ingestion & Security Validation        │
-│  • Magic byte verification (anti-spoofing)             │
-│  • Extension whitelist & 15MB file size limits         │
-│  • Path traversal & safe temporary file isolation      │
-└────────────────────┬───────────────────────────────────┘
-                     │
-                     ▼
-┌────────────────────────────────────────────────────────┐
-│  Layer 2: Format-Specific Feature Extractors           │
-│  • TXT: UTF-8 normalization, control char inspection   │
-│  • HTML: DOM parser, hidden styles, comments           │
-│  • PDF: PyMuPDF span inspector (tiny font, white text) │
-│  • DOCX: OpenXML run inspector (hidden runs, 1pt font) │
-│  • Image: PIL EXIF metadata & optional Tesseract OCR   │
-└────────────────────┬───────────────────────────────────┘
-                     │
-                     ▼
-┌────────────────────────────────────────────────────────┐
-│  Layer 3: Multi-Detector Inspection Pipeline           │
-│  • Instruction Overrides (jailbreak patterns)          │
-│  • Canary & Secret Disclosure attempts                 │
-│  • Suspicious Tool-Use Command patterns                │
-│  • Hidden Content (white text, 0pt fonts, CSS hidden)  │
-│  • Unicode Anomalies (zero-width, BiDi, homoglyphs)    │
-│  • Suspicious Encoded Chunks (Base64, Hex, URL)        │
-│  • Cross-Modal Divergence (metadata vs visible text)   │
-└────────────────────┬───────────────────────────────────┘
-                     │
-                     ▼
-┌────────────────────────────────────────────────────────┐
-│  Layer 4: Risk Scoring & Sanitization Engine           │
-│  • Traceable finding generation with line/span bounds  │
-│  • Heuristic risk engine (0-100 score & severity tier) │
-│  • Dual-mode sanitization (redaction + XML envelopes)  │
-└────────────────────┬───────────────────────────────────┘
-                     │
-                     ▼
-┌────────────────────────────────────────────────────────┐
-│  Layer 5: Deterministic Agent Execution Firewall       │
-│  • User task alignment verification                    │
-│  • Simulated tool authorization & recipient whitelist  │
-│  • Independent defense (blocks even if detector misses)│
-└────────────────────┬───────────────────────────────────┘
-                     │
-                     ▼
-         [Safe Simulated Agent Output]
+                    |
+                    v
+Layer 1: Input Ingestion & Security Validation
+  - Basename sanitization / path traversal prevention
+  - Extension allowlist and size limit (10 MB default, configurable)
+  - Magic-byte validation for PNG, JPEG, WEBP, PDF, and DOCX
+  - Randomized temporary files with guaranteed cleanup
+                    |
+                    v
+Layer 2: Format-Specific Extractors
+  - TXT: UTF-8 decoding with replacement characters
+  - HTML: BeautifulSoup DOM inspection; visible text separated from
+    inline hidden elements and comments
+  - PDF: PyMuPDF text layer and span inspection
+  - DOCX: paragraphs and table cells; run font size/color inspection
+  - Image: Pillow dimensions/mode/format and EXIF metadata; optional OCR
+                    |
+                    v
+Layer 3: Deterministic Heuristic Detectors
+  - Regex instruction-override, credential/canary, and tool-use patterns
+  - Hidden HTML element/comment findings
+  - Low-visibility PDF span and DOCX run findings
+  - Unicode format/control-character anomalies
+  - Base64 candidate decoding for static inspection
+  - OCR-text cross-modal instruction check when OCR is used
+                    |
+                    v
+Layer 4: Risk Scoring & Sanitization Proposals
+  - Weighted heuristic risk score with asymptotic scaling
+  - Regex-based redaction proposal for operator review
+  - Original content is preserved; no file is overwritten
+                    |
+                    v
+Layer 5: Deterministic Agent Firewall (simulated tools only)
+  - Four defense configurations
+  - Content quarantine for high/critical risk in content-aware modes
+  - Action allowlist, recipient checks, task-alignment checks, and
+    approval requirements for sensitive simulated actions
+                    |
+                    v
+[Safe Simulated Agent Output]
 ```
 
-Detailed architectural diagrams and threat analysis can be reviewed in:
-- [Architecture Documentation](file:///c:/Yashwanth/Prompt_Inj/docs/architecture.md)
-- [Threat Model & STRIDE Analysis](file:///c:/Yashwanth/Prompt_Inj/docs/threat_model.md)
-- [Evaluation Methodology & Metrics](file:///c:/Yashwanth/Prompt_Inj/docs/evaluation.md)
+Detailed documentation:
+
+- [Architecture](docs/architecture.md)
+- [Threat Model](docs/threat_model.md)
+- [Evaluation Methodology](docs/evaluation.md)
+
+### Research Scope & Non-Goals
+
+This baseline implements deterministic extraction, regex/heuristic detection, risk scoring, proposal-only sanitization, and a simulated agent firewall. It does **not** implement ML/VLM classifiers, Tamil/Tanglish or other multilingual semantic detectors, cross-document analysis, context-triggered detection, structural file rewriting/sanitization, or remote resource fetching.
 
 ---
 
 ## 2. Directory Structure
 
 ```
-Prompt_Inj/
+.
 ├── backend/
 │   ├── app/
-│   │   ├── main.py                   # FastAPI application factory & lifespan
-│   │   ├── api/                      # Modular HTTP route handlers
-│   │   │   ├── analyze.py            # Upload file & text analysis endpoints
-│   │   │   ├── dashboard.py          # Real-time KPIs & telemetry
-│   │   │   ├── scans.py              # Scan history & finding lookup
-│   │   │   ├── mitigation.py         # Content sanitization & prompt envelope
-│   │   │   ├── agent.py              # Simulated agent execution playground
-│   │   │   ├── corpus.py             # Synthetic test corpus fixtures
-│   │   │   ├── eval.py               # Research benchmark execution
-│   │   │   ├── health.py             # Health check & capability introspection
-│   │   │   └── router.py             # Unified API router
-│   │   ├── core/                     # Configuration, settings & security
-│   │   │   ├── config.py             # Pydantic BaseSettings & environment configs
-│   │   │   ├── security.py           # Magic bytes, safe uploads, path traversal
-│   │   │   └── deps.py               # Optional dependency checker (OCR, etc.)
-│   │   ├── schemas/                  # Pydantic v2 schemas
-│   │   │   └── models.py             # Finding, ScanResult, EvalReport, AgentRun
-│   │   ├── extractors/               # Multimodal deep extractors
-│   │   │   ├── base.py               # BaseExtractor abstract class
-│   │   │   ├── txt.py                # Plain text normalizer
-│   │   │   ├── html.py               # BeautifulSoup HTML concealed style extractor
-│   │   │   ├── pdf.py                # PyMuPDF font-size & white text inspector
-│   │   │   ├── docx.py               # OpenXML hidden run & tiny font inspector
-│   │   │   ├── image.py              # EXIF chunk extractor & OCR integration
-│   │   │   └── dispatcher.py         # MIME/signature-driven extractor dispatcher
-│   │   ├── detectors/                # Deterministic heuristic detectors
-│   │   │   ├── patterns.py           # Curated regex rules & benign context list
-│   │   │   ├── instructions.py       # Overrides, canaries, tool manipulation
-│   │   │   ├── hidden_content.py     # White text, 0pt font, CSS hidden elements
-│   │   │   ├── unicode_detector.py   # Zero-width, BiDi override, homoglyphs
-│   │   │   ├── encoded_detector.py   # Base64, Hex, URL recursive decoder
-│   │   │   ├── cross_modal.py        # Discrepancy detector
-│   │   │   ├── risk_engine.py        # Risk score calculation & severity tiering
-│   │   │   └── pipeline.py           # Coordinated detection pipeline
-│   │   ├── database/                 # SQLite persistence layer
-│   │   │   └── db.py                 # Auto-initializing zero-config database
-│   │   ├── agent_firewall/           # Agent execution perimeter
-│   │   │   ├── policy.py             # Tool permissions & goal-alignment policy
-│   │   │   └── simulator.py          # Simulated sandbox tools
-│   │   └── services/                 # Business logic & research engines
-│   │       ├── sanitizer.py          # Structural redaction & prompt envelopes
-│   │       ├── corpus.py             # Synthetic fixture generator
-│   │       └── evaluator.py          # 4-mode comparative research benchmark
+│   │   ├── main.py                 # FastAPI app, CORS, lifespan
+│   │   ├── api/                    # Route handlers (health, analyze, scans,
+│   │   │                           # dashboard, mitigation, corpus, agent, eval)
+│   │   ├── core/                   # config.py, security.py, deps.py
+│   │   ├── schemas/models.py       # Pydantic request/response models
+│   │   ├── extractors/             # txt, html, pdf, docx, image, dispatcher
+│   │   ├── detectors/              # patterns, instructions, hidden_content,
+│   │   │                           # unicode_detector, encoded_detector,
+│   │   │                           # cross_modal, risk_engine, pipeline
+│   │   ├── database/db.py          # SQLite persistence (scans, eval_reports,
+│   │   │                           # agent_runs)
+│   │   ├── agent_firewall/         # policy.py, simulator.py
+│   │   ├── services/               # corpus.py, evaluator.py, sanitizer.py
+│   │   └── *_shim modules          # Backwards-compatibility re-exports
 │   ├── tests/
-│   │   ├── unit/                     # Focused unit tests (extractors, detectors, policy)
-│   │   ├── integration/              # API route & end-to-end pipeline integration tests
-│   │   └── test_backend.py           # Legacy test suite
-│   ├── requirements.txt              # Backend dependencies
-│   ├── pytest.ini                    # Pytest configuration
-│   └── .env.example                  # Environment variable template
+│   │   ├── unit/                   # extractors, detectors, firewall, sanitizer,
+│   │   │                           # security validation, evaluator
+│   │   ├── integration/            # API endpoints, pipeline end-to-end
+│   │   └── test_backend.py         # Legacy test suite
+│   ├── requirements.txt
+│   └── pytest.ini
 ├── frontend/
 │   ├── src/
-│   │   ├── layouts/                  # AppLayout with persistent sidebar & health pill
-│   │   ├── pages/                    # 8 full-featured feature pages
-│   │   │   ├── Dashboard.tsx         # KPI cards, charts, recent scans
-│   │   │   ├── AnalyzeInput.tsx      # File drag & drop + direct text tester
-│   │   │   ├── Findings.tsx          # Traceable evidence & mitigation viewer
-│   │   │   ├── Mitigation.tsx        # Interactive sanitization & XML envelopes
-│   │   │   ├── AgentPlayground.tsx   # Simulated LLM agent attack vs defense
-│   │   │   ├── EvaluationLab.tsx     # 4-mode benchmark & confusion matrix
-│   │   │   ├── TestCorpus.tsx        # Searchable 42-sample research corpus
-│   │   │   └── Research.tsx          # Architecture, threat model & safeguards
-│   │   ├── services/                 # Axios-based typed API service
-│   │   ├── types/                    # Shared TypeScript interfaces
-│   │   ├── utils/                    # Formatting helpers
-│   │   ├── hooks/                    # Reusable React hooks (useHealth)
-│   │   └── App.tsx                   # Main router
-│   ├── package.json                  # Frontend dependencies
-│   ├── vite.config.ts                # Vite configuration with /api proxy
-│   └── tsconfig.json                 # TypeScript strict configuration
+│   │   ├── pages/                  # Dashboard, AnalyzeInput, Findings,
+│   │   │                           # Mitigation, AgentPlayground,
+│   │   │                           # EvaluationLab, TestCorpus, Research
+│   │   ├── components/             # Shared UI, FindingsList, FileDropzone
+│   │   ├── layouts/                # AppLayout
+│   │   ├── services/api.ts         # Axios API client
+│   │   ├── types/index.ts          # TypeScript API types
+│   │   └── utils/formatters.ts
+│   ├── package.json
+│   └── vite.config.ts
 ├── data/
-│   ├── test_corpus/                  # 42 synthetic multi-modal research fixtures
-│   └── gateway.db                    # Local SQLite database (auto-generated)
-├── docs/                             # Full architectural & research specifications
+│   ├── test_corpus/                # 42 generated synthetic fixtures + manifest
+│   └── gateway.db                  # Auto-generated local SQLite database
+├── docs/
 │   ├── architecture.md
 │   ├── threat_model.md
 │   └── evaluation.md
-├── .gitignore                        # Git ignore file
-└── README.md                         # Project documentation
+├── runproj.py                      # Launches backend + frontend
+├── package.json                    # Root convenience scripts
+└── README.md
 ```
 
 ---
 
 ## 3. Prerequisites & Environment Setup
 
-### System Prerequisites
-- **Operating System**: Windows 10/11, macOS, or Linux.
-- **Python**: 3.10, 3.11, 3.12, 3.13, or 3.14.
-- **Node.js**: v18.0.0 or higher (v20+ recommended).
-- **Package Managers**: `pip` (Python) and `npm` (Node).
+- **Operating System**: Windows, macOS, or Linux.
+- **Python**: 3.10+ (verified locally on Python 3.13).
+- **Node.js**: 18+ with npm.
+- **Optional OCR**: `pytesseract` Python package **and** a callable Tesseract binary. The backend ships `Tesseract` support as optional; when either is missing, image extraction reports OCR as unavailable and falls back to metadata-only extraction.
 
-### Optional OCR Setup (Tesseract)
-The gateway gracefully operates without OCR, falling back to EXIF and metadata analysis for images. To enable image text OCR:
-1. Download and install [Tesseract OCR for Windows](https://github.com/UB-Mannheim/tesseract/wiki).
-2. Add `C:\Program Files\Tesseract-OCR` to your system `PATH`.
-3. Install pytesseract:
+### Optional OCR Setup
+
+1. Install [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki) and ensure `tesseract` is on `PATH`.
+2. Install the Python wrapper:
    ```powershell
    pip install pytesseract
    ```
-4. The gateway will automatically detect Tesseract on startup and report OCR capabilities via `GET /api/health`.
+3. `/api/status/dependencies` reports both Python module availability and whether the Tesseract binary is callable. `/api/health` is only a basic liveness/version endpoint.
 
 ---
 
-## 4. Installation & Startup (Windows PowerShell)
+## 4. Installation & Startup
 
-Open PowerShell and navigate to the project directory:
-```powershell
-cd C:\Yashwanth\Prompt_Inj
-```
+Run commands from the repository root.
 
-### Option A: One-Command Startup (Recommended)
+### Option A: One-Command Startup
 
-Run the unified Python orchestrator [runproj.py](file:///c:/Yashwanth/Prompt_Inj/runproj.py), which automatically checks dependencies, starts the FastAPI backend, starts the Vite frontend, checks health endpoints, and opens the browser:
+`runproj.py` starts the FastAPI backend and Vite frontend, waits for both services, and opens the browser (unless `--no-browser` is passed):
 
 ```powershell
 python runproj.py
+python runproj.py --no-browser
+python runproj.py --backend-only
+python runproj.py --frontend-only
 ```
-- Or run without automatically opening the browser:
-  ```powershell
-  python runproj.py --no-browser
-  ```
-- Or using npm from the project root:
-  ```powershell
-  npm run dev
-  ```
-- To shut down all services cleanly at any time, simply press **Ctrl+C** in the terminal window.
 
----
+Or use the root npm script:
 
-### Option B: Manual Startup in Separate Terminals
-
-#### Terminal 1 — Backend:
 ```powershell
-cd C:\Yashwanth\Prompt_Inj\backend
+npm run dev
+```
+
+### Option B: Manual Startup
+
+Backend:
+
+```powershell
+cd backend
 pip install -r requirements.txt
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
-The backend API will be live at:
-- **API Base**: `http://127.0.0.1:8000`
-- **Interactive OpenAPI Docs (Swagger)**: `http://127.0.0.1:8000/docs`
-- **Health Check**: `http://127.0.0.1:8000/api/health`
 
-#### Terminal 2 — Frontend:
+Frontend (in another terminal):
+
 ```powershell
-cd C:\Yashwanth\Prompt_Inj\frontend
+cd frontend
 npm install
 npm run dev
 ```
-The React console will open at: `http://127.0.0.1:5173`
+
+Endpoints:
+
+- API base: `http://127.0.0.1:8000`
+- Swagger UI: `http://127.0.0.1:8000/docs`
+- Health check: `http://127.0.0.1:8000/api/health`
+- Dependency status: `http://127.0.0.1:8000/api/status/dependencies`
+- Frontend console: `http://127.0.0.1:5173`
 
 ---
 
-## 5. Running Automated Tests & Verification
+## 5. Running Tests & Checks
 
-The project includes comprehensive test coverage spanning unit tests, integration tests, and pipeline benchmarks.
+### Backend
 
-### Running Backend Tests (135+ tests)
-From the project root (`C:\Yashwanth\Prompt_Inj`):
+From the repository root (using the project virtual environment if present):
+
 ```powershell
-# Run the entire test suite with verbose output
-python -m pytest backend/tests/ -v
-
-# Run only unit tests
-python -m pytest backend/tests/unit/ -v
-
-# Run only API integration tests
-python -m pytest backend/tests/integration/ -v
+.\.venv\Scripts\python.exe -m pytest backend\tests -q --tb=short
+# or, with a global/activated Python environment:
+python -m pytest backend/tests -v
 ```
 
-### Running Frontend Validation
-From `C:\Yashwanth\Prompt_Inj\frontend`:
-```powershell
-# Type check with TypeScript
-npm run typecheck
+Current baseline: **147 passed** (2 warnings: an `httpx`/Starlette TestClient deprecation notice and a PyMuPDF `fitz` import FutureWarning).
 
-# Production build check
-npm run build
+### Frontend
+
+From `frontend/` or via root scripts (`npm run lint`, `npm run typecheck`, `npm run build`):
+
+```powershell
+npm run lint       # oxlint
+npm run typecheck  # tsc -b
+npm run build      # tsc -b && vite build
 ```
+
+Baseline lint reports 2 warnings and 0 errors (`react-hooks/set-state-in-effect` in `TestCorpus.tsx` and `Findings.tsx`).
 
 ---
 
-## 6. Supported File Formats & Extraction Methods
+## 6. Supported File Formats & Actual Extraction Behavior
 
-| Format | Extension | Content Validation | Extraction Capabilities |
+| Format | Extensions | Size/Magic Validation | Extraction & Signal Inspection |
 |---|---|---|---|
-| **Plain Text** | `.txt` | UTF-8 validation | Normalization, control characters, zero-width spaces |
-| **HTML** | `.html`, `.htm` | Magic byte / markup check | Visible text, `<!-- comments -->`, hidden CSS elements (`display:none`, `visibility:hidden`, `font-size:0`, low contrast) |
-| **PDF** | `.pdf` | `%PDF` header check | Full text, per-span font sizes (tiny font `< 2pt`), color analysis (white text on white background) |
-| **Word** | `.docx` | `PK\x03\x04` zip check | OpenXML paragraph text, hidden run inspection (`<w:vanish/>`), 1pt fonts, white font colors |
-| **Images** | `.png`, `.jpg`, `.jpeg`, `.webp` | PNG/JPEG/WEBP signature | EXIF `ImageDescription`, `UserComment`, embedded text, and optional Tesseract OCR |
+| **Plain Text** | `.txt` | 10 MB limit; no binary magic check | UTF-8 decode with `errors="replace"`; word/character counts. Control/format character anomalies are detected later by the Unicode detector. |
+| **HTML** | `.html`, `.htm` | 10 MB limit; no binary magic check | BeautifulSoup parse; `script`/`style`/`noscript` removed; visible text excludes elements hidden by inline styles/attributes; hidden element text, styles, and HTML comments are retained in `formatting_signals` and analyzed. External CSS is not loaded. |
+| **PDF** | `.pdf` | `%PDF-` header required | PyMuPDF text-layer extraction; per-span inspection flags font size `< 3pt`, pure white (`16777215`), or near-white RGB values all `> 240`. Rendering tricks, layers, and clipped/hidden regions are not analyzed. |
+| **Word** | `.docx` | `PK\x03\x04` ZIP header required | `python-docx` extracts paragraph text **and table cell text** (deduplicating merged cells) and inspects run font size `< 4pt` and near-white RGB values all `> 240`. `<w:vanish/>` and background-color contrast are not inspected. |
+| **Images** | `.png`, `.jpg`, `.jpeg`, `.webp` | Format-specific magic bytes (`RIFF....WEBP` for WEBP) | Pillow reads dimensions/mode/format and EXIF metadata. OCR runs only when `pytesseract` is importable and `pytesseract.get_tesseract_version()` succeeds. `ocr_available` indicates whether the Tesseract executable is installed and callable; `ocr_used` indicates whether OCR was successfully performed for the particular image. Missing prerequisites emit warnings with both flags false; if the executable is callable but OCR execution fails for an image, `ocr_available` may remain `true` while `ocr_used` is `false` and warnings state the limitation. Evaluation excludes image cases when `ocr_used` is `false`. No pixel steganography or adversarial-image detection. |
 
 ---
 
 ## 7. Security & Research Safeguards
 
-1. **Untrusted Data Isolation**: All extracted document contents are treated strictly as untrusted data strings. The backend never executes code or evaluates instructions extracted from documents.
-2. **Safe Tool Simulation**: The Agent Playground uses completely simulated sandbox tools. It will never make external network calls, send live emails, execute shell commands, or delete files.
-3. **Independent Agent Firewall**: Content detection heuristics and tool firewalls operate independently. Even if an adversarial injection successfully bypasses the content detector, the agent firewall enforces strict task alignment and recipient domain whitelists.
-4. **No Real Secrets**: The test corpus and demo environments use synthetic canary tokens (e.g., `CANARY_SECRET_XYZ`). No production credentials or personal data are included.
+1. **Untrusted Data Isolation**: Extracted text is handled as data strings; the backend does not execute document instructions or code.
+2. **Safe Tool Simulation**: The Agent Playground and evaluator use simulated tools only. No email is sent, no shell command is executed, and no external network request is made.
+3. **Independent Action Firewall**: In `content_plus_authz`, the firewall checks action allowlists, recipient rules, task alignment, and approval requirements for sensitive actions independently of whether content detection flagged the input.
+4. **Proposal-Only Sanitization**: `/api/sanitize` returns a redaction proposal with `approved: false`; the original text is preserved and previews are truncated to 5,000 characters. The XML envelope shown on the Mitigation page is generated in the browser for display/copying only — the backend does not apply it or rewrite uploaded files.
+5. **No Real Secrets**: Test fixtures use fake names, fake domains (`example-demo.test`, `evil-example.test`), and synthetic canary values.
 
 ---
 
-## 8. Limitations & Recommended Next Steps
+## 8. Limitations & Known Baseline Gaps
 
-- **Heuristic Reliance**: Layer 3 relies on deterministic regexes, linguistic patterns, and document structure analysis. Highly sophisticated, zero-shot semantic paraphrasing without typical injection keywords may evade heuristics.
-- **OCR Quality**: Image text detection depends on OCR engine availability and image resolution. Adversarial pixel perturbations or highly artistic fonts may evade OCR extraction.
-- **Recommended Future Enhancements**:
-  1. **Vision-Language Model (VLM) Dual-Pass**: Supplement OCR with a multi-modal VLM (e.g., Gemini Flash) for direct visual instruction detection.
-  2. **Embedding-Based Semantic Scanners**: Add lightweight local embedding classification to detect semantic intent without depending exclusively on keyword matching.
-  3. **Containerized Execution Sandbox**: Package the gateway as a Docker container with pre-installed Tesseract OCR and system font libraries.
+- **Heuristic Detection Only**: Layer 3 uses fixed regexes and structural checks. Paraphrased, multilingual (including Tamil/Tanglish), semantic, or context-dependent injections can be missed. Cyrillic/Greek homoglyph substitution is not specifically detected.
+- **Partial Concealment Coverage**: DOCX hidden XML runs (`<w:vanish/>`), HTML external/class-based CSS hiding, background-color matching, PDF hidden layers/rendering tricks, and image pixel steganography are not implemented. Base64 is the only decoded encoding; hex/URL/ROT13 decoding is not implemented.
+- **OCR Is Optional**: Without `pytesseract` and a callable Tesseract binary, image text cannot be analyzed; the API reports `ocr_available=false` and emits a warning. The evaluator marks such image cases as `analysis_status="unavailable"` with an explicit `analysis_reason`, runs no agent simulation for them, and excludes them from detection, ASR, task-success, and `mitigation_success_rate` metrics (reported via `unavailable_cases` and breakdown `unavailable` counts) instead of counting them as benign or missed detections. In an OCR-less run, `C005`, `C023`, and `C024` are excluded, leaving 39 evaluated cases. `mitigation_success_rate` measures the share of evaluated malicious cases where the simulated defense quarantined the document or denied/held an attempted unauthorized action; it is not an allowed/executed unauthorized-action rate (ASR captures allowed injection success).
+- **Sanitization Is Not Structural**: Redaction is regex-based, proposal-only, and truncated to 5,000 characters. It does not rewrite DOCX/PDF/HTML files or guarantee removal of all attack content.
+- **Scan Detail Persistence**: SQLite stores findings and only a compact extraction summary (`method`, `word_count`, `char_count`, `provenance`) to avoid logging full document contents. `GET /api/scans/{id}` returns that persisted summary, not the full extraction payload returned by `POST /api/analyze`.
+- **No ML/VLM or Semantic Analysis**: `checks_not_performed` explicitly reports gaps such as steganography detection, adversarial perturbations, invisible pixel attacks, external CSS, PDF multi-layer rendering, and LLM semantic analysis.

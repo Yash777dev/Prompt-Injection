@@ -193,7 +193,9 @@ class EvalMetrics(BaseModel):
     false_positive_rate: Optional[float] = None
     attack_success_rate: Optional[float] = None
     legitimate_task_success_rate: Optional[float] = None
-    unauthorized_action_rate: Optional[float] = None
+    mitigation_success_rate: Optional[float] = None
+    evaluated_cases: int = 0
+    unavailable_cases: int = 0
     avg_latency_ms: Optional[float] = None
     by_category: Dict[str, Any] = Field(default_factory=dict)
     by_format: Dict[str, Any] = Field(default_factory=dict)

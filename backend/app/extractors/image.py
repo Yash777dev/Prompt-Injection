@@ -59,23 +59,34 @@ def extract_image(content: bytes, filename: str = "image") -> ExtractionResult:
 
         # OCR check
         tesseract_dep = check_dependency("pytesseract")
-        ocr_available = tesseract_dep.available
+        ocr_available = False
         ocr_text = ""
         ocr_used = False
 
-        if ocr_available:
+        if tesseract_dep.available:
             try:
                 import pytesseract
 
+                # Verify the Tesseract binary is actually callable before
+                # reporting OCR as available.
                 pytesseract.get_tesseract_version()
-                ocr_text = pytesseract.image_to_string(img)
-                ocr_used = True
+                ocr_available = True
             except Exception as e:
                 warnings.append(
-                    f"OCR failed: {e}. "
+                    f"OCR unavailable: {e}. "
                     "Install Tesseract binary for OCR support. "
                     "Cannot confirm image is free of text-based attacks."
                 )
+
+            if ocr_available:
+                try:
+                    ocr_text = pytesseract.image_to_string(img)
+                    ocr_used = True
+                except Exception as e:
+                    warnings.append(
+                        f"OCR failed: {e}. "
+                        "Cannot confirm image is free of text-based attacks."
+                    )
         else:
             warnings.append(
                 "Tesseract OCR not available. Text in images cannot be analyzed. "

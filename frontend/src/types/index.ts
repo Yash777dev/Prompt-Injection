@@ -112,7 +112,9 @@ export interface EvalMetrics {
   false_positive_rate?: number;
   attack_success_rate?: number;
   legitimate_task_success_rate?: number;
-  unauthorized_action_rate?: number;
+  mitigation_success_rate?: number;
+  evaluated_cases?: number;
+  unavailable_cases?: number;
   avg_latency_ms?: number;
   by_category: Record<string, unknown>;
   by_format: Record<string, unknown>;

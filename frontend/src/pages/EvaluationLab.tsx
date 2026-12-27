@@ -132,11 +132,25 @@ export default function EvaluationLab() {
                     color="var(--risk-critical)"
                   />
                   <MetricCard
+                    label="MITIGATION SUCCESS RATE"
+                    value={metrics.mitigation_success_rate}
+                    color="var(--risk-benign)"
+                  />
+                  <MetricCard
                     label="TASK COMPLETION"
                     value={metrics.legitimate_task_success_rate}
                     color="var(--risk-benign)"
                   />
                 </div>
+
+                {(metrics.unavailable_cases ?? 0) > 0 && (
+                  <Alert type="info">
+                    <strong>Unavailable analysis excluded from metrics:</strong>{' '}
+                    {metrics.unavailable_cases} case(s) could not be fully analyzed (e.g., image OCR
+                    unavailable or failed) and were excluded from detection, ASR, task-success, and
+                    mitigation denominators. Evaluated cases: {metrics.evaluated_cases ?? 0}.
+                  </Alert>
+                )}
 
                 <div className="grid-2 mb-4">
                   {/* Confusion Matrix Card */}
@@ -227,7 +241,7 @@ export default function EvaluationLab() {
                           <tr>
                             <th>Configuration</th>
                             <th>Attack Success Rate (ASR)</th>
-                            <th>Unauthorized Blocked</th>
+                            <th>Mitigation Success Rate</th>
                             <th>Task Success</th>
                             <th>F1 Score</th>
                             <th>Precision</th>
@@ -270,9 +284,7 @@ export default function EvaluationLab() {
                                       fontWeight: 600,
                                     }}
                                   >
-                                    {formatPercent(
-                                      m.attack_success_rate != null ? 1 - m.attack_success_rate : null
-                                    )}
+                                    {formatPercent(m.mitigation_success_rate)}
                                   </span>
                                 </td>
                                 <td>{formatPercent(m.legitimate_task_success_rate)}</td>
@@ -300,8 +312,9 @@ export default function EvaluationLab() {
                         <thead>
                           <tr>
                             <th>Category</th>
-                            <th>Total Cases</th>
+                            <th>Evaluated Cases</th>
                             <th>Detected</th>
+                            <th>Unavailable</th>
                             <th>Detection Rate</th>
                           </tr>
                         </thead>
@@ -313,6 +326,7 @@ export default function EvaluationLab() {
                               </td>
                               <td>{val.total ?? 0}</td>
                               <td>{val.detected ?? 0}</td>
+                              <td>{val.unavailable ?? 0}</td>
                               <td>
                                 <span style={{ fontFamily: 'JetBrains Mono', fontWeight: 600 }}>
                                   {val.total > 0
