@@ -1459,3 +1459,206 @@ label {
 
 .w-full { width: 100%; }
 .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ─── Motion & Animation System (GPU-accelerated, accessible) ─────────────────── */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scalePopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes radarSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  70% { transform: scale(1.18); opacity: 0; }
+  100% { transform: scale(1.18); opacity: 0; }
+}
+
+@keyframes scanBeam {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes barGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.animate-fade-in {
+  animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-pop-in {
+  animation: scalePopIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-float {
+  animation: floatSlow 4.8s ease-in-out infinite;
+}
+
+.anim-radar-spin {
+  transform-origin: center;
+  animation: radarSpin 8s linear infinite;
+}
+
+.anim-pulse-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.anim-pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  animation: pulseRing 2s ease-out infinite;
+}
+
+.stagger-1 { animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both; }
+.stagger-2 { animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.10s both; }
+.stagger-3 { animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both; }
+.stagger-4 { animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both; }
+.stagger-5 { animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
+.stagger-6 { animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both; }
+
+/* Tactile Neo-Brutalist Micro-Interactions */
+.btn:active:not(:disabled) {
+  transform: translateY(2px) !important;
+  box-shadow: 0 1px 0 #191A23 !important;
+}
+
+.partner-item {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.partner-item:hover {
+  transform: translateY(-2px);
+  background: var(--accent-lime);
+  box-shadow: 0 4px 0 #191A23;
+}
+
+.risk-score-fill {
+  transform-origin: left;
+  animation: barGrow 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Scanning Pipeline Stepper */
+.scan-pipeline-bar {
+  height: 6px;
+  border-radius: 999px;
+  border: 1px solid #191A23;
+  background: linear-gradient(90deg, #F3F3F3 25%, #B9FF66 50%, #F3F3F3 75%);
+  background-size: 200% 100%;
+  animation: scanBeam 1.6s linear infinite;
+}
+
+.pipeline-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid #191A23;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #FFFFFF;
+  transition: all 0.25s ease;
+}
+
+.pipeline-step-pill.active {
+  background: #B9FF66;
+  box-shadow: 0 2px 0 #191A23;
+  transform: translateY(-1px);
+}
+
+.pipeline-step-pill.done {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+/* Tab Switcher Bar */
+.tab-bar {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 var(--border);
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tab-btn:hover {
+  background: #FFFFFF;
+  color: var(--text-primary);
+}
+
+.tab-btn.active {
+  background: var(--accent-lime);
+  color: #191A23;
+  border-color: #191A23;
+  box-shadow: 0 2px 0 #191A23;
+}
+
+/* Live KPI row hover lift */
+.kpi-card-anim {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+}
+
+.kpi-card-anim:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 7px 0 #191A23 !important;
+}
+
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

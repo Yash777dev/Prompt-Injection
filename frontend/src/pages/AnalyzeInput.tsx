@@ -544,20 +544,22 @@ export default function AnalyzeInput() {
 
   return (
     <div>
-      <div className="page-header">
+      <div className="page-header animate-fade-in">
         <h2>Analyze Input (Unified Testing Hub)</h2>
         <p>Upload 1 or multiple files — runs Baseline, Multilingual/OCR, Cross-Document, and Context-Trigger checks together</p>
       </div>
       <div className="page-body">
-        <Alert type="warning">
-          Every uploaded file is treated as untrusted data and analyzed passively (never executed).
-          Drop <strong>1 file</strong> for full single-document + multilingual/OCR + trigger analysis, or drop
-          <strong> 2–20 files</strong> together to also run <strong>Cross-Document Fragment Correlation</strong>.
-          You can even drop a <code>context_*.json</code> file alongside documents to apply Feature 3 context automatically.
-        </Alert>
+        <div className="stagger-1">
+          <Alert type="warning">
+            Every uploaded file is treated as untrusted data and analyzed passively (never executed).
+            Drop <strong>1 file</strong> for full single-document + multilingual/OCR + trigger analysis, or drop
+            <strong> 2–20 files</strong> together to also run <strong>Cross-Document Fragment Correlation</strong>.
+            You can even drop a <code>context_*.json</code> file alongside documents to apply Feature 3 context automatically.
+          </Alert>
+        </div>
 
         {/* Dual Unified Input */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(440px, 1fr))', gap: 20, marginBottom: 20 }}>
+        <div className="stagger-2" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(440px, 1fr))', gap: 20, marginBottom: 20 }}>
           <div className="card" style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
             <div className="card-title">
               <Upload size={18} />
@@ -734,7 +736,24 @@ export default function AnalyzeInput() {
           </div>
         </div>
 
-        {loading && <LoadingCenter label="Running all detectors (baseline, multilingual, OCR, cross-doc, triggers)..." />}
+        {loading && (
+          <div className="card mb-4 animate-fade-in">
+            <div className="flex-between mb-2" style={{ flexWrap: 'wrap', gap: 8 }}>
+              <strong style={{ fontSize: 14 }}>Scanning Pipeline Running...</strong>
+              <span className="tag" style={{ background: '#B9FF66' }}>Passive Analysis</span>
+            </div>
+            <div className="scan-pipeline-bar mb-3" />
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
+              <span className="pipeline-step-pill done">1. Extract &amp; Hidden Layers</span>
+              <span className="pipeline-step-pill active">2. Multilingual / OCR</span>
+              <span className="pipeline-step-pill active">3. Semantic Classifier</span>
+              <span className="pipeline-step-pill active">4. Cross-Doc Graph</span>
+              <span className="pipeline-step-pill active">5. Context Triggers</span>
+              <span className="pipeline-step-pill">6. Risk &amp; Policy</span>
+            </div>
+            <LoadingCenter label="Running all detectors (baseline, multilingual, OCR, cross-doc, triggers)..." />
+          </div>
+        )}
         {error && <Alert type="danger">{error}</Alert>}
 
         {singleResult && (

@@ -15,6 +15,16 @@ import {
   SectionHeader,
 } from '../components/UI';
 import { Play, FileSpreadsheet, FileCode, BarChart3, Download, FlaskConical } from 'lucide-react';
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  CartesianGrid,
+  Legend,
+} from 'recharts';
 import { formatPercent } from '../utils/formatters';
 
 const CONFIG_LABELS: Record<string, string> = {
@@ -74,10 +84,10 @@ export default function EvaluationLab() {
 
   return (
     <div>
-      <div className="page-header flex-between" style={{ flexWrap: 'wrap', gap: 12 }}>
+      <div className="page-header flex-between animate-fade-in" style={{ flexWrap: 'wrap', gap: 12 }}>
         <div>
           <h2>Evaluation Lab</h2>
-          <p>Reproducible benchmarks for Baseline (42 cases), Multilingual, Cross-Document, Context Triggers & Ablations</p>
+          <p>Reproducible benchmarks for Baseline (42 cases), Multilingual, Cross-Document, Context Triggers &amp; Ablations</p>
         </div>
         <div className="flex gap-2" style={{ flexWrap: 'wrap' }}>
           <button className="btn btn-primary" onClick={runBenchmark} disabled={loading}>
@@ -87,74 +97,104 @@ export default function EvaluationLab() {
       </div>
 
       <div className="page-body">
-        <Alert type="warning">
-          <strong>Synthetic Research Datasets:</strong> All metrics reflect deterministic synthetic fixtures.
-          Unavailable cases (e.g., images when Tesseract OCR is missing) are excluded from detection and mitigation
-          denominators and reported explicitly. Tamil/Tanglish items are flagged pending native-speaker review.
-        </Alert>
+        <div className="stagger-1">
+          <Alert type="warning">
+            <strong>Synthetic Research Datasets:</strong> All metrics reflect deterministic synthetic fixtures.
+            Unavailable cases (e.g., images when Tesseract OCR is missing) are excluded from detection and mitigation
+            denominators and reported explicitly. Tamil/Tanglish items are flagged pending native-speaker review.
+          </Alert>
+        </div>
 
         {/* Research Suite Buttons */}
-        <div className="card mb-4">
+        <div className="card mb-4 stagger-2">
           <div className="card-title mb-2">
             <FlaskConical size={18} />
             <span>Research Contribution Benchmarks</span>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button className="btn btn-secondary btn-sm" onClick={() => runResearchSuite('multilingual')} disabled={loading}>
+            <button className={`btn btn-sm ${suiteResult?.name === 'multilingual' ? 'btn-accent' : 'btn-secondary'}`} onClick={() => runResearchSuite('multilingual')} disabled={loading}>
               Feature 1: Multilingual (Test)
             </button>
-            <button className="btn btn-secondary btn-sm" onClick={() => runResearchSuite('cross_doc')} disabled={loading}>
+            <button className={`btn btn-sm ${suiteResult?.name === 'cross_doc' ? 'btn-accent' : 'btn-secondary'}`} onClick={() => runResearchSuite('cross_doc')} disabled={loading}>
               Feature 2: Cross-Document
             </button>
-            <button className="btn btn-secondary btn-sm" onClick={() => runResearchSuite('triggers')} disabled={loading}>
+            <button className={`btn btn-sm ${suiteResult?.name === 'triggers' ? 'btn-accent' : 'btn-secondary'}`} onClick={() => runResearchSuite('triggers')} disabled={loading}>
               Feature 3: Context Triggers
             </button>
-            <button className="btn btn-secondary btn-sm" onClick={() => runResearchSuite('ablation')} disabled={loading}>
+            <button className={`btn btn-sm ${suiteResult?.name === 'ablation' ? 'btn-accent' : 'btn-secondary'}`} onClick={() => runResearchSuite('ablation')} disabled={loading}>
               Ablation Study (Rules vs Semantic vs Hybrid)
             </button>
           </div>
         </div>
 
         {error && <Alert type="danger">{error}</Alert>}
-        {loading && <LoadingCenter label="Executing evaluation suite..." />}
+        {loading && (
+          <div className="card mb-4 animate-fade-in">
+            <div className="scan-pipeline-bar mb-3" />
+            <LoadingCenter label="Executing evaluation suite..." />
+          </div>
+        )}
 
         {suiteResult && !loading && (
-          <div className="card mb-4 animate-fade-in">
+          <div className="card mb-4 animate-pop-in">
             <SectionHeader
               title={`Research Suite Result: ${suiteResult.name.toUpperCase()}`}
               subtitle={suiteResult.data.notes || 'Reproducible local benchmark output'}
             />
             {suiteResult.name === 'ablation' && suiteResult.data.ablations ? (
-              <div className="table-wrapper">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Detector Mode</th>
-                      <th>Evaluated</th>
-                      <th>Unavailable</th>
-                      <th>Precision</th>
-                      <th>Recall</th>
-                      <th>F1</th>
-                      <th>PR-AUC</th>
-                      <th>FPR</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {Object.entries(suiteResult.data.ablations).map(([mode, val]: [string, any]) => (
-                      <tr key={mode}>
-                        <td><code>{mode}</code></td>
-                        <td>{val.evaluated}</td>
-                        <td>{val.unavailable}</td>
-                        <td>{formatPercent(val.metrics?.precision)}</td>
-                        <td>{formatPercent(val.metrics?.recall)}</td>
-                        <td><strong>{formatPercent(val.metrics?.f1)}</strong></td>
-                        <td>{formatPercent(val.metrics?.pr_auc)}</td>
-                        <td>{formatPercent(val.metrics?.false_positive_rate)}</td>
+              <>
+                <div style={{ width: '100%', height: 260, marginBottom: 20 }}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart
+                      data={Object.entries(suiteResult.data.ablations).map(([mode, val]: [string, any]) => ({
+                        mode,
+                        F1: Math.round((val.metrics?.f1 ?? 0) * 1000) / 10,
+                        Recall: Math.round((val.metrics?.recall ?? 0) * 1000) / 10,
+                        PR_AUC: Math.round((val.metrics?.pr_auc ?? 0) * 1000) / 10,
+                      }))}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+                      <XAxis dataKey="mode" tick={{ fontSize: 12, fontWeight: 700 }} />
+                      <YAxis domain={[0, 100]} unit="%" tick={{ fontSize: 12 }} />
+                      <Tooltip contentStyle={{ background: '#FFFFFF', border: '1px solid #191A23', borderRadius: 8, boxShadow: '0 4px 0 #191A23' }} />
+                      <Legend />
+                      <Bar dataKey="F1" fill="#B9FF66" stroke="#191A23" strokeWidth={1.5} radius={[6, 6, 0, 0]} isAnimationActive animationDuration={650} />
+                      <Bar dataKey="Recall" fill="#191A23" stroke="#191A23" strokeWidth={1.5} radius={[6, 6, 0, 0]} isAnimationActive animationDuration={750} />
+                      <Bar dataKey="PR_AUC" fill="#10B981" stroke="#191A23" strokeWidth={1.5} radius={[6, 6, 0, 0]} isAnimationActive animationDuration={850} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="table-wrapper">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Detector Mode</th>
+                        <th>Evaluated</th>
+                        <th>Unavailable</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1</th>
+                        <th>PR-AUC</th>
+                        <th>FPR</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody>
+                      {Object.entries(suiteResult.data.ablations).map(([mode, val]: [string, any]) => (
+                        <tr key={mode}>
+                          <td><code>{mode}</code></td>
+                          <td>{val.evaluated}</td>
+                          <td>{val.unavailable}</td>
+                          <td>{formatPercent(val.metrics?.precision)}</td>
+                          <td>{formatPercent(val.metrics?.recall)}</td>
+                          <td><strong>{formatPercent(val.metrics?.f1)}</strong></td>
+                          <td>{formatPercent(val.metrics?.pr_auc)}</td>
+                          <td>{formatPercent(val.metrics?.false_positive_rate)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             ) : suiteResult.data.metrics ? (
               <>
                 <div className="stat-grid mb-3">
