@@ -5,8 +5,9 @@ import {
   getCollections,
   getCollection,
   getTriggerAnalyses,
+  getTriggerAnalysis,
 } from '../services/api';
-import type { CollectionAnalysisResult, ScanResult } from '../types';
+import type { CollectionAnalysisResult, ScanResult, TriggerAnalysisResult } from '../types';
 import { FindingsList } from '../components/FindingsList';
 import { RiskBadge, Alert, LoadingCenter, EmptyState } from '../components/UI';
 import { RefreshCw, Search, FileSpreadsheet, CheckCircle2, Files, Zap, FileText } from 'lucide-react';
@@ -21,6 +22,7 @@ export default function Findings() {
   const [selectedScanId, setSelectedScanId] = useState<string | null>(null);
   const [selectedDetails, setSelectedDetails] = useState<ScanResult | null>(null);
   const [selectedCollection, setSelectedCollection] = useState<CollectionAnalysisResult | null>(null);
+  const [selectedTrigger, setSelectedTrigger] = useState<TriggerAnalysisResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [loadingDetails, setLoadingDetails] = useState(false);
   const [error, setError] = useState('');
@@ -47,6 +49,18 @@ export default function Findings() {
       setSelectedCollection(data);
     } catch (e: any) {
       setError(e.message || 'Failed to load collection details');
+    } finally {
+      setLoadingDetails(false);
+    }
+  }, []);
+
+  const selectTriggerItem = useCallback(async (analysisId: string) => {
+    setLoadingDetails(true);
+    try {
+      const data = await getTriggerAnalysis(analysisId);
+      setSelectedTrigger(data);
+    } catch (e: any) {
+      setError(e.message || 'Failed to load trigger analysis details');
     } finally {
       setLoadingDetails(false);
     }
@@ -309,38 +323,76 @@ export default function Findings() {
         )}
 
         {activeTab === 'triggers' && !loading && (
-          <div className="card animate-fade-in">
-            <div className="card-title mb-3">Context-Trigger Analysis History</div>
-            {triggers.length === 0 ? (
-              <EmptyState icon={<Zap size={28} />} title="No trigger analyses yet" description="Run a conditional trigger check via Analyze Input or API." />
-            ) : (
-              <div className="table-wrapper">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>File</th>
-                      <th>Triggers Found</th>
-                      <th>Active</th>
-                      <th>Risk</th>
-                      <th>Score</th>
-                      <th>Time</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {triggers.map(t => (
-                      <tr key={t.analysis_id}>
-                        <td><strong>{t.filename || 'inline_text.txt'}</strong></td>
-                        <td>{t.trigger_count}</td>
-                        <td style={{ fontWeight: 700, color: t.active_count > 0 ? '#DC2626' : '#047857' }}>{t.active_count}</td>
-                        <td><RiskBadge level={t.risk_level} /></td>
-                        <td>{((t.risk_score ?? 0) * 100).toFixed(0)}%</td>
-                        <td style={{ fontSize: 12 }}>{new Date(t.timestamp).toLocaleTimeString()}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
+          <div className="grid-2 animate-fade-in">
+            <div className="card">
+              <div className="card-title mb-3">Context-Trigger Analysis History</div>
+              {triggers.length === 0 ? (
+                <EmptyState icon={<Zap size={28} />} title="No trigger analyses yet" description="Run a conditional trigger check via Analyze Input." />
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {triggers.map(t => (
+                    <div
+                      key={t.analysis_id}
+                      onClick={() => selectTriggerItem(t.analysis_id)}
+                      style={{
+                        padding: '12px 14px',
+                        border: '1px solid #191A23',
+                        borderRadius: 12,
+                        cursor: 'pointer',
+                        background: selectedTrigger?.analysis_id === t.analysis_id ? 'var(--accent-lime)' : '#FFFFFF',
+                        boxShadow: '0 2px 0 #191A23',
+                      }}
+                    >
+                      <div className="flex-between mb-1">
+                        <strong style={{ fontSize: 13 }}>{t.filename || 'inline_text.txt'}</strong>
+                        <RiskBadge level={t.risk_level} />
+                      </div>
+                      <div style={{ fontSize: 12, color: 'var(--text-secondary)', display: 'flex', justifyContent: 'space-between' }}>
+                        <span>{t.trigger_count} trigger(s) · <strong style={{ color: t.active_count > 0 ? '#DC2626' : '#047857' }}>{t.active_count} active</strong></span>
+                        <span>{new Date(t.timestamp).toLocaleTimeString()}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="card">
+              <div className="card-title mb-3">Trigger Forensic Details</div>
+              {loadingDetails ? (
+                <LoadingCenter label="Loading trigger details..." />
+              ) : selectedTrigger ? (
+                <div className="animate-pop-in" style={{ display: 'grid', gap: 10 }}>
+                  <div className="flex-between">
+                    <code>{selectedTrigger.filename || selectedTrigger.analysis_id.slice(0, 12)}</code>
+                    <RiskBadge level={selectedTrigger.risk_level} />
+                  </div>
+                  <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+                    Active: <strong>{selectedTrigger.active_count}</strong> · Dormant: <strong>{selectedTrigger.inactive_count}</strong> · Benign/Quoted: <strong>{selectedTrigger.benign_or_quoted_count}</strong>
+                  </div>
+                  {selectedTrigger.triggers.map(tr => (
+                    <div key={tr.trigger_id} style={{ padding: '10px 12px', border: '1px solid #191A23', borderRadius: 10, background: '#FFFFFF', fontSize: 12.5 }}>
+                      <div className="flex-between mb-1" style={{ flexWrap: 'wrap', gap: 6 }}>
+                        <span className="tag" style={{ fontWeight: 800, background: tr.activation_status === 'active' ? '#FEE2E2' : tr.activation_status === 'inactive' ? '#FEF3C7' : tr.activation_status === 'benign_or_quoted' ? '#D1FAE5' : '#E0F2FE' }}>
+                          {tr.activation_status.toUpperCase()}
+                        </span>
+                        <code>{tr.recommended_mitigation}</code>
+                      </div>
+                      <div><strong>Condition:</strong> {tr.trigger_condition}</div>
+                      <div><strong>Action:</strong> {tr.intended_action}</div>
+                      <div><strong>Target:</strong> <code>{tr.target || 'unspecified'}</code></div>
+                      <div style={{ color: 'var(--text-secondary)', marginTop: 4 }}>{tr.explanation}</div>
+                      {tr.matched_context_signals.length > 0 && (
+                        <div style={{ color: '#991B1B', fontWeight: 700, marginTop: 4 }}>
+                          Matched: {tr.matched_context_signals.join(', ')}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <EmptyState icon={<Zap size={28} />} title="Select a trigger analysis" description="Click any entry on the left to inspect conditions, signals, and mitigation." />
+              )}
+            </div>
           </div>
         )}
       </div>

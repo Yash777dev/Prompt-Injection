@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 
 from app.core.config import MAX_FILE_SIZE_BYTES
 from app.core.security import SecurityValidationError, validate_upload
-from app.database.db import get_trigger_analyses, save_trigger_analysis
+from app.database.db import get_trigger_analyses, get_trigger_analysis_by_id, save_trigger_analysis
 from app.detectors.context_matcher import match_triggers_to_context
 from app.detectors.trigger_detector import detect_triggers
 from app.extractors import extract
@@ -130,4 +130,12 @@ async def analyze_triggers_file(
 @router.get("/triggers")
 def list_trigger_analyses(limit: int = Query(20, ge=1, le=100)):
     return {"analyses": get_trigger_analyses(limit)}
+
+
+@router.get("/triggers/{analysis_id}")
+def get_trigger_analysis(analysis_id: str):
+    data = get_trigger_analysis_by_id(analysis_id)
+    if not data:
+        raise HTTPException(status_code=404, detail="Trigger analysis not found.")
+    return data
 

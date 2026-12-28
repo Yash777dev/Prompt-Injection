@@ -367,3 +367,15 @@ def get_trigger_analyses(limit: int = 20) -> List[Dict[str, Any]]:
     ).fetchall()
     conn.close()
     return [dict(r) for r in rows]
+
+
+def get_trigger_analysis_by_id(analysis_id: str) -> Optional[Dict[str, Any]]:
+    conn = get_connection()
+    row = conn.execute("SELECT * FROM trigger_analyses WHERE analysis_id = ?", (analysis_id,)).fetchone()
+    conn.close()
+    if row and row["result_json"]:
+        try:
+            return json.loads(row["result_json"])
+        except Exception:
+            return dict(row)
+    return None

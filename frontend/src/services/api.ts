@@ -100,6 +100,9 @@ export const analyzeTriggersFile = (
 export const getTriggerAnalyses = (limit = 20): Promise<{ analyses: any[] }> =>
   api.get('/api/triggers', { params: { limit } }).then(r => r.data);
 
+export const getTriggerAnalysis = (analysisId: string): Promise<TriggerAnalysisResult> =>
+  api.get(`/api/triggers/${analysisId}`).then(r => r.data);
+
 // ─── Sanitization ─────────────────────────────────────────────────────────────
 
 export const sanitizeFile = (file: File): Promise<SanitizationProposal> => {

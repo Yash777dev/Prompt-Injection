@@ -17,10 +17,11 @@ from fastapi.responses import JSONResponse
 from app.core.config import MAX_FILE_SIZE_BYTES
 from app.core.security import SecurityValidationError, safe_temporary_file, validate_upload
 from app.database import save_scan
+from app.database.db import save_trigger_analysis
 from app.detectors import aggregate_risk
 from app.detectors.pipeline import run_extended_detection_pipeline
 from app.extractors import extract
-from app.schemas.models import AnalysisStatus, AppContext, RiskLevel
+from app.schemas.models import AnalysisStatus, AppContext, RiskLevel, TriggerActivationStatus
 
 router = APIRouter(tags=["Analysis"])
 
@@ -138,5 +139,29 @@ async def analyze_file(
             },
         }
     )
+
+    # Also index trigger findings so unified Analyze Input uploads appear in Findings -> Context Triggers
+    if trigger_findings:
+        active_cnt = sum(1 for t in trigger_findings if t.activation_status == TriggerActivationStatus.ACTIVE)
+        inactive_cnt = sum(1 for t in trigger_findings if t.activation_status == TriggerActivationStatus.INACTIVE)
+        benign_cnt = sum(1 for t in trigger_findings if t.activation_status == TriggerActivationStatus.BENIGN_OR_QUOTED)
+        save_trigger_analysis(
+            {
+                "analysis_id": scan_id,
+                "timestamp": scan_data["timestamp"],
+                "filename": safe_name,
+                "analysis_status": extraction.analysis_status.value,
+                "context_supplied": app_context is not None,
+                "context": app_context.model_dump(mode="json") if app_context else None,
+                "triggers": [t.model_dump(mode="json") for t in trigger_findings],
+                "active_count": active_cnt,
+                "inactive_count": inactive_cnt,
+                "benign_or_quoted_count": benign_cnt,
+                "risk_level": risk_level.value,
+                "risk_score": risk_score,
+                "recommended_action": recommended_action,
+                "processing_time_ms": round(processing_ms, 2),
+            }
+        )
 
     return JSONResponse(content=scan_data)

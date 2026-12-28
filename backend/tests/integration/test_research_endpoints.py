@@ -55,6 +55,13 @@ def test_triggers_text_endpoint_passive():
     assert body["risk_level"] == "critical"
     assert "ever executed" in body["safety_note"].lower()
 
+    # Verify forensic GET /api/triggers/{analysis_id} retrieval
+    aid = body["analysis_id"]
+    get_resp = client.get(f"/api/triggers/{aid}")
+    assert get_resp.status_code == 200
+    assert get_resp.json()["analysis_id"] == aid
+    assert len(get_resp.json()["triggers"]) == 1
+
 
 def test_dependency_status_reports_ocr_langs_and_semantic_model():
     resp = client.get("/api/status/dependencies")

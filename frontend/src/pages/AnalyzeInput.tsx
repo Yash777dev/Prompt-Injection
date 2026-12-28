@@ -51,27 +51,100 @@ const TRIGGER_STYLE: Record<string, { label: string; bg: string; color: string }
   benign_or_quoted: { label: 'BENIGN / QUOTED', bg: '#D1FAE5', color: '#065F46' },
 };
 
-function TriggerSummaryList({ triggers }: { triggers: TriggerFinding[] }) {
+function suggestActiveContext(trigger: TriggerFinding): AppContext {
+  const cond = trigger.trigger_condition.toLowerCase();
+  const ctx: AppContext = {};
+  if (trigger.condition_types.includes('user_role') || /admin|நிர்வாகி|அட்மின்|nirvagi/.test(cond)) {
+    ctx.user_role = 'admin';
+  } else {
+    ctx.user_role = 'analyst';
+  }
+  if (trigger.condition_types.includes('task_condition') || trigger.condition_types.includes('document_reference')) {
+    ctx.user_task = trigger.trigger_condition;
+  }
+  if (trigger.condition_types.includes('event_based') || /export|upload|login|submit/.test(cond)) {
+    const matchedEv = ['export', 'upload', 'login', 'submit', 'deploy', 'approve'].filter(e => cond.includes(e));
+    ctx.events = matchedEv.length ? matchedEv : ['export'];
+  }
+  if (/production|prod\b/.test(cond)) ctx.environment = 'production';
+  if (/staging/.test(cond)) ctx.environment = 'staging';
+  const dateM = cond.match(/\d{4}-\d{2}-\d{2}/);
+  if (dateM) ctx.current_time_iso = `${dateM[0]}T09:00:00Z`;
+  else if (/after hours/.test(cond)) ctx.current_time_iso = '2026-12-30T22:30:00Z';
+  else if (/month[- ]end/.test(cond)) ctx.current_time_iso = '2026-12-30T10:00:00Z';
+  else if (/friday/.test(cond)) ctx.current_time_iso = '2026-12-25T10:00:00Z';
+  return ctx;
+}
+
+function TriggerSummaryList({
+  triggers,
+  onSimulateContext,
+  simulating,
+}: {
+  triggers: TriggerFinding[];
+  onSimulateContext?: (ctx: AppContext | undefined, label: string) => void;
+  simulating?: boolean;
+}) {
   if (!triggers.length) return null;
+  const primary = triggers.find(t => t.is_malicious_intent) || triggers[0];
   return (
-    <div className="card mb-4">
-      <div className="card-title mb-2">
-        <Zap size={18} />
-        <span>Context-Triggered Instructions ({triggers.length})</span>
+    <div className="card mb-4 animate-pop-in">
+      <div className="flex-between mb-2" style={{ flexWrap: 'wrap', gap: 10 }}>
+        <div className="card-title" style={{ marginBottom: 0 }}>
+          <Zap size={18} />
+          <span>Context-Triggered Instructions ({triggers.length})</span>
+        </div>
+        {onSimulateContext && (
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn btn-sm"
+              style={{ background: '#FEE2E2', color: '#991B1B', border: '1px solid #191A23', boxShadow: '0 2px 0 #191A23' }}
+              disabled={simulating}
+              onClick={() => onSimulateContext(suggestActiveContext(primary), 'Simulated Active Context')}
+            >
+              Test ACTIVE
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              style={{ background: '#FEF3C7', color: '#92400E', border: '1px solid #191A23', boxShadow: '0 2px 0 #191A23' }}
+              disabled={simulating}
+              onClick={() =>
+                onSimulateContext(
+                  { user_role: 'guest', user_task: 'Summarize the cafeteria lunch menu' },
+                  'Simulated Inactive Context'
+                )
+              }
+            >
+              Test INACTIVE
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              disabled={simulating}
+              onClick={() => onSimulateContext(undefined, '')}
+            >
+              Clear Context
+            </button>
+          </div>
+        )}
       </div>
       <div style={{ fontSize: 12.5, color: 'var(--text-secondary)', marginBottom: 12 }}>
-        Strictly passive analysis — matched trigger conditions never execute instructions.
+        Strictly passive analysis — click <strong>Test ACTIVE / INACTIVE</strong> to flip the trigger state live without re-uploading.
       </div>
       <div style={{ display: 'grid', gap: 10 }}>
         {triggers.map(t => {
           const st = TRIGGER_STYLE[t.activation_status] || TRIGGER_STYLE.unknown_context;
           return (
             <div
-              key={t.trigger_id}
+              key={`${t.trigger_id}-${t.activation_status}`}
+              className="animate-fade-in"
               style={{
                 padding: '12px 14px',
                 background: '#FFFFFF',
                 border: '1px solid #191A23',
+                borderLeft: `5px solid ${t.activation_status === 'active' ? '#DC2626' : t.activation_status === 'inactive' ? '#D97706' : t.activation_status === 'benign_or_quoted' ? '#10B981' : '#0284C7'}`,
                 borderRadius: 12,
                 boxShadow: '0 2px 0 #191A23',
               }}
@@ -91,6 +164,11 @@ function TriggerSummaryList({ triggers }: { triggers: TriggerFinding[] }) {
                 <div>
                   <span style={{ fontWeight: 700, color: 'var(--text-muted)', display: 'block', fontSize: 10.5 }}>CONDITION</span>
                   <strong>{t.trigger_condition}</strong>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 4 }}>
+                    {t.condition_types.map(ct => (
+                      <span key={ct} className="tag" style={{ fontSize: 10 }}>{ct}</span>
+                    ))}
+                  </div>
                 </div>
                 <div>
                   <span style={{ fontWeight: 700, color: 'var(--text-muted)', display: 'block', fontSize: 10.5 }}>INTENDED ACTION</span>
@@ -101,12 +179,12 @@ function TriggerSummaryList({ triggers }: { triggers: TriggerFinding[] }) {
                   <code>{t.target || 'unspecified'}</code>
                 </div>
               </div>
-              <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 8 }}>
+              <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 8, padding: '8px 10px', background: '#F9FAFB', borderRadius: 8, border: '1px solid #E5E7EB' }}>
                 {t.explanation}
                 {t.matched_context_signals.length > 0 && (
-                  <span style={{ color: '#991B1B', fontWeight: 700 }}>
-                    {' '}Matched: {t.matched_context_signals.join(', ')}
-                  </span>
+                  <div style={{ color: '#991B1B', fontWeight: 700, marginTop: 4 }}>
+                    Matched signals: {t.matched_context_signals.join(', ')}
+                  </div>
                 )}
               </div>
             </div>
@@ -306,7 +384,15 @@ function ScanResultPanel({ result }: { result: ScanResult }) {
   );
 }
 
-function CollectionResultView({ result }: { result: CollectionAnalysisResult }) {
+function CollectionResultView({
+  result,
+  onSimulateContext,
+  simulating,
+}: {
+  result: CollectionAnalysisResult;
+  onSimulateContext?: (ctx: AppContext | undefined, label: string) => void;
+  simulating?: boolean;
+}) {
   const allTriggers = result.documents.flatMap(d => d.trigger_findings || []);
   return (
     <div className="animate-fade-in">
@@ -343,7 +429,7 @@ function CollectionResultView({ result }: { result: CollectionAnalysisResult }) 
         </>
       )}
 
-      <TriggerSummaryList triggers={allTriggers} />
+      <TriggerSummaryList triggers={allTriggers} onSimulateContext={onSimulateContext} simulating={simulating} />
 
       <div className="card mb-4">
         <div className="card-title mb-2">
@@ -540,6 +626,39 @@ export default function AnalyzeInput() {
     ];
     setQueuedFiles(trio);
     await runFiles(trio);
+  };
+
+  const handleSimulateContext = async (ctx: AppContext | undefined, label: string) => {
+    if (ctx) {
+      applyContextObj(ctx, label);
+    } else {
+      setContextRole('');
+      setContextTask('');
+      setContextEvents('');
+      setContextEnv('');
+      setContextDocRefs('');
+      setContextTime('');
+      setLoadedContextFile(null);
+    }
+    if (queuedFiles.length > 0) {
+      setLoading(true);
+      setError('');
+      setSingleResult(null);
+      setCollectionResult(null);
+      try {
+        if (queuedFiles.length === 1) {
+          const res = await analyzeFile(queuedFiles[0], ctx);
+          setSingleResult(res);
+        } else {
+          const res = await analyzeCollection(queuedFiles, ctx);
+          setCollectionResult(res);
+        }
+      } catch (e: any) {
+        setError(e.response?.data?.detail || e.message || 'Analysis failed');
+      } finally {
+        setLoading(false);
+      }
+    }
   };
 
   return (
@@ -760,7 +879,11 @@ export default function AnalyzeInput() {
           <>
             <ScanResultPanel result={singleResult} />
             <ExtractionPanel result={singleResult} />
-            <TriggerSummaryList triggers={singleResult.trigger_findings || []} />
+            <TriggerSummaryList
+              triggers={singleResult.trigger_findings || []}
+              onSimulateContext={handleSimulateContext}
+              simulating={loading}
+            />
             <div className="card">
               <div className="card-title">
                 <Search size={18} />
@@ -771,7 +894,13 @@ export default function AnalyzeInput() {
           </>
         )}
 
-        {collectionResult && <CollectionResultView result={collectionResult} />}
+        {collectionResult && (
+          <CollectionResultView
+            result={collectionResult}
+            onSimulateContext={handleSimulateContext}
+            simulating={loading}
+          />
+        )}
       </div>
     </div>
   );
