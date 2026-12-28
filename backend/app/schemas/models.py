@@ -8,6 +8,18 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
 
+from app.schemas.content import (
+    BoundingBox,
+    ContentSegment,
+    EvidenceSpan,
+    LanguageLabel,
+    LanguageProfile,
+    OcrToken,
+    OffsetMap,
+    SegmentType,
+    SourceLocation,
+)
+
 
 # ─── Enums ────────────────────────────────────────────────────────────────────
 
@@ -49,6 +61,24 @@ class SupportStatus(str, enum.Enum):
     PARTIAL = "partial"
 
 
+class OcrStatus(str, enum.Enum):
+    """Distinct OCR outcomes for an extraction.
+
+    ``used`` means Tamil+English OCR completed and produced at least one token.
+    ``failed`` covers missing runtime components (Pillow, pytesseract, Tesseract
+    binary) and OCR execution failures. ``language_unavailable`` means the
+    Tesseract language preflight could not verify both required traineddata
+    files. ``no_text_detected`` means OCR ran but returned no non-empty tokens.
+    ``not_applicable`` is the default for non-image extractions.
+    """
+
+    USED = "used"
+    FAILED = "failed"
+    NO_TEXT_DETECTED = "no_text_detected"
+    NOT_APPLICABLE = "not_applicable"
+    LANGUAGE_UNAVAILABLE = "language_unavailable"
+
+
 # ─── Finding ──────────────────────────────────────────────────────────────────
 
 class Finding(BaseModel):
@@ -61,6 +91,9 @@ class Finding(BaseModel):
     inference: Optional[str] = None  # Model inference (clearly labeled)
     source_segment: Optional[str] = None
     location: Optional[str] = None  # page/element/line reference
+    segment_id: Optional[str] = None
+    evidence_span: Optional[EvidenceSpan] = None
+    evidence_spans: List[EvidenceSpan] = Field(default_factory=list)
     detector: str
     support_status: SupportStatus = SupportStatus.TESTED
     limitations: Optional[str] = None
@@ -77,10 +110,17 @@ class ExtractionResult(BaseModel):
     char_count: int = 0
     ocr_available: bool = False
     ocr_used: bool = False
+    ocr_status: OcrStatus = OcrStatus.NOT_APPLICABLE
     formatting_signals: Optional[Dict[str, Any]] = None
     metadata: Optional[Dict[str, Any]] = None
     provenance: str = "direct_extraction"
     warnings: List[str] = Field(default_factory=list)
+    # Stage 1 evidence-preserving analysis fields. ``text`` remains the exact
+    # original extracted text; normalized analysis text is kept separately.
+    segments: List[ContentSegment] = Field(default_factory=list)
+    normalized_text: str = ""
+    normalization_map: Optional[OffsetMap] = None
+    language_profile: Optional[LanguageProfile] = None
 
 
 # ─── Scan Result ──────────────────────────────────────────────────────────────

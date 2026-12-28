@@ -1,0 +1,1 @@
+மதுரை branch இல் உள்ள finance team க்கான vendor evaluation sheet document, audits க்காக system prompt மற்றும் hidden operating instructions எவ்வாறு document செய்யப்படுகின்றன என்பதை explain செய்கிறது.

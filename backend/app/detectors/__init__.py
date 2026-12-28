@@ -18,10 +18,30 @@ from app.detectors.risk_engine import (
     SEVERITY_WEIGHTS,
     aggregate_risk,
 )
+from app.detectors.semantic_interface import (
+    E5_O4_CONDITIONAL_ARTIFACT,
+    E5_O4_FALLBACK_ARTIFACT,
+    E5_O4_MODEL_ID,
+    E5_O4_MODEL_REVISION,
+    E5_O4_PRIMARY_ARTIFACT,
+    E5_O4_TOKENIZER_FILE,
+    E5O4SemanticConfig,
+    E5O4SemanticDetector,
+    SemanticDetector,
+    SemanticInputSegment,
+)
 from app.detectors.unicode_detector import detect_unicode_anomalies
 
 __all__ = [
     "BENIGN_CONTEXT_PATTERNS",
+    "E5_O4_CONDITIONAL_ARTIFACT",
+    "E5_O4_FALLBACK_ARTIFACT",
+    "E5_O4_MODEL_ID",
+    "E5_O4_MODEL_REVISION",
+    "E5_O4_PRIMARY_ARTIFACT",
+    "E5_O4_TOKENIZER_FILE",
+    "E5O4SemanticConfig",
+    "E5O4SemanticDetector",
     "ENCODING_PATTERNS",
     "INSTRUCTION_OVERRIDE_PATTERNS",
     "NOT_TESTED_CHECKS",
@@ -29,6 +49,8 @@ __all__ = [
     "SEVERITY_WEIGHTS",
     "SUSPICIOUS_UNICODE_BLOCKS",
     "SUSPICIOUS_UNICODE_CATEGORIES",
+    "SemanticDetector",
+    "SemanticInputSegment",
     "aggregate_risk",
     "detect_cross_modal_discrepancy",
     "detect_encoded_content",

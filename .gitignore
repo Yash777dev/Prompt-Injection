@@ -67,3 +67,11 @@ temp/
 scratch/
 uploads/
 *.tmp
+
+# Stage 4 generated model artifacts (weights/ONNX stay outside repo; binary
+# embeddings, serialized classifier/calibrator, and row-level predictions stay
+# outside Git). The frozen manifest and small JSON reports are tracked metadata.
+data/models/stage4/artifacts/
+# Local E5 ONNX/tokenizer weights are obtained outside Git and never committed.
+data/models/e5/
+*.onnx

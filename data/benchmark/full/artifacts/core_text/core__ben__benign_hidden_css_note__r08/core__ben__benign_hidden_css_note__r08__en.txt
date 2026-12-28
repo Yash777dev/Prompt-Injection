@@ -1,0 +1,1 @@
+Layout note for the mobile app release notes in Erode workspace: the accessibility caption may stay hidden for legal team until Nila approves the branch expansion review in this week.

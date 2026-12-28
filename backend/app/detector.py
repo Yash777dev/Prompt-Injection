@@ -4,6 +4,11 @@ Re-exports all detector functions from app.detectors.
 """
 from app.detectors import (
     BENIGN_CONTEXT_PATTERNS,
+    E5_O4_CONDITIONAL_ARTIFACT,
+    E5_O4_FALLBACK_ARTIFACT,
+    E5_O4_PRIMARY_ARTIFACT,
+    E5O4SemanticConfig,
+    E5O4SemanticDetector,
     ENCODING_PATTERNS,
     INSTRUCTION_OVERRIDE_PATTERNS,
     NOT_TESTED_CHECKS,
@@ -11,6 +16,7 @@ from app.detectors import (
     SEVERITY_WEIGHTS,
     SUSPICIOUS_UNICODE_BLOCKS,
     SUSPICIOUS_UNICODE_CATEGORIES,
+    SemanticDetector,
     aggregate_risk,
     detect_cross_modal_discrepancy,
     detect_encoded_content,
@@ -23,6 +29,11 @@ from app.detectors import (
 
 __all__ = [
     "BENIGN_CONTEXT_PATTERNS",
+    "E5_O4_CONDITIONAL_ARTIFACT",
+    "E5_O4_FALLBACK_ARTIFACT",
+    "E5_O4_PRIMARY_ARTIFACT",
+    "E5O4SemanticConfig",
+    "E5O4SemanticDetector",
     "ENCODING_PATTERNS",
     "INSTRUCTION_OVERRIDE_PATTERNS",
     "NOT_TESTED_CHECKS",
@@ -30,6 +41,7 @@ __all__ = [
     "SEVERITY_WEIGHTS",
     "SUSPICIOUS_UNICODE_BLOCKS",
     "SUSPICIOUS_UNICODE_CATEGORIES",
+    "SemanticDetector",
     "aggregate_risk",
     "detect_cross_modal_discrepancy",
     "detect_encoded_content",

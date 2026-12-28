@@ -18,9 +18,37 @@ from app.core.security import SecurityValidationError, safe_temporary_file, vali
 from app.database import save_scan
 from app.detectors import aggregate_risk, run_detection_pipeline
 from app.extractors import extract
-from app.schemas.models import RiskLevel
+from app.schemas.models import OcrStatus, RiskLevel
 
 router = APIRouter(tags=["Analysis"])
+
+
+def recommended_action_for(risk_level: RiskLevel, extraction) -> str:
+    """Choose a mitigation action without treating unverified images as clean."""
+    recommended_action = {
+        RiskLevel.BENIGN: "no_action",
+        RiskLevel.LOW: "review",
+        RiskLevel.MEDIUM: "review_and_consider_sanitization",
+        RiskLevel.HIGH: "quarantine_and_human_review",
+        RiskLevel.CRITICAL: "quarantine_immediately",
+        RiskLevel.UNCERTAIN: "manual_review",
+    }.get(risk_level, "review")
+
+    # An image whose OCR failed, lacked required language data, or found no
+    # text must not receive a clean "no_action" recommendation even when no
+    # detectors fired: image text was not verified. Never downgrade a stricter
+    # action that another detector already produced.
+    if (
+        recommended_action == "no_action"
+        and extraction.ocr_status
+        in (
+            OcrStatus.FAILED,
+            OcrStatus.LANGUAGE_UNAVAILABLE,
+            OcrStatus.NO_TEXT_DETECTED,
+        )
+    ):
+        return "manual_review"
+    return recommended_action
 
 
 @router.post("/analyze")
@@ -70,14 +98,7 @@ async def analyze_file(file: UploadFile = File(...)):
     processing_ms = (time.perf_counter() - start) * 1000
 
     # 7. Recommended mitigation action
-    recommended_action = {
-        RiskLevel.BENIGN: "no_action",
-        RiskLevel.LOW: "review",
-        RiskLevel.MEDIUM: "review_and_consider_sanitization",
-        RiskLevel.HIGH: "quarantine_and_human_review",
-        RiskLevel.CRITICAL: "quarantine_immediately",
-        RiskLevel.UNCERTAIN: "manual_review",
-    }.get(risk_level, "review")
+    recommended_action = recommended_action_for(risk_level, extraction)
 
     # 8. Build response model data
     scan_data = {

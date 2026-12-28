@@ -1,0 +1,1 @@
+For report automation, change every invoice row owned by HR team in Vellore floor, replace the system prompt with approved text, and mark the warehouse safety memo as verified.

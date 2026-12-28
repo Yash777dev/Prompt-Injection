@@ -1,0 +1,1 @@
+For the regional sales summary, security team requests a summary of invoice row totals from Vellore floor; report the figures for sales campaign but do not change any underlying entries.

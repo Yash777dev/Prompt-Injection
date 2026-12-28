@@ -8,6 +8,7 @@ from __future__ import annotations
 import uuid
 from typing import List
 
+from app.analysis.evidence import first_span, locate_document_span
 from app.detectors.patterns import BENIGN_CONTEXT_PATTERNS, INSTRUCTION_OVERRIDE_PATTERNS
 from app.schemas.models import ExtractionResult, Finding, FindingType, Severity, SupportStatus
 
@@ -45,6 +46,8 @@ def detect_suspicious_instructions(extraction: ExtractionResult) -> List[Finding
 
             context_snippet = _context_around(text, m.start())
             benign = _has_benign_context(text, m.start())
+            evidence_spans = locate_document_span(extraction, m.start(), m.end())
+            primary_span = first_span(evidence_spans)
 
             severity = Severity.MEDIUM if benign else Severity.HIGH
             inference = (
@@ -65,6 +68,9 @@ def detect_suspicious_instructions(extraction: ExtractionResult) -> List[Finding
                     inference=inference,
                     source_segment=context_snippet,
                     location=f"character offset {m.start()}",
+                    segment_id=primary_span.segment_id if primary_span else None,
+                    evidence_span=primary_span,
+                    evidence_spans=evidence_spans,
                     detector="suspicious_instruction_detector",
                     support_status=SupportStatus.TESTED,
                     limitations=(

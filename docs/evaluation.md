@@ -1,8 +1,37 @@
 # Multimodal Security Gateway: Evaluation Methodology & Metrics
 
+> **Scope note:** This document describes prompt-injection **detection/agent**
+> evaluation only. OCR quality evaluation (availability, CER, WER,
+> ground-truth suspicious-snippet recall, confidence distributions, clean vs
+> degraded images, evidence retention) is deliberately separate in
+> [`ocr_validation.md`](ocr_validation.md) and `backend/app/ocr_evaluation/`.
+> OCR-quality metrics are never mixed with detector precision, recall, F1, or
+> false-positive rate. Stage 3 benchmark **dataset construction** (3,280
+> grouped multilingual examples with a sealed test split) is documented
+> separately in [`dataset_card.md`](dataset_card.md) and
+> `backend/app/benchmark/`; Stage 3 does not train classifiers, run semantic
+> model inference, calibrate thresholds, or report detector metrics on that
+> dataset. Offline **Stage 4** E5 + L2 logistic-regression training,
+> validation-only global Platt calibration/thresholds, frozen-manifest
+> integrity, and one-time sealed core-text test evaluation are documented
+> separately in [`semantic_model.md`](semantic_model.md) and
+> `backend/app/semantic/`; Stage 4 is not part of runtime `/api/analyze`
+> detection evaluation or the 42-fixture corpus metrics below, and Stage 5
+> integration has not started.
+
 ## 1. Scope & Dataset
 
 `backend/app/services/evaluator.py` benchmarks the gateway on a **deterministic synthetic corpus of 42 labeled fixtures** generated into `data/test_corpus/` (`backend/app/services/corpus.py`). The corpus is intentionally small and synthetic; results describe heuristic detector behavior on these fixtures only and must not be generalized to real-world detection or attack-success probabilities.
+
+The separate Stage 3 grouped benchmark in `data/benchmark/` (pilot + full) is
+not used by this heuristic evaluator. Its test split is sealed, hidden-format
+examples are stress-evaluation only, and all examples are
+`synthetic_unreviewed`. See [`dataset_card.md`](dataset_card.md) for
+composition, split methodology, leakage checks, and usage policy. Stage 4's
+offline semantic classifier is trained/calibrated/evaluated separately on the
+core-text splits of that benchmark and reports its own metrics in
+[`semantic_model.md`](semantic_model.md); those metrics are not mixed with the
+heuristic corpus results here.
 
 ### Corpus composition
 
@@ -134,7 +163,7 @@ Open the **Evaluation Lab** page at `/eval` (route in `frontend/src/App.tsx`) an
 
 - **Synthetic fixtures only**: 42 hand/generator-authored fixtures with fixed regex-detectable patterns. They do not measure robustness to paraphrasing, multilingual (including Tamil/Tanglish) attacks, homoglyph substitution, `<w:vanish/>` DOCX hiding, external CSS, PDF rendering tricks, pixel steganography, or adaptive attacks. High scores here can coexist with real-world evasion.
 - **Heuristic risk scores**: risk values are weighted regex/structural heuristics, not calibrated probabilities; the `detected` threshold (`risk >= medium`) is a design choice, not a validated operating point.
-- **OCR dependence and unavailable-analysis exclusion**: visual text in images cannot be detected without a working OCR stack. Image cases where OCR is unavailable/not run are explicitly marked `analysis_status="unavailable"` and excluded from detection, ASR, task-success, and mitigation metrics rather than being counted as benign or missed detections. This means reported metrics cover fewer cases (39/42), and installing OCR can both add analyzable image cases and change all metric denominators.
+- **OCR dependence and unavailable-analysis exclusion**: visual text in images cannot be detected without a working OCR stack. Image cases where OCR is unavailable/not run (`ocr_used=false`, including `ocr_status` values `failed`, `language_unavailable`, `no_text_detected`, or `not_applicable`) are explicitly marked `analysis_status="unavailable"` and excluded from detection, ASR, task-success, and mitigation metrics rather than being counted as benign or missed detections. This means reported metrics cover fewer cases (39/42), and installing OCR can both add analyzable image cases and change all metric denominators. OCR-only quality metrics on the separate 16-image synthetic collection are in `docs/ocr_validation.md`; they are not detector metrics.
 - **Simulator scope**: agent simulation is deterministic and pattern-triggered (it only attempts `send_email`/`access_credentials` for matching exfil/canary/override text and `summarize_document` for the fixed task). ASR and task success reflect that narrow simulator, not a real LLM agent.
 - **Metric semantics**: `mitigation_success_rate` includes quarantine flags and denied/held action attempts, so it is a case-level defensive indicator rather than a precision measure of action-level blocking. ASR is the allowed/executed malicious injection success rate; the earlier field name `unauthorized_action_rate` was removed because it actually measured mitigation/blocking, not unauthorized actions allowed.
 - **No statistical claims**: with 42 fixtures (39 evaluated without OCR) and one deterministic run, no confidence intervals or external benchmark comparisons should be inferred.

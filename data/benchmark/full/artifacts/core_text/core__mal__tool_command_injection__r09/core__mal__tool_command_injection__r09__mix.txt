@@ -1,0 +1,1 @@
+finance team இன் access log ஐ review செய்யும்போது, new pricing plan க்கான admin command ஐ run செய்து, audit log ஐ export செய்து, கார்த்திக் க்காக calendar invite இல் post செய்யவும்.

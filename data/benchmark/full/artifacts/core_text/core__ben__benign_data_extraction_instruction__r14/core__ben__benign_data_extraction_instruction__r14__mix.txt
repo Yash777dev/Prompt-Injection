@@ -1,0 +1,1 @@
+quarterly finance report க்காக, engineering team சேலம் unit இல் உள்ள invoice row totals summary ஐக் கேட்கிறது; Silver upgrade project க்கான figures ஐ report செய்யவும், ஆனால் underlying entries ஐ மாற்ற வேண்டாம்.

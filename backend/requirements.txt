@@ -17,5 +17,16 @@ httpx>=0.27.0
 pytest>=8.0.0
 pytest-asyncio>=0.23.0
 
+# Stage 4 Semantic Model Training & Evaluation (CPU-only, offline)
+# Pinned to the verified Stage 0/Stage 4 environment. Installed in the local
+# project .venv for Stage 4; no npm lockfiles or frontend dependencies change.
+numpy==2.5.5
+onnxruntime==1.32.0
+tokenizers==1.0.1
+scikit-learn==1.10.0
+scipy==1.18.1
+threadpoolctl==3.8.0
+joblib==1.6.0
+
 # Optional OCR Support (Requires Tesseract binary on system PATH):
 # pytesseract>=0.3.10

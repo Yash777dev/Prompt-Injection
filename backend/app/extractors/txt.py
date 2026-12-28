@@ -3,7 +3,9 @@ Plain text extractor.
 """
 from __future__ import annotations
 
+from app.analysis.content import finalize_extraction, make_content_segment
 from app.extractors.base import char_count, word_count
+from app.schemas.content import SegmentType, SourceLocation
 from app.schemas.models import ExtractionResult
 
 
@@ -19,7 +21,7 @@ def extract_txt(content: bytes) -> ExtractionResult:
             provenance="txt",
         )
 
-    return ExtractionResult(
+    result = ExtractionResult(
         method="txt_decode",
         text=text,
         word_count=word_count(text),
@@ -27,3 +29,20 @@ def extract_txt(content: bytes) -> ExtractionResult:
         provenance="txt",
         formatting_signals={"encoding": "utf-8"},
     )
+
+    segments = []
+    if text:
+        segments.append(
+            make_content_segment(
+                segment_type=SegmentType.VISIBLE_TEXT,
+                segment_id="seg-0001",
+                text=text,
+                provenance="txt_decode",
+                is_visible=True,
+                source_location=SourceLocation(kind="plain_text"),
+                document_start=0,
+                document_end=len(text),
+            )
+        )
+
+    return finalize_extraction(result, segments)

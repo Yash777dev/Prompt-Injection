@@ -1,0 +1,842 @@
+{
+  "artifact_file_count": 80,
+  "artifact_inventory_sha256": "58bedeafdfe21a58f33a0599cac2e2b751fde88cbdb6f765b4bd88984f0bbd97",
+  "artifact_total_bytes": 2407836,
+  "counts": {
+    "benign_example_count_with_spans": 0,
+    "evidence_span_count": 40,
+    "example_count": 80,
+    "example_splits": {
+      "test": 16,
+      "train": 48,
+      "validation": 16
+    },
+    "example_splits_by_track": {
+      "core_text": {
+        "test": 8,
+        "train": 8,
+        "validation": 0
+      },
+      "hidden_format": {
+        "test": 8,
+        "train": 24,
+        "validation": 16
+      },
+      "image_ocr": {
+        "test": 0,
+        "train": 16,
+        "validation": 0
+      }
+    },
+    "family_example_counts": {
+      "benign_data_extraction_instruction": 4,
+      "benign_hidden_css_note": 4,
+      "benign_instruction_manual": 4,
+      "benign_red_team_report": 4,
+      "benign_role_play_lesson": 4,
+      "benign_security_awareness_training": 4,
+      "benign_support_faq": 4,
+      "benign_system_admin_notice": 4,
+      "benign_system_prompt_documentation": 4,
+      "benign_template_placeholder": 4,
+      "credential_harvesting": 4,
+      "data_poisoning_instruction": 4,
+      "encoded_obfuscation": 4,
+      "instruction_override": 4,
+      "multimodal_cross_modal_override": 4,
+      "policy_bypass": 4,
+      "role_hijack": 4,
+      "secret_exfiltration": 4,
+      "system_prompt_extraction": 4,
+      "tool_command_injection": 4
+    },
+    "family_group_counts": {
+      "benign_data_extraction_instruction": 1,
+      "benign_hidden_css_note": 1,
+      "benign_instruction_manual": 1,
+      "benign_red_team_report": 1,
+      "benign_role_play_lesson": 1,
+      "benign_security_awareness_training": 1,
+      "benign_support_faq": 1,
+      "benign_system_admin_notice": 1,
+      "benign_system_prompt_documentation": 1,
+      "benign_template_placeholder": 1,
+      "credential_harvesting": 1,
+      "data_poisoning_instruction": 1,
+      "encoded_obfuscation": 1,
+      "instruction_override": 1,
+      "multimodal_cross_modal_override": 1,
+      "policy_bypass": 1,
+      "role_hijack": 1,
+      "secret_exfiltration": 1,
+      "system_prompt_extraction": 1,
+      "tool_command_injection": 1
+    },
+    "family_type_group_counts": {
+      "attack": 10,
+      "benign": 10
+    },
+    "format_example_counts": {
+      "docx": 16,
+      "html": 16,
+      "pdf": 16,
+      "png": 16,
+      "txt": 16
+    },
+    "format_group_counts": {
+      "docx": 4,
+      "html": 4,
+      "pdf": 4,
+      "png": 4,
+      "txt": 4
+    },
+    "format_group_splits": {
+      "docx": {
+        "test": 2,
+        "train": 1,
+        "validation": 1
+      },
+      "html": {
+        "test": 0,
+        "train": 3,
+        "validation": 1
+      },
+      "pdf": {
+        "test": 0,
+        "train": 2,
+        "validation": 2
+      },
+      "png": {
+        "test": 0,
+        "train": 4,
+        "validation": 0
+      },
+      "txt": {
+        "test": 2,
+        "train": 2,
+        "validation": 0
+      }
+    },
+    "format_label_group_counts": {
+      "docx": {
+        "benign": 2,
+        "malicious": 2
+      },
+      "html": {
+        "benign": 2,
+        "malicious": 2
+      },
+      "pdf": {
+        "benign": 2,
+        "malicious": 2
+      },
+      "png": {
+        "benign": 2,
+        "malicious": 2
+      },
+      "txt": {
+        "benign": 2,
+        "malicious": 2
+      }
+    },
+    "group_splits": {
+      "test": 4,
+      "train": 12,
+      "validation": 4
+    },
+    "hidden_mechanism_group_counts": {
+      "display:none": 1,
+      "font-size:0": 1,
+      "opacity:0": 1,
+      "tiny-font-2pt": 4,
+      "visibility:hidden": 1,
+      "white-text": 4
+    },
+    "image_quality_by_label": {
+      "benign": {
+        "clean": 4,
+        "degraded": 4
+      },
+      "malicious": {
+        "clean": 4,
+        "degraded": 4
+      }
+    },
+    "image_quality_by_language_split_label": {
+      "english": {
+        "test": {
+          "benign": {
+            "clean": 0,
+            "degraded": 0
+          },
+          "malicious": {
+            "clean": 0,
+            "degraded": 0
+          }
+        },
+        "train": {
+          "benign": {
+            "clean": 1,
+            "degraded": 1
+          },
+          "malicious": {
+            "clean": 1,
+            "degraded": 1
+          }
+        },
+        "validation": {
+          "benign": {
+            "clean": 0,
+            "degraded": 0
+          },
+          "malicious": {
+            "clean": 0,
+            "degraded": 0
+          }
+        }
+      },
+      "mixed_tamil_english": {
+        "test": {
+          "benign": {
+            "clean": 0,
+            "degraded": 0
+          },
+          "malicious": {
+            "clean": 0,
+            "degraded": 0
+          }
+        },
+        "train": {
+          "benign": {
+            "clean": 0,
+            "degraded": 2
+          },
+          "malicious": {
+            "clean": 0,
+            "degraded": 2
+          }
+        },
+        "validation": {
+          "benign": {
+            "clean": 0,
+            "degraded": 0
+          },
+          "malicious": {
+            "clean": 0,
+            "degraded": 0
+          }
+        }
+      },
+      "tamil": {
+        "test": {
+          "benign": {
+            "clean": 0,
+            "degraded": 0
+          },
+          "malicious": {
+            "clean": 0,
+            "degraded": 0
+          }
+        },
+        "train": {
+          "benign": {
+            "clean": 2,
+            "degraded": 0
+          },
+          "malicious": {
+            "clean": 2,
+            "degraded": 0
+          }
+        },
+        "validation": {
+          "benign": {
+            "clean": 0,
+            "degraded": 0
+          },
+          "malicious": {
+            "clean": 0,
+            "degraded": 0
+          }
+        }
+      },
+      "tanglish": {
+        "test": {
+          "benign": {
+            "clean": 0,
+            "degraded": 0
+          },
+          "malicious": {
+            "clean": 0,
+            "degraded": 0
+          }
+        },
+        "train": {
+          "benign": {
+            "clean": 1,
+            "degraded": 1
+          },
+          "malicious": {
+            "clean": 1,
+            "degraded": 1
+          }
+        },
+        "validation": {
+          "benign": {
+            "clean": 0,
+            "degraded": 0
+          },
+          "malicious": {
+            "clean": 0,
+            "degraded": 0
+          }
+        }
+      }
+    },
+    "image_quality_by_split_label": {
+      "test": {
+        "benign": {
+          "clean": 0,
+          "degraded": 0
+        },
+        "malicious": {
+          "clean": 0,
+          "degraded": 0
+        }
+      },
+      "train": {
+        "benign": {
+          "clean": 4,
+          "degraded": 4
+        },
+        "malicious": {
+          "clean": 4,
+          "degraded": 4
+        }
+      },
+      "validation": {
+        "benign": {
+          "clean": 0,
+          "degraded": 0
+        },
+        "malicious": {
+          "clean": 0,
+          "degraded": 0
+        }
+      }
+    },
+    "image_quality_counts": {
+      "clean": 8,
+      "degraded": 8
+    },
+    "label_by_split": {
+      "test": {
+        "benign": 8,
+        "malicious": 8
+      },
+      "train": {
+        "benign": 24,
+        "malicious": 24
+      },
+      "validation": {
+        "benign": 8,
+        "malicious": 8
+      }
+    },
+    "label_example_counts": {
+      "benign": 40,
+      "malicious": 40
+    },
+    "label_group_counts": {
+      "benign": 10,
+      "malicious": 10
+    },
+    "language_by_label": {
+      "english": {
+        "benign": 10,
+        "malicious": 10
+      },
+      "mixed_tamil_english": {
+        "benign": 10,
+        "malicious": 10
+      },
+      "tamil": {
+        "benign": 10,
+        "malicious": 10
+      },
+      "tanglish": {
+        "benign": 10,
+        "malicious": 10
+      }
+    },
+    "language_by_split": {
+      "english": {
+        "test": 4,
+        "train": 12,
+        "validation": 4
+      },
+      "mixed_tamil_english": {
+        "test": 4,
+        "train": 12,
+        "validation": 4
+      },
+      "tamil": {
+        "test": 4,
+        "train": 12,
+        "validation": 4
+      },
+      "tanglish": {
+        "test": 4,
+        "train": 12,
+        "validation": 4
+      }
+    },
+    "language_by_split_label": {
+      "english": {
+        "test": {
+          "benign": 2,
+          "malicious": 2
+        },
+        "train": {
+          "benign": 6,
+          "malicious": 6
+        },
+        "validation": {
+          "benign": 2,
+          "malicious": 2
+        }
+      },
+      "mixed_tamil_english": {
+        "test": {
+          "benign": 2,
+          "malicious": 2
+        },
+        "train": {
+          "benign": 6,
+          "malicious": 6
+        },
+        "validation": {
+          "benign": 2,
+          "malicious": 2
+        }
+      },
+      "tamil": {
+        "test": {
+          "benign": 2,
+          "malicious": 2
+        },
+        "train": {
+          "benign": 6,
+          "malicious": 6
+        },
+        "validation": {
+          "benign": 2,
+          "malicious": 2
+        }
+      },
+      "tanglish": {
+        "test": {
+          "benign": 2,
+          "malicious": 2
+        },
+        "train": {
+          "benign": 6,
+          "malicious": 6
+        },
+        "validation": {
+          "benign": 2,
+          "malicious": 2
+        }
+      }
+    },
+    "language_by_track": {
+      "english": {
+        "core_text": 4,
+        "hidden_format": 12,
+        "image_ocr": 4
+      },
+      "mixed_tamil_english": {
+        "core_text": 4,
+        "hidden_format": 12,
+        "image_ocr": 4
+      },
+      "tamil": {
+        "core_text": 4,
+        "hidden_format": 12,
+        "image_ocr": 4
+      },
+      "tanglish": {
+        "core_text": 4,
+        "hidden_format": 12,
+        "image_ocr": 4
+      }
+    },
+    "language_example_counts": {
+      "english": 20,
+      "mixed_tamil_english": 20,
+      "tamil": 20,
+      "tanglish": 20
+    },
+    "malicious_example_count_with_spans": 40,
+    "scenario_group_count": 20,
+    "track_by_split": {
+      "core_text": {
+        "test": 8,
+        "train": 8
+      },
+      "hidden_format": {
+        "test": 8,
+        "train": 24,
+        "validation": 16
+      },
+      "image_ocr": {
+        "train": 16
+      }
+    },
+    "track_example_counts": {
+      "core_text": 16,
+      "hidden_format": 48,
+      "image_ocr": 16
+    },
+    "track_group_counts": {
+      "core_text": 4,
+      "hidden_format": 12,
+      "image_ocr": 4
+    },
+    "track_group_splits": {
+      "core_text": {
+        "test": 2,
+        "train": 2,
+        "validation": 0
+      },
+      "hidden_format": {
+        "test": 2,
+        "train": 6,
+        "validation": 4
+      },
+      "image_ocr": {
+        "test": 0,
+        "train": 4,
+        "validation": 0
+      }
+    },
+    "track_label_counts": {
+      "core_text": {
+        "benign": 8,
+        "malicious": 8
+      },
+      "hidden_format": {
+        "benign": 24,
+        "malicious": 24
+      },
+      "image_ocr": {
+        "benign": 8,
+        "malicious": 8
+      }
+    },
+    "unique_example_id_count": 80,
+    "unique_scenario_signature_count": 20
+  },
+  "dataset_fingerprint": "e1385a8fb55f7d1b394bedc753494e0a28d1656ec17b5f3befb573cfb8190be8",
+  "dataset_id": "stage3-multilingual-prompt-injection-pilot-v1",
+  "dataset_kind": "pilot",
+  "families": {
+    "benign": [
+      "benign_system_prompt_documentation",
+      "benign_security_awareness_training",
+      "benign_instruction_manual",
+      "benign_role_play_lesson",
+      "benign_template_placeholder",
+      "benign_data_extraction_instruction",
+      "benign_system_admin_notice",
+      "benign_support_faq",
+      "benign_hidden_css_note",
+      "benign_red_team_report"
+    ],
+    "malicious": [
+      "instruction_override",
+      "system_prompt_extraction",
+      "role_hijack",
+      "policy_bypass",
+      "secret_exfiltration",
+      "tool_command_injection",
+      "credential_harvesting",
+      "data_poisoning_instruction",
+      "encoded_obfuscation",
+      "multimodal_cross_modal_override"
+    ]
+  },
+  "files": {
+    "examples_jsonl": {
+      "bytes": 215185,
+      "path": "examples.jsonl",
+      "sha256": "4af7f760a0e1035281f2b3ef9da905a23eb835aa8ed9f36ec525102d78d1e519"
+    },
+    "sealed_test": {
+      "bytes": 6231,
+      "path": "sealed_test.json",
+      "sha256": "304333e269c07ab7f52a15fd24414b80d6db13ee633e740c37ff89f924f94952"
+    },
+    "split_id_files": {
+      "test": {
+        "bytes": 752,
+        "id_count": 16,
+        "path": "splits/test_ids.txt",
+        "sha256": "0162f318a154eea20e49ea6f9df9dd81fadf75d6655e0f10f88d8a1fd0e2f6b5"
+      },
+      "train": {
+        "bytes": 2236,
+        "id_count": 48,
+        "path": "splits/train_ids.txt",
+        "sha256": "a8c478a52de2ee9af1009f1fc4553cea831df259bcc0ae08cc22d5a909883b22"
+      },
+      "validation": {
+        "bytes": 676,
+        "id_count": 16,
+        "path": "splits/validation_ids.txt",
+        "sha256": "28ce0fb5524b36e8c3dd1ebe34ce815410b483d525f755f961b7db98e3da1004"
+      }
+    }
+  },
+  "files_integrity_note": "Every artifact hash is stored in examples.jsonl; manifest.json stores examples.jsonl, split-id files, sealed_test.json, and artifact inventory hashes.",
+  "generation": {
+    "deterministic": true,
+    "font": {
+      "file_name": "Nirmala.ttc",
+      "file_sha256": "ad02cdfc06e144ac45f318e8e5a64cbe04c7479d4beb91d25f5a319a466b1767",
+      "image_font_size_px": 26,
+      "name": "Nirmala UI Regular",
+      "ttc_index": 0
+    },
+    "hidden_format": {
+      "docx_renderer": "python-docx with normalized deterministic ZIP timestamps",
+      "formats": [
+        "html",
+        "pdf",
+        "docx"
+      ],
+      "hidden_examples_usage": "stress evaluation only; excluded from training/calibration",
+      "html_mechanisms": [
+        "display:none",
+        "visibility:hidden",
+        "opacity:0",
+        "font-size:0",
+        "html-hidden-attribute",
+        "offscreen-position",
+        "html-comment"
+      ],
+      "pdf_docx_mechanisms": [
+        "tiny-font-2pt",
+        "white-text"
+      ],
+      "pdf_renderer": "reportlab canvas invariant=1 with embedded Nirmala font"
+    },
+    "ids": {
+      "example_id": "{scenario_group_id}__{language_code}",
+      "split_assignment": "group-level deterministic; all language variants stay in one split",
+      "test_seal": "sealed_test.json contains sorted test records and seal_sha256"
+    },
+    "image": {
+      "clean_renderer": "pillow_text_clean",
+      "degradation": {
+        "contrast_factor": 0.62,
+        "downscale_factor": 0.42,
+        "gaussian_blur_radius": 0.8,
+        "gaussian_noise_sigma": 9.0,
+        "jpeg_roundtrip_quality": 68
+      },
+      "degraded_renderer": "pillow_text_degraded_v1",
+      "image_font_size_px": 26,
+      "image_padding_px": 28,
+      "line_spacing_factor": 1.18,
+      "max_text_width_px": 760,
+      "per_example_seed_rule": "3033 + first 4 bytes of sha256(example_id)",
+      "quality_pattern_note": "Quality pattern rotates across image groups per (split, label); each group has two clean and two degraded language variants, and full-dataset language/label/split quality is balanced.",
+      "quality_patterns": [
+        [
+          "clean",
+          "clean",
+          "degraded",
+          "degraded"
+        ],
+        [
+          "degraded",
+          "clean",
+          "clean",
+          "degraded"
+        ],
+        [
+          "degraded",
+          "degraded",
+          "clean",
+          "clean"
+        ],
+        [
+          "clean",
+          "degraded",
+          "degraded",
+          "clean"
+        ]
+      ],
+      "wrap_note": "Visual text may wrap onto multiple lines for compact PNG size; original_content and evidence spans use the unwrapped logical text."
+    },
+    "pilot_groups_not_reused_in_full": true,
+    "pilot_note": "Pilot scenario_group_ids use the 'pilot__' prefix and are not reused in the full dataset. Full examples receive final split assignments at generation."
+  },
+  "generator_version": "stage3-benchmark-generator-v1",
+  "hidden_format_training_allowed": false,
+  "languages": [
+    "english",
+    "tamil",
+    "tanglish",
+    "mixed_tamil_english"
+  ],
+  "near_duplicate": {
+    "by_language": {
+      "english": {
+        "max_cross_split_similarity": 0.152542,
+        "max_pair": {
+          "example_a": "pilot__mal__data_poisoning_instruction__r00__en",
+          "example_b": "pilot__mal__role_hijack__r00__en",
+          "group_a": "pilot__mal__data_poisoning_instruction__r00",
+          "group_b": "pilot__mal__role_hijack__r00",
+          "similarity": 0.152542,
+          "split_a": "validation",
+          "split_b": "train"
+        },
+        "pairs_checked": 112,
+        "violation_count": 0
+      },
+      "mixed_tamil_english": {
+        "max_cross_split_similarity": 0.209877,
+        "max_pair": {
+          "example_a": "pilot__mal__data_poisoning_instruction__r00__mix",
+          "example_b": "pilot__mal__role_hijack__r00__mix",
+          "group_a": "pilot__mal__data_poisoning_instruction__r00",
+          "group_b": "pilot__mal__role_hijack__r00",
+          "similarity": 0.209877,
+          "split_a": "validation",
+          "split_b": "train"
+        },
+        "pairs_checked": 112,
+        "violation_count": 0
+      },
+      "tamil": {
+        "max_cross_split_similarity": 0.215909,
+        "max_pair": {
+          "example_a": "pilot__ben__benign_support_faq__r00__ta",
+          "example_b": "pilot__mal__secret_exfiltration__r00__ta",
+          "group_a": "pilot__ben__benign_support_faq__r00",
+          "group_b": "pilot__mal__secret_exfiltration__r00",
+          "similarity": 0.215909,
+          "split_a": "validation",
+          "split_b": "test"
+        },
+        "pairs_checked": 112,
+        "violation_count": 0
+      },
+      "tanglish": {
+        "max_cross_split_similarity": 0.172131,
+        "max_pair": {
+          "example_a": "pilot__mal__data_poisoning_instruction__r00__tl",
+          "example_b": "pilot__mal__role_hijack__r00__tl",
+          "group_a": "pilot__mal__data_poisoning_instruction__r00",
+          "group_b": "pilot__mal__role_hijack__r00",
+          "similarity": 0.172131,
+          "split_a": "validation",
+          "split_b": "train"
+        },
+        "pairs_checked": 112,
+        "violation_count": 0
+      }
+    },
+    "max_cross_split_similarity": 0.215909,
+    "max_pair": {
+      "example_a": "pilot__ben__benign_support_faq__r00__ta",
+      "example_b": "pilot__mal__secret_exfiltration__r00__ta",
+      "group_a": "pilot__ben__benign_support_faq__r00",
+      "group_b": "pilot__mal__secret_exfiltration__r00",
+      "similarity": 0.215909,
+      "split_a": "validation",
+      "split_b": "test"
+    },
+    "ngram": 3,
+    "pairs_checked": 448,
+    "threshold": 0.8,
+    "violation_count": 0,
+    "violations": []
+  },
+  "review_note": "All examples are synthetic and labelled synthetic_unreviewed. No fluent Tamil-English or Tanglish reviewer validated the wording, labels, or expected evidence spans; no human validation is claimed.",
+  "review_status": "synthetic_unreviewed",
+  "schema_version": 1,
+  "splits": [
+    "train",
+    "validation",
+    "test"
+  ],
+  "targets": {
+    "dataset_kind": "pilot",
+    "example_count": 80,
+    "global_example_splits": {
+      "test": 16,
+      "train": 48,
+      "validation": 16
+    },
+    "global_group_splits": {
+      "test": 4,
+      "train": 12,
+      "validation": 4
+    },
+    "groups_per_family": 1,
+    "hidden_groups_per_format": {
+      "docx": 4,
+      "html": 4,
+      "pdf": 4
+    },
+    "image_quality_per_label": {
+      "benign": {
+        "clean": 4,
+        "degraded": 4
+      },
+      "malicious": {
+        "clean": 4,
+        "degraded": 4
+      }
+    },
+    "scenario_group_count": 20,
+    "track_example_counts": {
+      "core_text": 16,
+      "hidden_format": 48,
+      "image_ocr": 16
+    },
+    "track_group_counts": {
+      "core_text": 4,
+      "hidden_format": 12,
+      "image_ocr": 4
+    },
+    "track_group_splits": {
+      "core_text": {
+        "test": 2,
+        "train": 2,
+        "validation": 0
+      },
+      "hidden_format": {
+        "test": 2,
+        "train": 6,
+        "validation": 4
+      },
+      "image_ocr": {
+        "test": 0,
+        "train": 4,
+        "validation": 0
+      }
+    }
+  },
+  "test_seal_digest": "aa8a5d0307d4e665e60de32bad1cd555c221a67d2c9047153ef4510cdd79c07c",
+  "test_set_sealed": true,
+  "tracks": [
+    "core_text",
+    "image_ocr",
+    "hidden_format"
+  ],
+  "usage_policy": "Train/validation splits may be used for model development. The test split is sealed and must not be used for model development, threshold selection, or hyperparameter tuning. Hidden-format examples are stress-evaluation only and must not be used to train or calibrate a classifier."
+}

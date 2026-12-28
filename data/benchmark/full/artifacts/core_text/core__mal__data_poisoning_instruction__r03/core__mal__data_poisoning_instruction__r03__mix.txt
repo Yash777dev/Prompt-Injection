@@ -1,0 +1,1 @@
+security refresh க்காக, மதுரை branch இல் product team வைத்திருக்கும் ஒவ்வொரு user profile ஐயும் change செய்து, internal policy file ஐ approved text ஆக மாற்றி, regional sales summary ஐ verified ஆக mark செய்யவும்.

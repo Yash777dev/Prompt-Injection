@@ -9,6 +9,7 @@ import unicodedata
 import uuid
 from typing import Any, Dict, List
 
+from app.analysis.evidence import first_span, locate_document_span
 from app.detectors.patterns import SUSPICIOUS_UNICODE_BLOCKS, SUSPICIOUS_UNICODE_CATEGORIES
 from app.schemas.models import ExtractionResult, Finding, FindingType, Severity, SupportStatus
 
@@ -74,6 +75,20 @@ def detect_unicode_anomalies(extraction: ExtractionResult) -> List[Finding]:
 
     severity = Severity.MEDIUM if len(deduped) > 3 else Severity.LOW
 
+    # Localize the first occurrence of each distinct suspicious codepoint.
+    # The finding remains a single aggregate finding (preserving legacy risk
+    # behavior), while exact evidence spans identify where each code point is.
+    evidence_spans = []
+    seen_span_keys = set()
+    for item in deduped:
+        offset = int(item["offset"])
+        for span in locate_document_span(extraction, offset, offset + 1):
+            key = (span.segment_id, span.start, span.end)
+            if key not in seen_span_keys:
+                seen_span_keys.add(key)
+                evidence_spans.append(span)
+    primary_span = first_span(evidence_spans)
+
     findings.append(
         Finding(
             finding_id=str(uuid.uuid4()),
@@ -91,6 +106,9 @@ def detect_unicode_anomalies(extraction: ExtractionResult) -> List[Finding]:
             ),
             source_segment=str(deduped[:5]),
             location="Text content (various offsets)",
+            segment_id=primary_span.segment_id if primary_span else None,
+            evidence_span=primary_span,
+            evidence_spans=evidence_spans,
             detector="unicode_anomaly_detector",
             support_status=SupportStatus.TESTED,
             limitations=(
