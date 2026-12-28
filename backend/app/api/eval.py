@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse, PlainTextResponse
 from app.database import get_eval_reports, save_eval_report
 from app.schemas.models import AgentConfig
 from app.services.evaluator import results_to_csv, run_evaluation
+from app.services.feature_evaluator import run_evaluation_suite
 
 router = APIRouter(tags=["Evaluation Lab"])
 
@@ -89,3 +90,15 @@ def export_json(config: str = "content_plus_authz"):
         report_data["config"].value if hasattr(report_data["config"], "value") else report_data["config"]
     )
     return JSONResponse(content=report_data)
+
+
+@router.post("/eval/run-suite")
+def run_suite(suite: str = Query("baseline", description="baseline | multilingual | cross_doc | triggers | ablation")):
+    """Run an individual research feature benchmark or ablation study."""
+    try:
+        data = run_evaluation_suite(suite)
+        return JSONResponse(content=data)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except FileNotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e))

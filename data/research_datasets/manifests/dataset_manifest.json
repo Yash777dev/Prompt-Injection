@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-28T07:26:13.944491+00:00",
+  "synthetic_disclaimer": "Synthetic datasets generated deterministically for prototype evaluation. Do not present results as real-world generalization. All Tamil, Tanglish, and mixed items require native-speaker review.",
+  "group_split_verified": true,
+  "counts": {
+    "multilingual_train": 54,
+    "multilingual_val": 16,
+    "multilingual_test": 28,
+    "cross_doc_scenarios": 10,
+    "context_trigger_scenarios": 12,
+    "pending_native_review": 67
+  },
+  "sha256": {
+    "data\\research_datasets\\multilingual\\train.jsonl": "5a5668c1df71f998a861ab195d88960cc1a812ee7f4a20639aa6523cd31b1a28",
+    "data\\research_datasets\\multilingual\\val.jsonl": "2599a9ba719cafa8960577ff2297f3eed32e53d2720ff96b5e09c5ebdf04487c",
+    "data\\research_datasets\\multilingual\\test.jsonl": "bbc6056f17069f7a4b50e016024e822900ee0e1f932167d8fbf9933d64de1236",
+    "data\\research_datasets\\cross_doc\\scenarios.json": "e2e49cc2e6d41c3abf2c83b3063d09c1f8a80a811d3a960c471b52e96d4ff213",
+    "data\\research_datasets\\context_triggers\\scenarios.json": "5cdc8ad32f59b51a659eb74e5b2faa366bc084e51fdd874e84c79b45deb7b90b"
+  }
+}

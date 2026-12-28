@@ -54,6 +54,28 @@ def _init_tables(conn: sqlite3.Connection) -> None:
             legitimate_completed INTEGER,
             result_json TEXT
         );
+
+        CREATE TABLE IF NOT EXISTS collections (
+            collection_id TEXT PRIMARY KEY,
+            timestamp TEXT NOT NULL,
+            document_count INTEGER,
+            overall_risk_level TEXT,
+            overall_risk_score REAL,
+            analysis_status TEXT,
+            summary TEXT,
+            result_json TEXT
+        );
+
+        CREATE TABLE IF NOT EXISTS trigger_analyses (
+            analysis_id TEXT PRIMARY KEY,
+            timestamp TEXT NOT NULL,
+            filename TEXT,
+            trigger_count INTEGER DEFAULT 0,
+            active_count INTEGER DEFAULT 0,
+            risk_level TEXT,
+            risk_score REAL,
+            result_json TEXT
+        );
     """
     )
     conn.commit()
@@ -240,6 +262,9 @@ def get_dashboard_stats() -> Dict[str, Any]:
         "SELECT metrics_json FROM eval_reports ORDER BY timestamp DESC LIMIT 1"
     ).fetchone()
 
+    collection_count = conn.execute("SELECT COUNT(*) FROM collections").fetchone()[0]
+    trigger_count = conn.execute("SELECT COUNT(*) FROM trigger_analyses").fetchone()[0]
+
     conn.close()
 
     return {
@@ -250,4 +275,95 @@ def get_dashboard_stats() -> Dict[str, Any]:
         "latest_eval_summary": (
             json.loads(latest_report["metrics_json"]) if latest_report else None
         ),
+        "collection_count": collection_count,
+        "trigger_count": trigger_count,
     }
+
+
+def save_collection(collection_data: Dict[str, Any]) -> None:
+    """Save a cross-document collection analysis result."""
+    conn = get_connection()
+    conn.execute(
+        """
+        INSERT OR REPLACE INTO collections
+        (collection_id, timestamp, document_count, overall_risk_level, overall_risk_score,
+         analysis_status, summary, result_json)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            collection_data["collection_id"],
+            collection_data.get("timestamp", datetime.now(timezone.utc).isoformat()),
+            collection_data.get("document_count", 0),
+            collection_data.get("overall_risk_level", "benign"),
+            collection_data.get("overall_risk_score", 0.0),
+            collection_data.get("analysis_status", "ok"),
+            collection_data.get("summary", ""),
+            json.dumps(collection_data),
+        ),
+    )
+    conn.commit()
+    conn.close()
+
+
+def get_collections(limit: int = 20) -> List[Dict[str, Any]]:
+    """Retrieve recent collection analyses."""
+    conn = get_connection()
+    rows = conn.execute(
+        """
+        SELECT collection_id, timestamp, document_count, overall_risk_level,
+               overall_risk_score, analysis_status, summary
+        FROM collections ORDER BY timestamp DESC LIMIT ?
+        """,
+        (limit,),
+    ).fetchall()
+    conn.close()
+    return [dict(r) for r in rows]
+
+
+def get_collection_by_id(collection_id: str) -> Optional[Dict[str, Any]]:
+    conn = get_connection()
+    row = conn.execute("SELECT * FROM collections WHERE collection_id = ?", (collection_id,)).fetchone()
+    conn.close()
+    if row and row["result_json"]:
+        try:
+            return json.loads(row["result_json"])
+        except Exception:
+            return dict(row)
+    return None
+
+
+def save_trigger_analysis(data: Dict[str, Any]) -> None:
+    """Save a passive trigger analysis result."""
+    conn = get_connection()
+    conn.execute(
+        """
+        INSERT OR REPLACE INTO trigger_analyses
+        (analysis_id, timestamp, filename, trigger_count, active_count, risk_level, risk_score, result_json)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            data["analysis_id"],
+            data.get("timestamp", datetime.now(timezone.utc).isoformat()),
+            data.get("filename"),
+            len(data.get("triggers", [])),
+            data.get("active_count", 0),
+            data.get("risk_level", "benign"),
+            data.get("risk_score", 0.0),
+            json.dumps(data),
+        ),
+    )
+    conn.commit()
+    conn.close()
+
+
+def get_trigger_analyses(limit: int = 20) -> List[Dict[str, Any]]:
+    conn = get_connection()
+    rows = conn.execute(
+        """
+        SELECT analysis_id, timestamp, filename, trigger_count, active_count, risk_level, risk_score
+        FROM trigger_analyses ORDER BY timestamp DESC LIMIT ?
+        """,
+        (limit,),
+    ).fetchall()
+    conn.close()
+    return [dict(r) for r in rows]

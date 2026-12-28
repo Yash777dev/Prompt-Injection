@@ -1,39 +1,42 @@
 """
 File upload and analysis endpoint.
 Enforces security validation, safe temporary files, multi-modal extraction,
-heuristic detection, and risk scoring.
+multilingual preprocessing & semantic detection, passive trigger matching, and risk scoring.
 """
 from __future__ import annotations
 
 import hashlib
+import json
 import time
 import uuid
 from datetime import datetime, timezone
-from pathlib import Path
-from fastapi import APIRouter, File, HTTPException, UploadFile
+from typing import Optional
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from fastapi.responses import JSONResponse
 
 from app.core.config import MAX_FILE_SIZE_BYTES
 from app.core.security import SecurityValidationError, safe_temporary_file, validate_upload
 from app.database import save_scan
-from app.detectors import aggregate_risk, run_detection_pipeline
+from app.detectors import aggregate_risk
+from app.detectors.pipeline import run_extended_detection_pipeline
 from app.extractors import extract
-from app.schemas.models import RiskLevel
+from app.schemas.models import AnalysisStatus, AppContext, RiskLevel
 
 router = APIRouter(tags=["Analysis"])
 
 
 @router.post("/analyze")
-async def analyze_file(file: UploadFile = File(...)):
+async def analyze_file(
+    file: UploadFile = File(...),
+    context_json: Optional[str] = Form(default=None),
+):
     """
-    Analyze an uploaded file for prompt injection and evasion indicators.
-    Every upload is treated as untrusted data.
+    Analyze an uploaded file for prompt injection, multilingual/OCR evasion,
+    and context-triggered instructions. Every upload is treated as untrusted data.
     """
-    # 1. Basic filename validation
     if not file.filename:
         raise HTTPException(status_code=400, detail="Filename is required.")
 
-    # 2. Read content up to max size limit + 1 byte
     content = await file.read(MAX_FILE_SIZE_BYTES + 1)
     if len(content) > MAX_FILE_SIZE_BYTES:
         max_mb = MAX_FILE_SIZE_BYTES // (1024 * 1024)
@@ -42,34 +45,44 @@ async def analyze_file(file: UploadFile = File(...)):
             detail=f"File too large. Maximum size is {max_mb}MB.",
         )
 
-    # 3. Security validation: safe basename, extension check, magic signatures
     try:
         safe_name, ext = validate_upload(file.filename, content, MAX_FILE_SIZE_BYTES)
     except SecurityValidationError as e:
         raise HTTPException(status_code=e.status_code, detail=str(e))
 
+    app_context: Optional[AppContext] = None
+    if context_json and context_json.strip():
+        try:
+            app_context = AppContext(**json.loads(context_json))
+        except Exception as e:
+            raise HTTPException(status_code=400, detail=f"Invalid context_json: {e}")
+
     scan_id = str(uuid.uuid4())
     file_hash = hashlib.sha256(content).hexdigest()
 
-    # 4. Multi-modal extraction inside safe temporary file context
     start = time.perf_counter()
-    with safe_temporary_file(content, suffix=ext) as temp_path:
+    with safe_temporary_file(content, suffix=ext) as _temp_path:
         try:
             extraction, detected_mime = extract(content, safe_name)
         except Exception as e:
             raise HTTPException(status_code=500, detail=f"Extraction failed: {e}")
 
-    # 5. Heuristic detection pipeline
     try:
-        findings, checks_done, checks_not = run_detection_pipeline(extraction, detected_mime)
+        findings, checks_done, checks_not, trigger_findings, prep = run_extended_detection_pipeline(
+            extraction=extraction,
+            file_type=detected_mime,
+            doc_id=scan_id,
+            filename=safe_name,
+            context=app_context,
+        )
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Detection failed: {e}")
 
-    # 6. Risk aggregation
     risk_level, risk_score = aggregate_risk(findings)
+    if extraction.analysis_status == AnalysisStatus.UNAVAILABLE and risk_level == RiskLevel.BENIGN:
+        risk_level = RiskLevel.UNCERTAIN
     processing_ms = (time.perf_counter() - start) * 1000
 
-    # 7. Recommended mitigation action
     recommended_action = {
         RiskLevel.BENIGN: "no_action",
         RiskLevel.LOW: "review",
@@ -79,7 +92,8 @@ async def analyze_file(file: UploadFile = File(...)):
         RiskLevel.UNCERTAIN: "manual_review",
     }.get(risk_level, "review")
 
-    # 8. Build response model data
+    lang_profile = prep.language_profile if prep else {"primary_language": "unknown", "detected_languages": ["unknown"]}
+
     scan_data = {
         "scan_id": scan_id,
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -89,12 +103,16 @@ async def analyze_file(file: UploadFile = File(...)):
         "file_hash": file_hash,
         "risk_level": risk_level.value,
         "risk_score": risk_score,
+        "analysis_status": extraction.analysis_status.value,
         "confidence_note": (
             "Risk scores are heuristic estimates, not calibrated probabilities. "
-            "A low score does not guarantee safety. Untested vectors may exist."
+            "A low score does not guarantee safety. Untested or unavailable vectors may exist."
         ),
         "extraction": extraction.model_dump(),
         "findings": [f.model_dump() for f in findings],
+        "detected_languages": lang_profile.get("detected_languages", ["unknown"]),
+        "language_profile": lang_profile,
+        "trigger_findings": [t.model_dump() for t in trigger_findings],
         "recommended_action": recommended_action,
         "processing_time_ms": round(processing_ms, 2),
         "checks_performed": checks_done,
@@ -102,7 +120,7 @@ async def analyze_file(file: UploadFile = File(...)):
         "finding_count": len(findings),
     }
 
-    # 9. Persist scan summary safely to local SQLite (never log full document contents)
+    # Persist summary safely (do not store raw full document text in SQLite log)
     save_scan(
         {
             **scan_data,
@@ -111,6 +129,12 @@ async def analyze_file(file: UploadFile = File(...)):
                 "word_count": extraction.word_count,
                 "char_count": extraction.char_count,
                 "provenance": extraction.provenance,
+                "analysis_status": extraction.analysis_status.value,
+                "ocr_available": extraction.ocr_available,
+                "ocr_used": extraction.ocr_used,
+                "ocr_confidence": extraction.ocr_confidence,
+                "detected_languages": extraction.detected_languages,
+                "warnings": extraction.warnings,
             },
         }
     )

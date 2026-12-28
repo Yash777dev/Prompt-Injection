@@ -13,7 +13,28 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 WORKSPACE_ROOT = BASE_DIR.parent
 DATA_DIR = WORKSPACE_ROOT / "data"
 CORPUS_DIR = DATA_DIR / "test_corpus"
+RESEARCH_DATA_DIR = DATA_DIR / "research_datasets"
+MODELS_DIR = Path(os.getenv("GATEWAY_MODELS_DIR", str(DATA_DIR / "models")))
 DB_PATH = Path(os.getenv("GATEWAY_DB_PATH", str(DATA_DIR / "gateway.db")))
+
+# Multilingual Semantic Classifier Configuration
+MULTILINGUAL_BACKEND = os.getenv("MULTILINGUAL_BACKEND", "auto")  # auto | onnx | tfidf | disabled
+MULTILINGUAL_MODEL_PATH = os.getenv(
+    "MULTILINGUAL_MODEL_PATH",
+    str(MODELS_DIR / "multilingual_classifier.joblib"),
+)
+MULTILINGUAL_ONNX_PATH = os.getenv(
+    "MULTILINGUAL_ONNX_PATH",
+    str(MODELS_DIR / "multilingual_encoder.onnx"),
+)
+MULTILINGUAL_THRESHOLD = float(os.getenv("MULTILINGUAL_THRESHOLD", "0.55"))
+
+# OCR Configuration
+OCR_DEFAULT_LANGUAGES = os.getenv("OCR_DEFAULT_LANGUAGES", "tam+eng")
+OCR_REQUIRE_TAMIL = os.getenv("OCR_REQUIRE_TAMIL", "true").lower() in ("1", "true", "yes")
+
+# Cross-Document Collection Limits
+MAX_COLLECTION_FILES = int(os.getenv("MAX_COLLECTION_FILES", "20"))
 
 # Application Metadata
 APP_TITLE = os.getenv("APP_TITLE", "Multimodal Security Gateway")
@@ -59,3 +80,5 @@ RISK_LOW_THRESHOLD = float(os.getenv("RISK_LOW_THRESHOLD", "0.10"))
 # Ensure essential directories exist
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 CORPUS_DIR.mkdir(parents=True, exist_ok=True)
+RESEARCH_DATA_DIR.mkdir(parents=True, exist_ok=True)
+MODELS_DIR.mkdir(parents=True, exist_ok=True)

@@ -8,6 +8,8 @@ import AgentPlayground from './pages/AgentPlayground';
 import EvaluationLab from './pages/EvaluationLab';
 import TestCorpus from './pages/TestCorpus';
 import Research from './pages/Research';
+import Collections from './pages/Collections';
+import Triggers from './pages/Triggers';
 import './index.css';
 
 function App() {
@@ -17,6 +19,8 @@ function App() {
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/analyze" element={<AnalyzeInput />} />
+          <Route path="/collections" element={<Collections />} />
+          <Route path="/triggers" element={<Triggers />} />
           <Route path="/findings" element={<Findings />} />
           <Route path="/mitigation" element={<Mitigation />} />
           <Route path="/agent" element={<AgentPlayground />} />

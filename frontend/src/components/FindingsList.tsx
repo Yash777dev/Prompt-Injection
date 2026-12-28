@@ -19,6 +19,10 @@ import {
   Microscope,
   Activity,
   CheckCircle2,
+  Languages,
+  Brain,
+  Files,
+  Zap,
 } from 'lucide-react';
 
 function getFindingIcon(type: string): React.ReactNode {
@@ -45,6 +49,14 @@ function getFindingIcon(type: string): React.ReactNode {
       return <UploadCloud size={16} />;
     case 'tool_misuse':
       return <Wrench size={16} />;
+    case 'multilingual_injection':
+      return <Languages size={16} />;
+    case 'semantic_injection':
+      return <Brain size={16} />;
+    case 'cross_doc_fragment':
+      return <Files size={16} />;
+    case 'context_trigger':
+      return <Zap size={16} />;
     default:
       return <Search size={16} />;
   }
@@ -61,6 +73,21 @@ function FindingCard({ finding }: { finding: Finding }) {
             {getFindingIcon(finding.finding_type)}
           </span>
           <span className="finding-title">{finding.title}</span>
+          {finding.language && finding.language !== 'unknown' && (
+            <span className="tag" style={{ fontSize: 10.5, padding: '2px 7px' }}>
+              {finding.language}
+            </span>
+          )}
+          {finding.ocr_confidence != null && (
+            <span className="tag" style={{ fontSize: 10.5, padding: '2px 7px', background: '#E0F2FE' }}>
+              OCR {finding.ocr_confidence}%
+            </span>
+          )}
+          {finding.confidence != null && (
+            <span className="tag" style={{ fontSize: 10.5, padding: '2px 7px' }}>
+              conf {Math.round(finding.confidence * 100)}%
+            </span>
+          )}
         </div>
         <div className="flex gap-2" style={{ flexShrink: 0 }}>
           <SeverityBadge severity={finding.severity} />
@@ -85,12 +112,30 @@ function FindingCard({ finding }: { finding: Finding }) {
 
       {expanded && (
         <div className="animate-fade-in" style={{ marginTop: 12 }}>
+          {finding.intent_explanation && (
+            <div style={{ marginBottom: 10, fontSize: 12.5, color: 'var(--text-primary)' }}>
+              <strong>Intent Explanation:</strong> {finding.intent_explanation}
+            </div>
+          )}
+
           {finding.inference && (
             <div className="finding-inference">
               <span style={{ color: 'var(--text-primary)', fontStyle: 'normal', fontWeight: 700 }}>
                 Inference (assessment):
               </span>{' '}
               {finding.inference}
+            </div>
+          )}
+
+          {finding.evidence_span && (
+            <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginBottom: 10 }}>
+              Channel: <code>{finding.evidence_span.channel}</code>
+              {finding.evidence_span.char_start != null && finding.evidence_span.char_end != null && (
+                <> · Offsets: <code>{finding.evidence_span.char_start}–{finding.evidence_span.char_end}</code></>
+              )}
+              {finding.evidence_span.language && (
+                <> · Lang: <code>{finding.evidence_span.language}</code></>
+              )}
             </div>
           )}
 
@@ -161,7 +206,7 @@ export function FindingsList({ findings }: { findings: Finding[] }) {
         </div>
         <p style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: 16 }}>No suspicious findings detected.</p>
         <p style={{ fontSize: 13, marginTop: 6, maxWidth: 420, margin: '6px auto 0' }}>
-          Note: A clean scan does not guarantee safety. No checks are performed for invisible adversarial pixel perturbations.
+          Note: A clean scan does not guarantee safety. Check the capability gaps list for unavailable OCR or untested vectors.
         </p>
       </div>
     );

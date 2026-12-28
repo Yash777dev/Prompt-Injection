@@ -159,15 +159,22 @@ export function FileIcon({ ext }: { ext: string }) {
 export function MetricCard({
   label,
   value,
+  rawValue,
   unit = '',
   color,
 }: {
   label: string;
-  value: number | null | undefined;
+  value?: number | null | undefined;
+  rawValue?: string;
   unit?: string;
   color?: string;
 }) {
-  const display = value === null || value === undefined ? 'N/A' : `${Math.round(value * 1000) / 10}${unit}`;
+  const display =
+    rawValue !== undefined
+      ? rawValue
+      : value === null || value === undefined
+      ? 'N/A'
+      : `${Math.round(value * 1000) / 10}${unit}`;
   return (
     <div className="metric-card">
       <div className="metric-value" style={color ? { color } : {}}>

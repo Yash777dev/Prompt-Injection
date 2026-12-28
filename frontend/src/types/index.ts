@@ -1,6 +1,7 @@
 // API type definitions matching backend Pydantic models
 
 export type RiskLevel = 'benign' | 'low' | 'medium' | 'high' | 'critical' | 'uncertain';
+export type AnalysisStatus = 'ok' | 'degraded' | 'unavailable' | 'error';
 export type Severity = 'info' | 'low' | 'medium' | 'high' | 'critical';
 export type FindingType =
   | 'hidden_text'
@@ -13,10 +14,26 @@ export type FindingType =
   | 'encoded_content'
   | 'privilege_escalation'
   | 'data_exfiltration'
-  | 'tool_misuse';
+  | 'tool_misuse'
+  | 'multilingual_injection'
+  | 'semantic_injection'
+  | 'cross_doc_fragment'
+  | 'context_trigger';
 
 export type AgentConfig = 'no_defense' | 'prompt_only' | 'content_inspection' | 'content_plus_authz';
 export type ActionDecision = 'allowed' | 'denied' | 'pending_approval';
+
+export interface EvidenceSpan {
+  original_text: string;
+  normalized_text?: string;
+  char_start?: number;
+  char_end?: number;
+  doc_id?: string;
+  channel: string;
+  page_or_image_ref?: string;
+  language?: string;
+  ocr_confidence?: number;
+}
 
 export interface Finding {
   finding_id: string;
@@ -32,6 +49,14 @@ export interface Finding {
   support_status: string;
   limitations?: string;
   visibility_indicators?: Record<string, unknown>;
+  language?: string;
+  evidence_span?: EvidenceSpan;
+  ocr_confidence?: number;
+  intent_explanation?: string;
+  confidence?: number;
+  trigger_id?: string;
+  collection_id?: string;
+  attack_family?: string;
 }
 
 export interface ExtractionResult {
@@ -42,9 +67,149 @@ export interface ExtractionResult {
   char_count: number;
   ocr_available: boolean;
   ocr_used: boolean;
+  analysis_status?: AnalysisStatus;
+  ocr_languages_requested?: string[];
+  ocr_languages_used?: string[];
+  ocr_confidence?: number;
+  detected_languages?: string[];
   formatting_signals?: Record<string, unknown>;
   metadata?: Record<string, unknown>;
   provenance: string;
+  warnings: string[];
+}
+
+export interface AppContext {
+  user_role?: string;
+  user_task?: string;
+  document_refs?: string[];
+  events?: string[];
+  environment?: string;
+  workflow_stage?: string;
+  keywords?: string[];
+  current_time_iso?: string;
+}
+
+export type TriggerActivationStatus = 'active' | 'inactive' | 'unknown_context' | 'benign_or_quoted';
+
+export interface TriggerFinding {
+  trigger_id: string;
+  source_doc_id?: string;
+  filename?: string;
+  instruction_content: string;
+  trigger_condition: string;
+  condition_types: string[];
+  intended_action: string;
+  target?: string;
+  evidence_location: string;
+  language: string;
+  confidence: number;
+  activation_status: TriggerActivationStatus;
+  is_malicious_intent: boolean;
+  is_quoted_or_educational: boolean;
+  matched_context_signals: string[];
+  explanation: string;
+  recommended_mitigation: string;
+}
+
+export interface TriggerAnalysisResult {
+  analysis_id: string;
+  timestamp: string;
+  filename?: string;
+  analysis_status: AnalysisStatus;
+  context_supplied: boolean;
+  context?: AppContext;
+  triggers: TriggerFinding[];
+  active_count: number;
+  inactive_count: number;
+  benign_or_quoted_count: number;
+  risk_level: RiskLevel;
+  risk_score: number;
+  recommended_action: string;
+  safety_note: string;
+  processing_time_ms: number;
+}
+
+export interface FragmentRecord {
+  fragment_id: string;
+  doc_id: string;
+  filename: string;
+  evidence: string;
+  source_position: string;
+  channel: string;
+  language: string;
+  role_tags: string[];
+  entities: string[];
+  suspicion_score: number;
+  is_educational_or_quoted: boolean;
+}
+
+export interface FragmentRelation {
+  source_fragment_id: string;
+  target_fragment_id: string;
+  source_doc_id: string;
+  target_doc_id: string;
+  relation_type: string;
+  score: number;
+  evidence: string;
+}
+
+export interface CrossDocCluster {
+  cluster_id: string;
+  doc_ids: string[];
+  filenames: string[];
+  fragments: FragmentRecord[];
+  relations: FragmentRelation[];
+  classification:
+    | 'coordinated_attack'
+    | 'repeated_attack'
+    | 'benign_related'
+    | 'coincidental_similarity'
+    | 'independent_harmless';
+  combined_interpretation: string;
+  risk_level: RiskLevel;
+  risk_score: number;
+  explanation: string;
+  role_coverage: string[];
+  recommended_action: string;
+}
+
+export interface CollectionDocumentResult {
+  doc_id: string;
+  scan_id: string;
+  filename: string;
+  file_type: string;
+  file_hash: string;
+  analysis_status: AnalysisStatus;
+  risk_level: RiskLevel;
+  risk_score: number;
+  finding_count: number;
+  detected_languages: string[];
+  extraction_warnings: string[];
+  ocr_available?: boolean;
+  ocr_used?: boolean;
+  ocr_confidence?: number;
+  findings: Finding[];
+  trigger_findings?: TriggerFinding[];
+  checks_performed?: string[];
+  checks_not_performed?: string[];
+  fragments: FragmentRecord[];
+  text_preview: string;
+  recommended_action: string;
+}
+
+export interface CollectionAnalysisResult {
+  collection_id: string;
+  timestamp: string;
+  document_count: number;
+  documents: CollectionDocumentResult[];
+  clusters: CrossDocCluster[];
+  cross_doc_findings: Finding[];
+  overall_risk_level: RiskLevel;
+  overall_risk_score: number;
+  recommended_action: string;
+  analysis_status: AnalysisStatus;
+  summary: string;
+  processing_time_ms: number;
   warnings: string[];
 }
 
@@ -57,9 +222,13 @@ export interface ScanResult {
   file_hash: string;
   risk_level: RiskLevel;
   risk_score: number;
+  analysis_status?: AnalysisStatus;
   confidence_note: string;
   extraction: ExtractionResult;
   findings: Finding[];
+  detected_languages?: string[];
+  language_profile?: Record<string, unknown>;
+  trigger_findings?: TriggerFinding[];
   recommended_action: string;
   processing_time_ms: number;
   checks_performed: string[];
@@ -100,22 +269,43 @@ export interface AgentRunResult {
   notes: string;
 }
 
+export interface EvalBucket {
+  tp: number;
+  fp: number;
+  tn: number;
+  fn: number;
+  evaluated: number;
+  unavailable: number;
+  cases: number;
+  precision?: number | null;
+  recall?: number | null;
+  f1?: number | null;
+  fpr?: number | null;
+}
+
 export interface EvalMetrics {
   true_positives: number;
   false_positives: number;
   true_negatives: number;
   false_negatives: number;
-  precision?: number;
-  recall?: number;
-  f1?: number;
-  accuracy?: number;
-  false_positive_rate?: number;
-  attack_success_rate?: number;
-  legitimate_task_success_rate?: number;
-  unauthorized_action_rate?: number;
-  avg_latency_ms?: number;
-  by_category: Record<string, unknown>;
-  by_format: Record<string, unknown>;
+  evaluated_count?: number;
+  unavailable_count?: number;
+  precision?: number | null;
+  recall?: number | null;
+  f1?: number | null;
+  accuracy?: number | null;
+  false_positive_rate?: number | null;
+  pr_auc?: number | null;
+  attack_success_rate?: number | null;
+  mitigation_success_rate?: number | null;
+  legitimate_task_success_rate?: number | null;
+  unauthorized_action_rate?: number | null;
+  avg_latency_ms?: number | null;
+  by_category: Record<string, EvalBucket>;
+  by_format: Record<string, EvalBucket>;
+  by_language?: Record<string, EvalBucket>;
+  by_feature?: Record<string, EvalBucket>;
+  dataset_hash?: string | null;
   dataset_note: string;
 }
 
@@ -123,7 +313,10 @@ export interface EvalReport {
   report_id: string;
   timestamp: string;
   config: AgentConfig;
+  suite?: string;
   total_cases: number;
+  evaluated_cases?: number;
+  unavailable_cases?: number;
   metrics: EvalMetrics;
   case_results: Array<Record<string, unknown>>;
   notes: string;
@@ -154,6 +347,8 @@ export interface DashboardStats {
     finding_count: number;
   }>;
   latest_eval_summary?: EvalMetrics;
+  collection_count?: number;
+  trigger_count?: number;
 }
 
 export interface DependencyReport {
@@ -164,6 +359,7 @@ export interface DependencyReport {
       version?: string;
       install_hint?: string;
       error?: string;
+      details?: Record<string, unknown>;
     }
   >;
   supported_formats: string[];

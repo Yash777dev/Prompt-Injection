@@ -2,50 +2,70 @@ import { useState, useCallback } from 'react';
 import { Upload, X, FileText, AlertTriangle } from 'lucide-react';
 
 interface DropzoneProps {
-  onFileAccepted: (file: File) => void;
+  onFileAccepted?: (file: File) => void;
+  onFilesAccepted?: (files: File[]) => void;
+  multiple?: boolean;
+  maxFiles?: number;
   accept?: string;
   maxSizeMB?: number;
   disabled?: boolean;
 }
 
-const ACCEPTED_TYPES = '.txt,.html,.htm,.pdf,.docx,.png,.jpg,.jpeg,.webp';
+const ACCEPTED_TYPES = '.txt,.html,.htm,.pdf,.docx,.png,.jpg,.jpeg,.webp,.json';
 
 export function FileDropzone({
   onFileAccepted,
+  onFilesAccepted,
+  multiple = false,
+  maxFiles = 20,
   accept = ACCEPTED_TYPES,
   maxSizeMB = 10,
   disabled = false,
 }: DropzoneProps) {
   const [dragging, setDragging] = useState(false);
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [error, setError] = useState<string>('');
 
   const validate = useCallback(
     (file: File): string | null => {
       if (file.size > maxSizeMB * 1024 * 1024) {
-        return `File too large. Maximum: ${maxSizeMB}MB`;
+        return `File '${file.name}' too large. Maximum: ${maxSizeMB}MB`;
       }
-      const ext = '.' + file.name.split('.').pop()?.toLowerCase();
+      const ext = '.' + (file.name.split('.').pop()?.toLowerCase() || '');
       if (accept && !accept.split(',').includes(ext)) {
-        return `Unsupported file type: ${ext}. Supported: ${accept}`;
+        return `Unsupported file type: ${ext} (${file.name})`;
       }
       return null;
     },
     [accept, maxSizeMB]
   );
 
-  const handleFile = useCallback(
-    (file: File) => {
-      const err = validate(file);
-      if (err) {
-        setError(err);
-        return;
+  const handleFiles = useCallback(
+    (fileList: File[]) => {
+      if (!fileList.length) return;
+      const valid: File[] = [];
+      const errs: string[] = [];
+      for (const f of fileList) {
+        const err = validate(f);
+        if (err) errs.push(err);
+        else valid.push(f);
       }
-      setError('');
-      setSelectedFile(file);
-      onFileAccepted(file);
+      if (errs.length) {
+        setError(errs.join('; '));
+      } else {
+        setError('');
+      }
+      if (!valid.length) return;
+
+      const sliced = multiple ? valid.slice(0, maxFiles) : [valid[0]];
+      setSelectedFiles(sliced);
+      if (onFilesAccepted) {
+        onFilesAccepted(sliced);
+      } else if (onFileAccepted) {
+        onFileAccepted(sliced[0]);
+      }
     },
-    [validate, onFileAccepted]
+    [validate, multiple, maxFiles, onFilesAccepted, onFileAccepted]
   );
 
   const onDrop = useCallback(
@@ -53,23 +73,24 @@ export function FileDropzone({
       e.preventDefault();
       setDragging(false);
       if (disabled) return;
-      const file = e.dataTransfer.files[0];
-      if (file) handleFile(file);
+      handleFiles(Array.from(e.dataTransfer.files));
     },
-    [disabled, handleFile]
+    [disabled, handleFiles]
   );
 
   const onInputChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
-      const file = e.target.files?.[0];
-      if (file) handleFile(file);
+      const files = Array.from(e.target.files || []);
+      e.target.value = '';
+      handleFiles(files);
     },
-    [handleFile]
+    [handleFiles]
   );
 
   const clear = (e: React.MouseEvent) => {
     e.stopPropagation();
-    setSelectedFile(null);
+    e.preventDefault();
+    setSelectedFiles([]);
     setError('');
   };
 
@@ -85,25 +106,35 @@ export function FileDropzone({
         <input
           type="file"
           accept={accept}
+          multiple={multiple}
           onChange={onInputChange}
           disabled={disabled}
           style={{ display: 'none' }}
         />
 
-        {selectedFile ? (
+        {selectedFiles.length > 0 ? (
           <div>
-            <div style={{ display: 'inline-flex', marginBottom: 12 }}>
-              <FileText size={42} color="#191A23" strokeWidth={2} />
+            <div style={{ display: 'inline-flex', marginBottom: 10 }}>
+              <FileText size={38} color="#191A23" strokeWidth={2} />
             </div>
-            <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>{selectedFile.name}</h3>
-            <p style={{ fontWeight: 600 }}>{(selectedFile.size / 1024).toFixed(1)} KB</p>
+            <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 4 }}>
+              {selectedFiles.length === 1
+                ? selectedFiles[0].name
+                : `${selectedFiles.length} files selected`}
+            </h3>
+            <p style={{ fontWeight: 600, fontSize: 12.5 }}>
+              {selectedFiles.length === 1
+                ? `${(selectedFiles[0].size / 1024).toFixed(1)} KB`
+                : selectedFiles.map(f => f.name).slice(0, 4).join(', ') +
+                  (selectedFiles.length > 4 ? ` +${selectedFiles.length - 4} more` : '')}
+            </p>
             <button
               type="button"
               className="btn btn-secondary btn-sm"
               onClick={clear}
-              style={{ marginTop: 14 }}
+              style={{ marginTop: 12 }}
             >
-              <X size={14} /> Remove File
+              <X size={14} /> Clear Selection
             </button>
           </div>
         ) : (
@@ -111,9 +142,11 @@ export function FileDropzone({
             <div className="dropzone-icon">
               <Upload size={24} color="#191A23" strokeWidth={2.5} />
             </div>
-            <h3>Drop file here or click to browse</h3>
-            <p>Supports: TXT, HTML, PDF, DOCX, PNG, JPEG, WEBP</p>
-            <p style={{ marginTop: 4, fontWeight: 600 }}>Maximum {maxSizeMB}MB</p>
+            <h3>{multiple ? 'Drop 1 or multiple files here' : 'Drop file here or click to browse'}</h3>
+            <p>Supports: TXT, HTML, PDF, DOCX, PNG, JPEG, WEBP{multiple ? ', + optional context JSON' : ''}</p>
+            <p style={{ marginTop: 4, fontWeight: 600 }}>
+              {multiple ? `1 file = full scan · 2–${maxFiles} files = adds Cross-Document check · Max ${maxSizeMB}MB/file` : `Maximum ${maxSizeMB}MB`}
+            </p>
           </div>
         )}
       </label>

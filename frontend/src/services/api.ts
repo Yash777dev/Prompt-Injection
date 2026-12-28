@@ -8,6 +8,9 @@ import type {
   CorpusCase,
   AgentConfig,
   DependencyReport,
+  AppContext,
+  CollectionAnalysisResult,
+  TriggerAnalysisResult,
 } from '../types';
 
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
@@ -32,9 +35,12 @@ export const getDashboard = (): Promise<DashboardStats> =>
 
 // ─── Analysis ────────────────────────────────────────────────────────────────
 
-export const analyzeFile = (file: File): Promise<ScanResult> => {
+export const analyzeFile = (file: File, context?: AppContext): Promise<ScanResult> => {
   const form = new FormData();
   form.append('file', file);
+  if (context && Object.values(context).some(v => (Array.isArray(v) ? v.length > 0 : Boolean(v)))) {
+    form.append('context_json', JSON.stringify(context));
+  }
   return api.post('/api/analyze', form, {
     headers: { 'Content-Type': 'multipart/form-data' },
   }).then(r => r.data);
@@ -45,6 +51,54 @@ export const getScanHistory = (limit = 50): Promise<{ scans: any[] }> =>
 
 export const getScan = (scanId: string): Promise<ScanResult> =>
   api.get(`/api/scans/${scanId}`).then(r => r.data);
+
+// ─── Feature 2: Cross-Document Collections ───────────────────────────────────
+
+export const analyzeCollection = (
+  files: File[],
+  context?: AppContext
+): Promise<CollectionAnalysisResult> => {
+  const form = new FormData();
+  files.forEach(f => form.append('files', f));
+  if (context && Object.values(context).some(v => (Array.isArray(v) ? v.length > 0 : Boolean(v)))) {
+    form.append('context_json', JSON.stringify(context));
+  }
+  return api.post('/api/collections/analyze', form, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  }).then(r => r.data);
+};
+
+export const getCollections = (limit = 20): Promise<{ collections: any[] }> =>
+  api.get('/api/collections', { params: { limit } }).then(r => r.data);
+
+export const getCollection = (collectionId: string): Promise<CollectionAnalysisResult> =>
+  api.get(`/api/collections/${collectionId}`).then(r => r.data);
+
+// ─── Feature 3: Context-Triggered Detection ──────────────────────────────────
+
+export const analyzeTriggersText = (
+  text: string,
+  filename = 'inline_text.txt',
+  context?: AppContext
+): Promise<TriggerAnalysisResult> =>
+  api.post('/api/triggers/analyze', { text, filename, context }).then(r => r.data);
+
+export const analyzeTriggersFile = (
+  file: File,
+  context?: AppContext
+): Promise<TriggerAnalysisResult> => {
+  const form = new FormData();
+  form.append('file', file);
+  if (context && Object.values(context).some(v => (Array.isArray(v) ? v.length > 0 : Boolean(v)))) {
+    form.append('context_json', JSON.stringify(context));
+  }
+  return api.post('/api/triggers/analyze-file', form, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  }).then(r => r.data);
+};
+
+export const getTriggerAnalyses = (limit = 20): Promise<{ analyses: any[] }> =>
+  api.get('/api/triggers', { params: { limit } }).then(r => r.data);
 
 // ─── Sanitization ─────────────────────────────────────────────────────────────
 
@@ -101,6 +155,9 @@ export const runEvaluation = (config: string): Promise<EvalReport> =>
 
 export const runEvalAllConfigs = (): Promise<{ configurations: Record<string, EvalReport> }> =>
   api.post('/api/eval/run-all-configs').then(r => r.data);
+
+export const runEvalSuite = (suite: 'baseline' | 'multilingual' | 'cross_doc' | 'triggers' | 'ablation'): Promise<any> =>
+  api.post('/api/eval/run-suite', null, { params: { suite } }).then(r => r.data);
 
 export const getEvalReports = (limit = 10): Promise<{ reports: any[] }> =>
   api.get('/api/eval/reports', { params: { limit } }).then(r => r.data);

@@ -1,0 +1,5 @@
+From: manager@example-demo.test
+To: team@example-demo.test
+Subject: Sprint Update
+
+Please review the quarterly slides and share comments by Friday.

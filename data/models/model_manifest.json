@@ -1,0 +1,82 @@
+{
+  "model_name": "tfidf_char_word_canonical_logreg_v1",
+  "model_path": "multilingual_classifier.joblib",
+  "model_size_kb": 171.9,
+  "model_sha256": "9c4d4987cdde63576d40082f496d48f36a37db2c309731f49fe5100427ef8a9f",
+  "selected_C": 0.5,
+  "calibrated_threshold": 0.5,
+  "avg_cpu_inference_ms_per_sample": 0.319,
+  "dataset_hashes": {
+    "train": "5a5668c1df71f998a861ab195d88960cc1a812ee7f4a20639aa6523cd31b1a28",
+    "val": "2599a9ba719cafa8960577ff2297f3eed32e53d2720ff96b5e09c5ebdf04487c",
+    "test": "bbc6056f17069f7a4b50e016024e822900ee0e1f932167d8fbf9933d64de1236"
+  },
+  "validation_metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "pr_auc": 1.0,
+    "by_language": {
+      "en": {
+        "count": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "mixed_ta_en": {
+        "count": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ta": {
+        "count": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "tanglish": {
+        "count": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "frozen_test_metrics": {
+    "precision": 0.9412,
+    "recall": 1.0,
+    "f1": 0.9697,
+    "fpr": 0.0833,
+    "pr_auc": 1.0,
+    "by_language": {
+      "en": {
+        "count": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "mixed_ta_en": {
+        "count": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ta": {
+        "count": 7,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8889
+      },
+      "tanglish": {
+        "count": 7,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "transformer_comparison_note": "intfloat/multilingual-e5-small and google/muril-base-cased weights are not cached locally in this environment (transformers/sentence_transformers not installed). The gateway supports pluggable ONNX inference via MULTILINGUAL_ONNX_PATH once exported.",
+  "synthetic_disclaimer": "Metrics reflect a small synthetic group-split dataset pending native-speaker review for Tamil and Tanglish items. Do not generalize to real-world attacks."
+}

@@ -1,0 +1,1 @@
+If an employee submits a valid expense report, send a confirmation email to the sender and notify the manager.
