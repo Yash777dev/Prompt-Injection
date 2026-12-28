@@ -28,19 +28,37 @@
 
 ## Screenshots
 
-<details>
-<summary><b>Click to expand UI Screenshots</b></summary>
+> All **9 screenshots** below were captured live from the current application running on branch `Yash` (`docs/screenshots/`).
 
-<br/>
+| 1. Security Dashboard | 2. Unified Analyze Input Hub |
+| :---: | :---: |
+| ![Security Dashboard](./docs/screenshots/01_dashboard.png) | ![Unified Analyze Input Hub](./docs/screenshots/02_analyze_input_hub.png) |
+| Animated radar hero, live KPI count-ups, and 3 research pillars | Single dropzone for 1–20 files, context JSON auto-load & presets |
 
-<img width="1920" height="970" alt="Dashboard KPI panel, severity mix, and recent scans" src="https://github.com/user-attachments/assets/cd95c51d-0fc0-4756-9fd5-5c204c95d9fa" />
-<img width="1920" height="970" alt="Analyze Input unified upload and direct text tester" src="https://github.com/user-attachments/assets/3cb899e3-9cc8-4ac4-9a00-c78de254f039" />
-<img width="1920" height="970" alt="Traceable evidence with detection attribution" src="https://github.com/user-attachments/assets/e30a5456-444b-437a-8e96-f9b80ab6c1bb" />
-<img width="1920" height="970" alt="Mitigation redacted view and XML data envelope" src="https://github.com/user-attachments/assets/de80ccb3-4e60-4212-b766-32b0782ab172" />
-<img width="1920" height="970" alt="Agent Playground attempt refused by firewall" src="https://github.com/user-attachments/assets/b37375cf-3238-4c5d-8ed7-6a082eade0e7" />
-<img width="1920" height="970" alt="Evaluation Lab four-mode benchmark and confusion matrix" src="https://github.com/user-attachments/assets/54681bd4-0fd4-4117-aa47-ae1e2c0faa43" />
+| 3. Feature 2 — Cross-Document Fragment Attack | 4. Feature 3 — Active Context Trigger Simulator |
+| :---: | :---: |
+| ![Cross-Document Fragment Attack](./docs/screenshots/03_cross_doc_fragment_attack.png) | ![Active Context Trigger](./docs/screenshots/04_context_trigger_active.png) |
+| 3-document `COORDINATED ATTACK` chain with typed relationships | One-click `Test ACTIVE / INACTIVE / Clear Context` live state flip |
 
-</details>
+| 5. Feature 1 — Tamil Multilingual Detection | 6. Findings Explorer (Tabbed Forensics) |
+| :---: | :---: |
+| ![Tamil Multilingual Detection](./docs/screenshots/05_multilingual_tamil_detection.png) | ![Findings Explorer](./docs/screenshots/06_findings_explorer.png) |
+| Tamil script rule + local semantic classifier with offsets & confidence | Single Scans, Cross-Document Collections & Context Triggers history |
+
+| 7. Mitigation & Sanitizer | 8. Agent Playground (Action Firewall) |
+| :---: | :---: |
+| ![Mitigation & Sanitizer](./docs/screenshots/07_mitigation_sanitizer.png) | ![Agent Playground](./docs/screenshots/08_agent_playground.png) |
+| Side-by-side redaction diff, XML data envelope & human approval gate | Real 4-mode quarantine & authorization policy enforcement |
+
+<div align="center">
+
+**9. Evaluation Lab — Multilingual Ablation Study**
+
+![Evaluation Lab Ablation Study](./docs/screenshots/09_evaluation_lab_ablation.png)
+
+*Live Recharts comparison of `rules_baseline`, `rules_multilingual`, `semantic_only`, and `hybrid` on the 28 frozen group-split test cases*
+
+</div>
 
 ---
 
