@@ -63,6 +63,8 @@ export function FileDropzone({
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const file = e.target.files?.[0];
       if (file) handleFile(file);
+      // Allow selecting the same file again after removing or re-scanning it.
+      e.target.value = '';
     },
     [handleFile]
   );

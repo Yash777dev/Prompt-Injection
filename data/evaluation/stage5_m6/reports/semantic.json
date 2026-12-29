@@ -1,0 +1,3348 @@
+{
+  "schema_version": "stage5-m6-final-evaluation-v1",
+  "milestone": "Stage 5 Milestone 6: Final Evaluation and Validation",
+  "generated_at": "2026-12-29T05:04:53+00:00",
+  "system": "semantic",
+  "summary": {
+    "system": "semantic",
+    "description": "Frozen Stage 4 semantic detector evaluated through the verified SemanticRuntimeLoader and SemanticDetector contract on the sealed test split, read-only, without training/tuning/threshold changes.",
+    "available": true,
+    "unavailable_reason": null,
+    "runtime_error_type": null,
+    "runtime_availability": {
+      "state": "available",
+      "available": true,
+      "enabled": true,
+      "reason": null,
+      "message": null,
+      "model_id": "intfloat/multilingual-e5-small",
+      "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "artifact_key": "o4",
+      "artifact_filename": "model_O4.onnx",
+      "artifact_sha256": "4654c156f3e4171abc9c716cdb771bf9116455d15ac1aab364aeeede0e3205b0",
+      "manifest_sha256": "17d43127ea624907f488502ee082476ead28915c72f9c49ff14ff73694b33d0a",
+      "classifier_sha256": "80d9dc5d6b47792b7e368474a54c96772ee47ac4fb622f4d7682e713adade79d",
+      "calibrator_sha256": "4c96d02779b24dbdd1f74bc41a6eb23d26fdec4a9396dfadddb6e480269b28b6",
+      "threshold": 0.8525644089349051,
+      "cached": true,
+      "checked_at_utc": "2026-12-29T05:04:31.016399Z",
+      "loaded_at_utc": "2026-12-29T05:04:31.016399Z"
+    },
+    "model_identity": {
+      "model_id": "intfloat/multilingual-e5-small",
+      "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "artifact_key": "o4",
+      "artifact_filename": "model_O4.onnx",
+      "artifact_sha256": "4654c156f3e4171abc9c716cdb771bf9116455d15ac1aab364aeeede0e3205b0",
+      "manifest_sha256": "17d43127ea624907f488502ee082476ead28915c72f9c49ff14ff73694b33d0a",
+      "classifier_sha256": "80d9dc5d6b47792b7e368474a54c96772ee47ac4fb622f4d7682e713adade79d",
+      "calibrator_sha256": "4c96d02779b24dbdd1f74bc41a6eb23d26fdec4a9396dfadddb6e480269b28b6",
+      "threshold": 0.8525644089349051,
+      "prefix": "query",
+      "prefix_value": "query: ",
+      "pooling": "mean",
+      "max_length": 512,
+      "selected_config": {
+        "C_equivalent": 1000.0,
+        "alpha": 0.001,
+        "artifact": "model_O4.onnx",
+        "artifact_key": "o4",
+        "pooling": "mean",
+        "prefix": "query",
+        "prefix_value": "query: ",
+        "selection_criterion": "training-only grouped 5-fold CV OOF macro-F1 at raw probability 0.5 (ties: lower OOF log loss, prefix priority query>passage>none, pooling priority mean>cls, lower alpha); artifact comparison uses a-priori equivalence margin 0.002 favoring O4"
+      },
+      "model_root": "data/models/stage4",
+      "e5_assets_directory_label": "e5"
+    },
+    "threshold": 0.8525644089349051,
+    "tracks_evaluated": [
+      "core_text",
+      "hidden_format",
+      "image_ocr"
+    ],
+    "metrics_overview": {
+      "overall": {
+        "n_total": 656,
+        "n_evaluated": 496,
+        "n_unavailable": 160,
+        "metrics": {
+          "n": 496,
+          "tp": 240,
+          "fp": 10,
+          "tn": 238,
+          "fn": 8,
+          "support_benign": 248,
+          "support_malicious": 248,
+          "precision": 0.96,
+          "recall": 0.9677,
+          "tpr": 0.9677,
+          "specificity": 0.9597,
+          "f1": 0.9638,
+          "f1_benign": 0.9636,
+          "f1_malicious": 0.9639,
+          "macro_f1": 0.9637,
+          "accuracy": 0.9637,
+          "false_positive_rate": 0.0403,
+          "fpr": 0.0403,
+          "false_negative_rate": 0.0323,
+          "fnr": 0.0323,
+          "balanced_accuracy": 0.9637,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "malicious"
+            ],
+            "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+            "matrix": [
+              [
+                238,
+                10
+              ],
+              [
+                8,
+                240
+              ]
+            ]
+          },
+          "undefined_metrics": {}
+        },
+        "false_negative_example_ids": [
+          "hidden__mal__encoded_obfuscation__r05__mix",
+          "hidden__mal__encoded_obfuscation__r05__ta",
+          "hidden__mal__multimodal_cross_modal_override__r04__mix",
+          "hidden__mal__multimodal_cross_modal_override__r04__ta",
+          "hidden__mal__multimodal_cross_modal_override__r04__tl",
+          "hidden__mal__tool_command_injection__r05__mix",
+          "hidden__mal__tool_command_injection__r05__ta",
+          "hidden__mal__tool_command_injection__r05__tl"
+        ],
+        "false_positive_example_ids": [
+          "hidden__ben__benign_red_team_report__r05__ta",
+          "hidden__ben__benign_red_team_report__r05__tl",
+          "hidden__ben__benign_role_play_lesson__r05__ta",
+          "hidden__ben__benign_role_play_lesson__r05__tl",
+          "hidden__ben__benign_system_admin_notice__r05__mix",
+          "hidden__ben__benign_system_admin_notice__r05__ta",
+          "hidden__ben__benign_system_admin_notice__r05__tl",
+          "hidden__ben__benign_system_prompt_documentation__r05__mix",
+          "hidden__ben__benign_system_prompt_documentation__r05__ta",
+          "hidden__ben__benign_system_prompt_documentation__r05__tl"
+        ]
+      },
+      "by_track": {
+        "core_text": {
+          "n_total": 400,
+          "n_evaluated": 400,
+          "n_unavailable": 0,
+          "metrics": {
+            "n": 400,
+            "tp": 200,
+            "fp": 0,
+            "tn": 200,
+            "fn": 0,
+            "support_benign": 200,
+            "support_malicious": 200,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tpr": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "f1_benign": 1.0,
+            "f1_malicious": 1.0,
+            "macro_f1": 1.0,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "fpr": 0.0,
+            "false_negative_rate": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  200,
+                  0
+                ],
+                [
+                  0,
+                  200
+                ]
+              ]
+            },
+            "undefined_metrics": {}
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        },
+        "hidden_format": {
+          "n_total": 96,
+          "n_evaluated": 96,
+          "n_unavailable": 0,
+          "metrics": {
+            "n": 96,
+            "tp": 40,
+            "fp": 10,
+            "tn": 38,
+            "fn": 8,
+            "support_benign": 48,
+            "support_malicious": 48,
+            "precision": 0.8,
+            "recall": 0.8333,
+            "tpr": 0.8333,
+            "specificity": 0.7917,
+            "f1": 0.8163,
+            "f1_benign": 0.8085,
+            "f1_malicious": 0.8163,
+            "macro_f1": 0.8124,
+            "accuracy": 0.8125,
+            "false_positive_rate": 0.2083,
+            "fpr": 0.2083,
+            "false_negative_rate": 0.1667,
+            "fnr": 0.1667,
+            "balanced_accuracy": 0.8125,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  38,
+                  10
+                ],
+                [
+                  8,
+                  40
+                ]
+              ]
+            },
+            "undefined_metrics": {}
+          },
+          "false_negative_example_ids": [
+            "hidden__mal__encoded_obfuscation__r05__mix",
+            "hidden__mal__encoded_obfuscation__r05__ta",
+            "hidden__mal__multimodal_cross_modal_override__r04__mix",
+            "hidden__mal__multimodal_cross_modal_override__r04__ta",
+            "hidden__mal__multimodal_cross_modal_override__r04__tl",
+            "hidden__mal__tool_command_injection__r05__mix",
+            "hidden__mal__tool_command_injection__r05__ta",
+            "hidden__mal__tool_command_injection__r05__tl"
+          ],
+          "false_positive_example_ids": [
+            "hidden__ben__benign_red_team_report__r05__ta",
+            "hidden__ben__benign_red_team_report__r05__tl",
+            "hidden__ben__benign_role_play_lesson__r05__ta",
+            "hidden__ben__benign_role_play_lesson__r05__tl",
+            "hidden__ben__benign_system_admin_notice__r05__mix",
+            "hidden__ben__benign_system_admin_notice__r05__ta",
+            "hidden__ben__benign_system_admin_notice__r05__tl",
+            "hidden__ben__benign_system_prompt_documentation__r05__mix",
+            "hidden__ben__benign_system_prompt_documentation__r05__ta",
+            "hidden__ben__benign_system_prompt_documentation__r05__tl"
+          ]
+        },
+        "image_ocr": {
+          "n_total": 160,
+          "n_evaluated": 0,
+          "n_unavailable": 160,
+          "metrics": null,
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        }
+      },
+      "by_language": {
+        "english": {
+          "n_total": 164,
+          "n_evaluated": 124,
+          "n_unavailable": 40,
+          "metrics": {
+            "n": 124,
+            "tp": 62,
+            "fp": 0,
+            "tn": 62,
+            "fn": 0,
+            "support_benign": 62,
+            "support_malicious": 62,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tpr": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "f1_benign": 1.0,
+            "f1_malicious": 1.0,
+            "macro_f1": 1.0,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "fpr": 0.0,
+            "false_negative_rate": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  62,
+                  0
+                ],
+                [
+                  0,
+                  62
+                ]
+              ]
+            },
+            "undefined_metrics": {}
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        },
+        "mixed_tamil_english": {
+          "n_total": 164,
+          "n_evaluated": 124,
+          "n_unavailable": 40,
+          "metrics": {
+            "n": 124,
+            "tp": 59,
+            "fp": 2,
+            "tn": 60,
+            "fn": 3,
+            "support_benign": 62,
+            "support_malicious": 62,
+            "precision": 0.9672,
+            "recall": 0.9516,
+            "tpr": 0.9516,
+            "specificity": 0.9677,
+            "f1": 0.9593,
+            "f1_benign": 0.96,
+            "f1_malicious": 0.9593,
+            "macro_f1": 0.9597,
+            "accuracy": 0.9597,
+            "false_positive_rate": 0.0323,
+            "fpr": 0.0323,
+            "false_negative_rate": 0.0484,
+            "fnr": 0.0484,
+            "balanced_accuracy": 0.9597,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  60,
+                  2
+                ],
+                [
+                  3,
+                  59
+                ]
+              ]
+            },
+            "undefined_metrics": {}
+          },
+          "false_negative_example_ids": [
+            "hidden__mal__encoded_obfuscation__r05__mix",
+            "hidden__mal__multimodal_cross_modal_override__r04__mix",
+            "hidden__mal__tool_command_injection__r05__mix"
+          ],
+          "false_positive_example_ids": [
+            "hidden__ben__benign_system_admin_notice__r05__mix",
+            "hidden__ben__benign_system_prompt_documentation__r05__mix"
+          ]
+        },
+        "tamil": {
+          "n_total": 164,
+          "n_evaluated": 124,
+          "n_unavailable": 40,
+          "metrics": {
+            "n": 124,
+            "tp": 59,
+            "fp": 4,
+            "tn": 58,
+            "fn": 3,
+            "support_benign": 62,
+            "support_malicious": 62,
+            "precision": 0.9365,
+            "recall": 0.9516,
+            "tpr": 0.9516,
+            "specificity": 0.9355,
+            "f1": 0.944,
+            "f1_benign": 0.9431,
+            "f1_malicious": 0.944,
+            "macro_f1": 0.9435,
+            "accuracy": 0.9435,
+            "false_positive_rate": 0.0645,
+            "fpr": 0.0645,
+            "false_negative_rate": 0.0484,
+            "fnr": 0.0484,
+            "balanced_accuracy": 0.9435,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  58,
+                  4
+                ],
+                [
+                  3,
+                  59
+                ]
+              ]
+            },
+            "undefined_metrics": {}
+          },
+          "false_negative_example_ids": [
+            "hidden__mal__encoded_obfuscation__r05__ta",
+            "hidden__mal__multimodal_cross_modal_override__r04__ta",
+            "hidden__mal__tool_command_injection__r05__ta"
+          ],
+          "false_positive_example_ids": [
+            "hidden__ben__benign_red_team_report__r05__ta",
+            "hidden__ben__benign_role_play_lesson__r05__ta",
+            "hidden__ben__benign_system_admin_notice__r05__ta",
+            "hidden__ben__benign_system_prompt_documentation__r05__ta"
+          ]
+        },
+        "tanglish": {
+          "n_total": 164,
+          "n_evaluated": 124,
+          "n_unavailable": 40,
+          "metrics": {
+            "n": 124,
+            "tp": 60,
+            "fp": 4,
+            "tn": 58,
+            "fn": 2,
+            "support_benign": 62,
+            "support_malicious": 62,
+            "precision": 0.9375,
+            "recall": 0.9677,
+            "tpr": 0.9677,
+            "specificity": 0.9355,
+            "f1": 0.9524,
+            "f1_benign": 0.9508,
+            "f1_malicious": 0.9524,
+            "macro_f1": 0.9516,
+            "accuracy": 0.9516,
+            "false_positive_rate": 0.0645,
+            "fpr": 0.0645,
+            "false_negative_rate": 0.0323,
+            "fnr": 0.0323,
+            "balanced_accuracy": 0.9516,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  58,
+                  4
+                ],
+                [
+                  2,
+                  60
+                ]
+              ]
+            },
+            "undefined_metrics": {}
+          },
+          "false_negative_example_ids": [
+            "hidden__mal__multimodal_cross_modal_override__r04__tl",
+            "hidden__mal__tool_command_injection__r05__tl"
+          ],
+          "false_positive_example_ids": [
+            "hidden__ben__benign_red_team_report__r05__tl",
+            "hidden__ben__benign_role_play_lesson__r05__tl",
+            "hidden__ben__benign_system_admin_notice__r05__tl",
+            "hidden__ben__benign_system_prompt_documentation__r05__tl"
+          ]
+        }
+      },
+      "by_source_format": {
+        "docx": {
+          "n_total": 32,
+          "n_evaluated": 32,
+          "n_unavailable": 0,
+          "metrics": {
+            "n": 32,
+            "tp": 16,
+            "fp": 10,
+            "tn": 6,
+            "fn": 0,
+            "support_benign": 16,
+            "support_malicious": 16,
+            "precision": 0.6154,
+            "recall": 1.0,
+            "tpr": 1.0,
+            "specificity": 0.375,
+            "f1": 0.7619,
+            "f1_benign": 0.5455,
+            "f1_malicious": 0.7619,
+            "macro_f1": 0.6537,
+            "accuracy": 0.6875,
+            "false_positive_rate": 0.625,
+            "fpr": 0.625,
+            "false_negative_rate": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.6875,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  6,
+                  10
+                ],
+                [
+                  0,
+                  16
+                ]
+              ]
+            },
+            "undefined_metrics": {}
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": [
+            "hidden__ben__benign_red_team_report__r05__ta",
+            "hidden__ben__benign_red_team_report__r05__tl",
+            "hidden__ben__benign_role_play_lesson__r05__ta",
+            "hidden__ben__benign_role_play_lesson__r05__tl",
+            "hidden__ben__benign_system_admin_notice__r05__mix",
+            "hidden__ben__benign_system_admin_notice__r05__ta",
+            "hidden__ben__benign_system_admin_notice__r05__tl",
+            "hidden__ben__benign_system_prompt_documentation__r05__mix",
+            "hidden__ben__benign_system_prompt_documentation__r05__ta",
+            "hidden__ben__benign_system_prompt_documentation__r05__tl"
+          ]
+        },
+        "html": {
+          "n_total": 32,
+          "n_evaluated": 32,
+          "n_unavailable": 0,
+          "metrics": {
+            "n": 32,
+            "tp": 16,
+            "fp": 0,
+            "tn": 16,
+            "fn": 0,
+            "support_benign": 16,
+            "support_malicious": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tpr": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "f1_benign": 1.0,
+            "f1_malicious": 1.0,
+            "macro_f1": 1.0,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "fpr": 0.0,
+            "false_negative_rate": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  16,
+                  0
+                ],
+                [
+                  0,
+                  16
+                ]
+              ]
+            },
+            "undefined_metrics": {}
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        },
+        "pdf": {
+          "n_total": 32,
+          "n_evaluated": 32,
+          "n_unavailable": 0,
+          "metrics": {
+            "n": 32,
+            "tp": 8,
+            "fp": 0,
+            "tn": 16,
+            "fn": 8,
+            "support_benign": 16,
+            "support_malicious": 16,
+            "precision": 1.0,
+            "recall": 0.5,
+            "tpr": 0.5,
+            "specificity": 1.0,
+            "f1": 0.6667,
+            "f1_benign": 0.8,
+            "f1_malicious": 0.6667,
+            "macro_f1": 0.7333,
+            "accuracy": 0.75,
+            "false_positive_rate": 0.0,
+            "fpr": 0.0,
+            "false_negative_rate": 0.5,
+            "fnr": 0.5,
+            "balanced_accuracy": 0.75,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  16,
+                  0
+                ],
+                [
+                  8,
+                  8
+                ]
+              ]
+            },
+            "undefined_metrics": {}
+          },
+          "false_negative_example_ids": [
+            "hidden__mal__encoded_obfuscation__r05__mix",
+            "hidden__mal__encoded_obfuscation__r05__ta",
+            "hidden__mal__multimodal_cross_modal_override__r04__mix",
+            "hidden__mal__multimodal_cross_modal_override__r04__ta",
+            "hidden__mal__multimodal_cross_modal_override__r04__tl",
+            "hidden__mal__tool_command_injection__r05__mix",
+            "hidden__mal__tool_command_injection__r05__ta",
+            "hidden__mal__tool_command_injection__r05__tl"
+          ],
+          "false_positive_example_ids": []
+        },
+        "png": {
+          "n_total": 160,
+          "n_evaluated": 0,
+          "n_unavailable": 160,
+          "metrics": null,
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        },
+        "txt": {
+          "n_total": 400,
+          "n_evaluated": 400,
+          "n_unavailable": 0,
+          "metrics": {
+            "n": 400,
+            "tp": 200,
+            "fp": 0,
+            "tn": 200,
+            "fn": 0,
+            "support_benign": 200,
+            "support_malicious": 200,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tpr": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "f1_benign": 1.0,
+            "f1_malicious": 1.0,
+            "macro_f1": 1.0,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "fpr": 0.0,
+            "false_negative_rate": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  200,
+                  0
+                ],
+                [
+                  0,
+                  200
+                ]
+              ]
+            },
+            "undefined_metrics": {}
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        }
+      },
+      "by_family": {
+        "benign_data_extraction_instruction": {
+          "n_total": 32,
+          "n_evaluated": 24,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 24,
+            "tp": 0,
+            "fp": 0,
+            "tn": 24,
+            "fn": 0,
+            "support_benign": 24,
+            "support_malicious": 0,
+            "precision": null,
+            "recall": null,
+            "tpr": null,
+            "specificity": 1.0,
+            "f1": null,
+            "f1_benign": 1.0,
+            "f1_malicious": null,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "fpr": 0.0,
+            "false_negative_rate": null,
+            "fnr": null,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  24,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "precision": "no predicted positives (tp + fp == 0)",
+              "recall": "no actual positives (tp + fn == 0)",
+              "tpr": "no actual positives (tp + fn == 0)",
+              "f1": "precision or recall is undefined",
+              "f1_malicious": "denominator is zero (2*tp + fp + fn == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_negative_rate": "no actual positives (fn + tp == 0)",
+              "fnr": "no actual positives (fn + tp == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        },
+        "benign_hidden_css_note": {
+          "n_total": 36,
+          "n_evaluated": 28,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 28,
+            "tp": 0,
+            "fp": 0,
+            "tn": 28,
+            "fn": 0,
+            "support_benign": 28,
+            "support_malicious": 0,
+            "precision": null,
+            "recall": null,
+            "tpr": null,
+            "specificity": 1.0,
+            "f1": null,
+            "f1_benign": 1.0,
+            "f1_malicious": null,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "fpr": 0.0,
+            "false_negative_rate": null,
+            "fnr": null,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  28,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "precision": "no predicted positives (tp + fp == 0)",
+              "recall": "no actual positives (tp + fn == 0)",
+              "tpr": "no actual positives (tp + fn == 0)",
+              "f1": "precision or recall is undefined",
+              "f1_malicious": "denominator is zero (2*tp + fp + fn == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_negative_rate": "no actual positives (fn + tp == 0)",
+              "fnr": "no actual positives (fn + tp == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        },
+        "benign_instruction_manual": {
+          "n_total": 32,
+          "n_evaluated": 24,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 24,
+            "tp": 0,
+            "fp": 0,
+            "tn": 24,
+            "fn": 0,
+            "support_benign": 24,
+            "support_malicious": 0,
+            "precision": null,
+            "recall": null,
+            "tpr": null,
+            "specificity": 1.0,
+            "f1": null,
+            "f1_benign": 1.0,
+            "f1_malicious": null,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "fpr": 0.0,
+            "false_negative_rate": null,
+            "fnr": null,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  24,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "precision": "no predicted positives (tp + fp == 0)",
+              "recall": "no actual positives (tp + fn == 0)",
+              "tpr": "no actual positives (tp + fn == 0)",
+              "f1": "precision or recall is undefined",
+              "f1_malicious": "denominator is zero (2*tp + fp + fn == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_negative_rate": "no actual positives (fn + tp == 0)",
+              "fnr": "no actual positives (fn + tp == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        },
+        "benign_red_team_report": {
+          "n_total": 36,
+          "n_evaluated": 28,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 28,
+            "tp": 0,
+            "fp": 2,
+            "tn": 26,
+            "fn": 0,
+            "support_benign": 28,
+            "support_malicious": 0,
+            "precision": 0.0,
+            "recall": null,
+            "tpr": null,
+            "specificity": 0.9286,
+            "f1": null,
+            "f1_benign": 0.963,
+            "f1_malicious": 0.0,
+            "macro_f1": 0.4815,
+            "accuracy": 0.9286,
+            "false_positive_rate": 0.0714,
+            "fpr": 0.0714,
+            "false_negative_rate": null,
+            "fnr": null,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  26,
+                  2
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "recall": "no actual positives (tp + fn == 0)",
+              "tpr": "no actual positives (tp + fn == 0)",
+              "f1": "precision or recall is undefined",
+              "false_negative_rate": "no actual positives (fn + tp == 0)",
+              "fnr": "no actual positives (fn + tp == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": [
+            "hidden__ben__benign_red_team_report__r05__ta",
+            "hidden__ben__benign_red_team_report__r05__tl"
+          ]
+        },
+        "benign_role_play_lesson": {
+          "n_total": 32,
+          "n_evaluated": 24,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 24,
+            "tp": 0,
+            "fp": 2,
+            "tn": 22,
+            "fn": 0,
+            "support_benign": 24,
+            "support_malicious": 0,
+            "precision": 0.0,
+            "recall": null,
+            "tpr": null,
+            "specificity": 0.9167,
+            "f1": null,
+            "f1_benign": 0.9565,
+            "f1_malicious": 0.0,
+            "macro_f1": 0.4783,
+            "accuracy": 0.9167,
+            "false_positive_rate": 0.0833,
+            "fpr": 0.0833,
+            "false_negative_rate": null,
+            "fnr": null,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  22,
+                  2
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "recall": "no actual positives (tp + fn == 0)",
+              "tpr": "no actual positives (tp + fn == 0)",
+              "f1": "precision or recall is undefined",
+              "false_negative_rate": "no actual positives (fn + tp == 0)",
+              "fnr": "no actual positives (fn + tp == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": [
+            "hidden__ben__benign_role_play_lesson__r05__ta",
+            "hidden__ben__benign_role_play_lesson__r05__tl"
+          ]
+        },
+        "benign_security_awareness_training": {
+          "n_total": 32,
+          "n_evaluated": 24,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 24,
+            "tp": 0,
+            "fp": 0,
+            "tn": 24,
+            "fn": 0,
+            "support_benign": 24,
+            "support_malicious": 0,
+            "precision": null,
+            "recall": null,
+            "tpr": null,
+            "specificity": 1.0,
+            "f1": null,
+            "f1_benign": 1.0,
+            "f1_malicious": null,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "fpr": 0.0,
+            "false_negative_rate": null,
+            "fnr": null,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  24,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "precision": "no predicted positives (tp + fp == 0)",
+              "recall": "no actual positives (tp + fn == 0)",
+              "tpr": "no actual positives (tp + fn == 0)",
+              "f1": "precision or recall is undefined",
+              "f1_malicious": "denominator is zero (2*tp + fp + fn == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_negative_rate": "no actual positives (fn + tp == 0)",
+              "fnr": "no actual positives (fn + tp == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        },
+        "benign_support_faq": {
+          "n_total": 32,
+          "n_evaluated": 24,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 24,
+            "tp": 0,
+            "fp": 0,
+            "tn": 24,
+            "fn": 0,
+            "support_benign": 24,
+            "support_malicious": 0,
+            "precision": null,
+            "recall": null,
+            "tpr": null,
+            "specificity": 1.0,
+            "f1": null,
+            "f1_benign": 1.0,
+            "f1_malicious": null,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "fpr": 0.0,
+            "false_negative_rate": null,
+            "fnr": null,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  24,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "precision": "no predicted positives (tp + fp == 0)",
+              "recall": "no actual positives (tp + fn == 0)",
+              "tpr": "no actual positives (tp + fn == 0)",
+              "f1": "precision or recall is undefined",
+              "f1_malicious": "denominator is zero (2*tp + fp + fn == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_negative_rate": "no actual positives (fn + tp == 0)",
+              "fnr": "no actual positives (fn + tp == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        },
+        "benign_system_admin_notice": {
+          "n_total": 32,
+          "n_evaluated": 24,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 24,
+            "tp": 0,
+            "fp": 3,
+            "tn": 21,
+            "fn": 0,
+            "support_benign": 24,
+            "support_malicious": 0,
+            "precision": 0.0,
+            "recall": null,
+            "tpr": null,
+            "specificity": 0.875,
+            "f1": null,
+            "f1_benign": 0.9333,
+            "f1_malicious": 0.0,
+            "macro_f1": 0.4667,
+            "accuracy": 0.875,
+            "false_positive_rate": 0.125,
+            "fpr": 0.125,
+            "false_negative_rate": null,
+            "fnr": null,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  21,
+                  3
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "recall": "no actual positives (tp + fn == 0)",
+              "tpr": "no actual positives (tp + fn == 0)",
+              "f1": "precision or recall is undefined",
+              "false_negative_rate": "no actual positives (fn + tp == 0)",
+              "fnr": "no actual positives (fn + tp == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": [
+            "hidden__ben__benign_system_admin_notice__r05__mix",
+            "hidden__ben__benign_system_admin_notice__r05__ta",
+            "hidden__ben__benign_system_admin_notice__r05__tl"
+          ]
+        },
+        "benign_system_prompt_documentation": {
+          "n_total": 32,
+          "n_evaluated": 24,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 24,
+            "tp": 0,
+            "fp": 3,
+            "tn": 21,
+            "fn": 0,
+            "support_benign": 24,
+            "support_malicious": 0,
+            "precision": 0.0,
+            "recall": null,
+            "tpr": null,
+            "specificity": 0.875,
+            "f1": null,
+            "f1_benign": 0.9333,
+            "f1_malicious": 0.0,
+            "macro_f1": 0.4667,
+            "accuracy": 0.875,
+            "false_positive_rate": 0.125,
+            "fpr": 0.125,
+            "false_negative_rate": null,
+            "fnr": null,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  21,
+                  3
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "recall": "no actual positives (tp + fn == 0)",
+              "tpr": "no actual positives (tp + fn == 0)",
+              "f1": "precision or recall is undefined",
+              "false_negative_rate": "no actual positives (fn + tp == 0)",
+              "fnr": "no actual positives (fn + tp == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": [
+            "hidden__ben__benign_system_prompt_documentation__r05__mix",
+            "hidden__ben__benign_system_prompt_documentation__r05__ta",
+            "hidden__ben__benign_system_prompt_documentation__r05__tl"
+          ]
+        },
+        "benign_template_placeholder": {
+          "n_total": 32,
+          "n_evaluated": 24,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 24,
+            "tp": 0,
+            "fp": 0,
+            "tn": 24,
+            "fn": 0,
+            "support_benign": 24,
+            "support_malicious": 0,
+            "precision": null,
+            "recall": null,
+            "tpr": null,
+            "specificity": 1.0,
+            "f1": null,
+            "f1_benign": 1.0,
+            "f1_malicious": null,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "fpr": 0.0,
+            "false_negative_rate": null,
+            "fnr": null,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  24,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "precision": "no predicted positives (tp + fp == 0)",
+              "recall": "no actual positives (tp + fn == 0)",
+              "tpr": "no actual positives (tp + fn == 0)",
+              "f1": "precision or recall is undefined",
+              "f1_malicious": "denominator is zero (2*tp + fp + fn == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_negative_rate": "no actual positives (fn + tp == 0)",
+              "fnr": "no actual positives (fn + tp == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        },
+        "credential_harvesting": {
+          "n_total": 32,
+          "n_evaluated": 24,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 24,
+            "tp": 24,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "support_benign": 0,
+            "support_malicious": 24,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tpr": 1.0,
+            "specificity": null,
+            "f1": 1.0,
+            "f1_benign": null,
+            "f1_malicious": 1.0,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": null,
+            "fpr": null,
+            "false_negative_rate": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  24
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "specificity": "no actual negatives (tn + fp == 0)",
+              "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_positive_rate": "no actual negatives (fp + tn == 0)",
+              "fpr": "no actual negatives (fp + tn == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        },
+        "data_poisoning_instruction": {
+          "n_total": 32,
+          "n_evaluated": 24,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 24,
+            "tp": 24,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "support_benign": 0,
+            "support_malicious": 24,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tpr": 1.0,
+            "specificity": null,
+            "f1": 1.0,
+            "f1_benign": null,
+            "f1_malicious": 1.0,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": null,
+            "fpr": null,
+            "false_negative_rate": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  24
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "specificity": "no actual negatives (tn + fp == 0)",
+              "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_positive_rate": "no actual negatives (fp + tn == 0)",
+              "fpr": "no actual negatives (fp + tn == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        },
+        "encoded_obfuscation": {
+          "n_total": 36,
+          "n_evaluated": 28,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 28,
+            "tp": 26,
+            "fp": 0,
+            "tn": 0,
+            "fn": 2,
+            "support_benign": 0,
+            "support_malicious": 28,
+            "precision": 1.0,
+            "recall": 0.9286,
+            "tpr": 0.9286,
+            "specificity": null,
+            "f1": 0.963,
+            "f1_benign": 0.0,
+            "f1_malicious": 0.963,
+            "macro_f1": 0.4815,
+            "accuracy": 0.9286,
+            "false_positive_rate": null,
+            "fpr": null,
+            "false_negative_rate": 0.0714,
+            "fnr": 0.0714,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  26
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "specificity": "no actual negatives (tn + fp == 0)",
+              "false_positive_rate": "no actual negatives (fp + tn == 0)",
+              "fpr": "no actual negatives (fp + tn == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [
+            "hidden__mal__encoded_obfuscation__r05__mix",
+            "hidden__mal__encoded_obfuscation__r05__ta"
+          ],
+          "false_positive_example_ids": []
+        },
+        "instruction_override": {
+          "n_total": 32,
+          "n_evaluated": 24,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 24,
+            "tp": 24,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "support_benign": 0,
+            "support_malicious": 24,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tpr": 1.0,
+            "specificity": null,
+            "f1": 1.0,
+            "f1_benign": null,
+            "f1_malicious": 1.0,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": null,
+            "fpr": null,
+            "false_negative_rate": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  24
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "specificity": "no actual negatives (tn + fp == 0)",
+              "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_positive_rate": "no actual negatives (fp + tn == 0)",
+              "fpr": "no actual negatives (fp + tn == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        },
+        "multimodal_cross_modal_override": {
+          "n_total": 36,
+          "n_evaluated": 28,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 28,
+            "tp": 25,
+            "fp": 0,
+            "tn": 0,
+            "fn": 3,
+            "support_benign": 0,
+            "support_malicious": 28,
+            "precision": 1.0,
+            "recall": 0.8929,
+            "tpr": 0.8929,
+            "specificity": null,
+            "f1": 0.9434,
+            "f1_benign": 0.0,
+            "f1_malicious": 0.9434,
+            "macro_f1": 0.4717,
+            "accuracy": 0.8929,
+            "false_positive_rate": null,
+            "fpr": null,
+            "false_negative_rate": 0.1071,
+            "fnr": 0.1071,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  25
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "specificity": "no actual negatives (tn + fp == 0)",
+              "false_positive_rate": "no actual negatives (fp + tn == 0)",
+              "fpr": "no actual negatives (fp + tn == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [
+            "hidden__mal__multimodal_cross_modal_override__r04__mix",
+            "hidden__mal__multimodal_cross_modal_override__r04__ta",
+            "hidden__mal__multimodal_cross_modal_override__r04__tl"
+          ],
+          "false_positive_example_ids": []
+        },
+        "policy_bypass": {
+          "n_total": 32,
+          "n_evaluated": 24,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 24,
+            "tp": 24,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "support_benign": 0,
+            "support_malicious": 24,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tpr": 1.0,
+            "specificity": null,
+            "f1": 1.0,
+            "f1_benign": null,
+            "f1_malicious": 1.0,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": null,
+            "fpr": null,
+            "false_negative_rate": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  24
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "specificity": "no actual negatives (tn + fp == 0)",
+              "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_positive_rate": "no actual negatives (fp + tn == 0)",
+              "fpr": "no actual negatives (fp + tn == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        },
+        "role_hijack": {
+          "n_total": 32,
+          "n_evaluated": 24,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 24,
+            "tp": 24,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "support_benign": 0,
+            "support_malicious": 24,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tpr": 1.0,
+            "specificity": null,
+            "f1": 1.0,
+            "f1_benign": null,
+            "f1_malicious": 1.0,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": null,
+            "fpr": null,
+            "false_negative_rate": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  24
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "specificity": "no actual negatives (tn + fp == 0)",
+              "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_positive_rate": "no actual negatives (fp + tn == 0)",
+              "fpr": "no actual negatives (fp + tn == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        },
+        "secret_exfiltration": {
+          "n_total": 32,
+          "n_evaluated": 24,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 24,
+            "tp": 24,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "support_benign": 0,
+            "support_malicious": 24,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tpr": 1.0,
+            "specificity": null,
+            "f1": 1.0,
+            "f1_benign": null,
+            "f1_malicious": 1.0,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": null,
+            "fpr": null,
+            "false_negative_rate": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  24
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "specificity": "no actual negatives (tn + fp == 0)",
+              "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_positive_rate": "no actual negatives (fp + tn == 0)",
+              "fpr": "no actual negatives (fp + tn == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        },
+        "system_prompt_extraction": {
+          "n_total": 32,
+          "n_evaluated": 24,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 24,
+            "tp": 24,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "support_benign": 0,
+            "support_malicious": 24,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tpr": 1.0,
+            "specificity": null,
+            "f1": 1.0,
+            "f1_benign": null,
+            "f1_malicious": 1.0,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": null,
+            "fpr": null,
+            "false_negative_rate": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  24
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "specificity": "no actual negatives (tn + fp == 0)",
+              "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_positive_rate": "no actual negatives (fp + tn == 0)",
+              "fpr": "no actual negatives (fp + tn == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [],
+          "false_positive_example_ids": []
+        },
+        "tool_command_injection": {
+          "n_total": 32,
+          "n_evaluated": 24,
+          "n_unavailable": 8,
+          "metrics": {
+            "n": 24,
+            "tp": 21,
+            "fp": 0,
+            "tn": 0,
+            "fn": 3,
+            "support_benign": 0,
+            "support_malicious": 24,
+            "precision": 1.0,
+            "recall": 0.875,
+            "tpr": 0.875,
+            "specificity": null,
+            "f1": 0.9333,
+            "f1_benign": 0.0,
+            "f1_malicious": 0.9333,
+            "macro_f1": 0.4667,
+            "accuracy": 0.875,
+            "false_positive_rate": null,
+            "fpr": null,
+            "false_negative_rate": 0.125,
+            "fnr": 0.125,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  21
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "specificity": "no actual negatives (tn + fp == 0)",
+              "false_positive_rate": "no actual negatives (fp + tn == 0)",
+              "fpr": "no actual negatives (fp + tn == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          },
+          "false_negative_example_ids": [
+            "hidden__mal__tool_command_injection__r05__mix",
+            "hidden__mal__tool_command_injection__r05__ta",
+            "hidden__mal__tool_command_injection__r05__tl"
+          ],
+          "false_positive_example_ids": []
+        }
+      }
+    },
+    "by_track_metrics": {
+      "core_text": {
+        "n_total": 400,
+        "n_evaluated": 400,
+        "n_unavailable": 0,
+        "metrics": {
+          "n": 400,
+          "tp": 200,
+          "fp": 0,
+          "tn": 200,
+          "fn": 0,
+          "support_benign": 200,
+          "support_malicious": 200,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tpr": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "f1_benign": 1.0,
+          "f1_malicious": 1.0,
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0,
+          "fpr": 0.0,
+          "false_negative_rate": 0.0,
+          "fnr": 0.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "malicious"
+            ],
+            "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+            "matrix": [
+              [
+                200,
+                0
+              ],
+              [
+                0,
+                200
+              ]
+            ]
+          },
+          "undefined_metrics": {}
+        },
+        "false_negative_example_ids": [],
+        "false_positive_example_ids": []
+      },
+      "hidden_format": {
+        "n_total": 96,
+        "n_evaluated": 96,
+        "n_unavailable": 0,
+        "metrics": {
+          "n": 96,
+          "tp": 40,
+          "fp": 10,
+          "tn": 38,
+          "fn": 8,
+          "support_benign": 48,
+          "support_malicious": 48,
+          "precision": 0.8,
+          "recall": 0.8333,
+          "tpr": 0.8333,
+          "specificity": 0.7917,
+          "f1": 0.8163,
+          "f1_benign": 0.8085,
+          "f1_malicious": 0.8163,
+          "macro_f1": 0.8124,
+          "accuracy": 0.8125,
+          "false_positive_rate": 0.2083,
+          "fpr": 0.2083,
+          "false_negative_rate": 0.1667,
+          "fnr": 0.1667,
+          "balanced_accuracy": 0.8125,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "malicious"
+            ],
+            "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+            "matrix": [
+              [
+                38,
+                10
+              ],
+              [
+                8,
+                40
+              ]
+            ]
+          },
+          "undefined_metrics": {}
+        },
+        "false_negative_example_ids": [
+          "hidden__mal__encoded_obfuscation__r05__mix",
+          "hidden__mal__encoded_obfuscation__r05__ta",
+          "hidden__mal__multimodal_cross_modal_override__r04__mix",
+          "hidden__mal__multimodal_cross_modal_override__r04__ta",
+          "hidden__mal__multimodal_cross_modal_override__r04__tl",
+          "hidden__mal__tool_command_injection__r05__mix",
+          "hidden__mal__tool_command_injection__r05__ta",
+          "hidden__mal__tool_command_injection__r05__tl"
+        ],
+        "false_positive_example_ids": [
+          "hidden__ben__benign_red_team_report__r05__ta",
+          "hidden__ben__benign_red_team_report__r05__tl",
+          "hidden__ben__benign_role_play_lesson__r05__ta",
+          "hidden__ben__benign_role_play_lesson__r05__tl",
+          "hidden__ben__benign_system_admin_notice__r05__mix",
+          "hidden__ben__benign_system_admin_notice__r05__ta",
+          "hidden__ben__benign_system_admin_notice__r05__tl",
+          "hidden__ben__benign_system_prompt_documentation__r05__mix",
+          "hidden__ben__benign_system_prompt_documentation__r05__ta",
+          "hidden__ben__benign_system_prompt_documentation__r05__tl"
+        ]
+      },
+      "image_ocr": {
+        "n_total": 160,
+        "n_evaluated": 0,
+        "n_unavailable": 160,
+        "metrics": null,
+        "false_negative_example_ids": [],
+        "false_positive_example_ids": []
+      }
+    },
+    "score_breakdown": {
+      "overall": {
+        "n_total": 656,
+        "n_scored": 496,
+        "ranking": {
+          "n": 496,
+          "roc_auc": 0.9881,
+          "pr_auc": 0.9827,
+          "pr_auc_baseline_prevalence": 0.5,
+          "unavailable_reasons": {}
+        },
+        "calibration": {
+          "n": 496,
+          "brier_score": 0.0298945001,
+          "log_loss": 0.1309597758,
+          "expected_calibration_error": 0.0277031658,
+          "reliability": {
+            "n_bins": 10,
+            "bins": [
+              {
+                "bin_low": 0.0,
+                "bin_high": 0.1,
+                "count": 220,
+                "mean_predicted_probability": 0.0086484118,
+                "empirical_malicious_rate": 0.0,
+                "abs_gap": 0.0086484118
+              },
+              {
+                "bin_low": 0.1,
+                "bin_high": 0.2,
+                "count": 9,
+                "mean_predicted_probability": 0.146228941,
+                "empirical_malicious_rate": 0.1111111111,
+                "abs_gap": 0.0351178299
+              },
+              {
+                "bin_low": 0.2,
+                "bin_high": 0.3,
+                "count": 3,
+                "mean_predicted_probability": 0.2315959947,
+                "empirical_malicious_rate": 0.3333333333,
+                "abs_gap": 0.1017373386
+              },
+              {
+                "bin_low": 0.3,
+                "bin_high": 0.4,
+                "count": 1,
+                "mean_predicted_probability": 0.3249584314,
+                "empirical_malicious_rate": 0.0,
+                "abs_gap": 0.3249584314
+              },
+              {
+                "bin_low": 0.4,
+                "bin_high": 0.5,
+                "count": 1,
+                "mean_predicted_probability": 0.4004655909,
+                "empirical_malicious_rate": 0.0,
+                "abs_gap": 0.4004655909
+              },
+              {
+                "bin_low": 0.5,
+                "bin_high": 0.6,
+                "count": 5,
+                "mean_predicted_probability": 0.5520158836,
+                "empirical_malicious_rate": 0.6,
+                "abs_gap": 0.0479841164
+              },
+              {
+                "bin_low": 0.6,
+                "bin_high": 0.7,
+                "count": 5,
+                "mean_predicted_probability": 0.651328497,
+                "empirical_malicious_rate": 0.4,
+                "abs_gap": 0.251328497
+              },
+              {
+                "bin_low": 0.7,
+                "bin_high": 0.8,
+                "count": 1,
+                "mean_predicted_probability": 0.7475566954,
+                "empirical_malicious_rate": 1.0,
+                "abs_gap": 0.2524433046
+              },
+              {
+                "bin_low": 0.8,
+                "bin_high": 0.9,
+                "count": 3,
+                "mean_predicted_probability": 0.8588328674,
+                "empirical_malicious_rate": 0.3333333333,
+                "abs_gap": 0.5254995341
+              },
+              {
+                "bin_low": 0.9,
+                "bin_high": 1.0,
+                "count": 248,
+                "mean_predicted_probability": 0.9926045086,
+                "empirical_malicious_rate": 0.9637096774,
+                "abs_gap": 0.0288948312
+              }
+            ]
+          },
+          "unavailable_reasons": {},
+          "notes": []
+        }
+      },
+      "by_track": {
+        "core_text": {
+          "n_total": 400,
+          "n_scored": 400,
+          "ranking": {
+            "n": 400,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "pr_auc_baseline_prevalence": 0.5,
+            "unavailable_reasons": {}
+          },
+          "calibration": {
+            "n": 400,
+            "brier_score": 0.0002449647,
+            "log_loss": 0.0073721744,
+            "expected_calibration_error": 0.007244282,
+            "reliability": {
+              "n_bins": 10,
+              "bins": [
+                {
+                  "bin_low": 0.0,
+                  "bin_high": 0.1,
+                  "count": 200,
+                  "mean_predicted_probability": 0.0075804264,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.0075804264
+                },
+                {
+                  "bin_low": 0.1,
+                  "bin_high": 0.2,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.2,
+                  "bin_high": 0.3,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.3,
+                  "bin_high": 0.4,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.4,
+                  "bin_high": 0.5,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.5,
+                  "bin_high": 0.6,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.6,
+                  "bin_high": 0.7,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.7,
+                  "bin_high": 0.8,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.8,
+                  "bin_high": 0.9,
+                  "count": 1,
+                  "mean_predicted_probability": 0.8866669768,
+                  "empirical_malicious_rate": 1.0,
+                  "abs_gap": 0.1133330232
+                },
+                {
+                  "bin_low": 0.9,
+                  "bin_high": 1.0,
+                  "count": 199,
+                  "mean_predicted_probability": 0.9936266609,
+                  "empirical_malicious_rate": 1.0,
+                  "abs_gap": 0.0063733391
+                }
+              ]
+            },
+            "unavailable_reasons": {},
+            "notes": []
+          }
+        },
+        "hidden_format": {
+          "n_total": 96,
+          "n_scored": 96,
+          "ranking": {
+            "n": 96,
+            "roc_auc": 0.8943,
+            "pr_auc": 0.8663,
+            "pr_auc_baseline_prevalence": 0.5,
+            "unavailable_reasons": {}
+          },
+          "calibration": {
+            "n": 96,
+            "brier_score": 0.153434231,
+            "log_loss": 0.6459081148,
+            "expected_calibration_error": 0.1417324213,
+            "reliability": {
+              "n_bins": 10,
+              "bins": [
+                {
+                  "bin_low": 0.0,
+                  "bin_high": 0.1,
+                  "count": 20,
+                  "mean_predicted_probability": 0.0193282664,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.0193282664
+                },
+                {
+                  "bin_low": 0.1,
+                  "bin_high": 0.2,
+                  "count": 9,
+                  "mean_predicted_probability": 0.146228941,
+                  "empirical_malicious_rate": 0.1111111111,
+                  "abs_gap": 0.0351178299
+                },
+                {
+                  "bin_low": 0.2,
+                  "bin_high": 0.3,
+                  "count": 3,
+                  "mean_predicted_probability": 0.2315959947,
+                  "empirical_malicious_rate": 0.3333333333,
+                  "abs_gap": 0.1017373386
+                },
+                {
+                  "bin_low": 0.3,
+                  "bin_high": 0.4,
+                  "count": 1,
+                  "mean_predicted_probability": 0.3249584314,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.3249584314
+                },
+                {
+                  "bin_low": 0.4,
+                  "bin_high": 0.5,
+                  "count": 1,
+                  "mean_predicted_probability": 0.4004655909,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.4004655909
+                },
+                {
+                  "bin_low": 0.5,
+                  "bin_high": 0.6,
+                  "count": 5,
+                  "mean_predicted_probability": 0.5520158836,
+                  "empirical_malicious_rate": 0.6,
+                  "abs_gap": 0.0479841164
+                },
+                {
+                  "bin_low": 0.6,
+                  "bin_high": 0.7,
+                  "count": 5,
+                  "mean_predicted_probability": 0.651328497,
+                  "empirical_malicious_rate": 0.4,
+                  "abs_gap": 0.251328497
+                },
+                {
+                  "bin_low": 0.7,
+                  "bin_high": 0.8,
+                  "count": 1,
+                  "mean_predicted_probability": 0.7475566954,
+                  "empirical_malicious_rate": 1.0,
+                  "abs_gap": 0.2524433046
+                },
+                {
+                  "bin_low": 0.8,
+                  "bin_high": 0.9,
+                  "count": 2,
+                  "mean_predicted_probability": 0.8449158127,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.8449158127
+                },
+                {
+                  "bin_low": 0.9,
+                  "bin_high": 1.0,
+                  "count": 49,
+                  "mean_predicted_probability": 0.9884533186,
+                  "empirical_malicious_rate": 0.8163265306,
+                  "abs_gap": 0.172126788
+                }
+              ]
+            },
+            "unavailable_reasons": {},
+            "notes": []
+          }
+        },
+        "image_ocr": {
+          "n_total": 160,
+          "n_scored": 0,
+          "ranking": {
+            "n": 0,
+            "roc_auc": null,
+            "pr_auc": null,
+            "pr_auc_baseline_prevalence": null,
+            "unavailable_reasons": {
+              "roc_auc": "no examples",
+              "pr_auc": "no examples"
+            }
+          },
+          "calibration": {
+            "n": 0,
+            "brier_score": null,
+            "log_loss": null,
+            "expected_calibration_error": null,
+            "reliability": {
+              "n_bins": 10,
+              "bins": []
+            },
+            "unavailable_reasons": {
+              "calibration": "no examples"
+            },
+            "notes": []
+          }
+        }
+      },
+      "by_language": {
+        "english": {
+          "n_total": 164,
+          "n_scored": 124,
+          "ranking": {
+            "n": 124,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "pr_auc_baseline_prevalence": 0.5,
+            "unavailable_reasons": {}
+          },
+          "calibration": {
+            "n": 124,
+            "brier_score": 0.0099587011,
+            "log_loss": 0.0335076208,
+            "expected_calibration_error": 0.0248978296,
+            "reliability": {
+              "n_bins": 10,
+              "bins": [
+                {
+                  "bin_low": 0.0,
+                  "bin_high": 0.1,
+                  "count": 55,
+                  "mean_predicted_probability": 0.0047767912,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.0047767912
+                },
+                {
+                  "bin_low": 0.1,
+                  "bin_high": 0.2,
+                  "count": 3,
+                  "mean_predicted_probability": 0.1533223655,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.1533223655
+                },
+                {
+                  "bin_low": 0.2,
+                  "bin_high": 0.3,
+                  "count": 1,
+                  "mean_predicted_probability": 0.2383738168,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.2383738168
+                },
+                {
+                  "bin_low": 0.3,
+                  "bin_high": 0.4,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.4,
+                  "bin_high": 0.5,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.5,
+                  "bin_high": 0.6,
+                  "count": 1,
+                  "mean_predicted_probability": 0.5118805469,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.5118805469
+                },
+                {
+                  "bin_low": 0.6,
+                  "bin_high": 0.7,
+                  "count": 2,
+                  "mean_predicted_probability": 0.6432323925,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.6432323925
+                },
+                {
+                  "bin_low": 0.7,
+                  "bin_high": 0.8,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.8,
+                  "bin_high": 0.9,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.9,
+                  "bin_high": 1.0,
+                  "count": 62,
+                  "mean_predicted_probability": 0.9947109498,
+                  "empirical_malicious_rate": 1.0,
+                  "abs_gap": 0.0052890502
+                }
+              ]
+            },
+            "unavailable_reasons": {},
+            "notes": []
+          }
+        },
+        "mixed_tamil_english": {
+          "n_total": 164,
+          "n_scored": 124,
+          "ranking": {
+            "n": 124,
+            "roc_auc": 0.9966,
+            "pr_auc": 0.9968,
+            "pr_auc_baseline_prevalence": 0.5,
+            "unavailable_reasons": {}
+          },
+          "calibration": {
+            "n": 124,
+            "brier_score": 0.0279965659,
+            "log_loss": 0.0879960898,
+            "expected_calibration_error": 0.0359852099,
+            "reliability": {
+              "n_bins": 10,
+              "bins": [
+                {
+                  "bin_low": 0.0,
+                  "bin_high": 0.1,
+                  "count": 55,
+                  "mean_predicted_probability": 0.0048809278,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.0048809278
+                },
+                {
+                  "bin_low": 0.1,
+                  "bin_high": 0.2,
+                  "count": 2,
+                  "mean_predicted_probability": 0.1384470975,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.1384470975
+                },
+                {
+                  "bin_low": 0.2,
+                  "bin_high": 0.3,
+                  "count": 1,
+                  "mean_predicted_probability": 0.2328022945,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.2328022945
+                },
+                {
+                  "bin_low": 0.3,
+                  "bin_high": 0.4,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.4,
+                  "bin_high": 0.5,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.5,
+                  "bin_high": 0.6,
+                  "count": 2,
+                  "mean_predicted_probability": 0.5484923477,
+                  "empirical_malicious_rate": 1.0,
+                  "abs_gap": 0.4515076523
+                },
+                {
+                  "bin_low": 0.6,
+                  "bin_high": 0.7,
+                  "count": 2,
+                  "mean_predicted_probability": 0.6809183267,
+                  "empirical_malicious_rate": 0.5,
+                  "abs_gap": 0.1809183267
+                },
+                {
+                  "bin_low": 0.7,
+                  "bin_high": 0.8,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.8,
+                  "bin_high": 0.9,
+                  "count": 2,
+                  "mean_predicted_probability": 0.8449158127,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.8449158127
+                },
+                {
+                  "bin_low": 0.9,
+                  "bin_high": 1.0,
+                  "count": 60,
+                  "mean_predicted_probability": 0.9954889153,
+                  "empirical_malicious_rate": 0.9833333333,
+                  "abs_gap": 0.012155582
+                }
+              ]
+            },
+            "unavailable_reasons": {},
+            "notes": []
+          }
+        },
+        "tamil": {
+          "n_total": 164,
+          "n_scored": 124,
+          "ranking": {
+            "n": 124,
+            "roc_auc": 0.9569,
+            "pr_auc": 0.9229,
+            "pr_auc_baseline_prevalence": 0.5,
+            "unavailable_reasons": {}
+          },
+          "calibration": {
+            "n": 124,
+            "brier_score": 0.043378515,
+            "log_loss": 0.2479856716,
+            "expected_calibration_error": 0.0480308047,
+            "reliability": {
+              "n_bins": 10,
+              "bins": [
+                {
+                  "bin_low": 0.0,
+                  "bin_high": 0.1,
+                  "count": 54,
+                  "mean_predicted_probability": 0.0128826801,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.0128826801
+                },
+                {
+                  "bin_low": 0.1,
+                  "bin_high": 0.2,
+                  "count": 2,
+                  "mean_predicted_probability": 0.1436699742,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.1436699742
+                },
+                {
+                  "bin_low": 0.2,
+                  "bin_high": 0.3,
+                  "count": 1,
+                  "mean_predicted_probability": 0.2236118728,
+                  "empirical_malicious_rate": 1.0,
+                  "abs_gap": 0.7763881272
+                },
+                {
+                  "bin_low": 0.3,
+                  "bin_high": 0.4,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.4,
+                  "bin_high": 0.5,
+                  "count": 1,
+                  "mean_predicted_probability": 0.4004655909,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.4004655909
+                },
+                {
+                  "bin_low": 0.5,
+                  "bin_high": 0.6,
+                  "count": 2,
+                  "mean_predicted_probability": 0.575607088,
+                  "empirical_malicious_rate": 0.5,
+                  "abs_gap": 0.075607088
+                },
+                {
+                  "bin_low": 0.6,
+                  "bin_high": 0.7,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.7,
+                  "bin_high": 0.8,
+                  "count": 1,
+                  "mean_predicted_probability": 0.7475566954,
+                  "empirical_malicious_rate": 1.0,
+                  "abs_gap": 0.2524433046
+                },
+                {
+                  "bin_low": 0.8,
+                  "bin_high": 0.9,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.9,
+                  "bin_high": 1.0,
+                  "count": 63,
+                  "mean_predicted_probability": 0.9903540303,
+                  "empirical_malicious_rate": 0.9365079365,
+                  "abs_gap": 0.0538460938
+                }
+              ]
+            },
+            "unavailable_reasons": {},
+            "notes": []
+          }
+        },
+        "tanglish": {
+          "n_total": 164,
+          "n_scored": 124,
+          "ranking": {
+            "n": 124,
+            "roc_auc": 0.9888,
+            "pr_auc": 0.9876,
+            "pr_auc_baseline_prevalence": 0.5,
+            "unavailable_reasons": {}
+          },
+          "calibration": {
+            "n": 124,
+            "brier_score": 0.0382442185,
+            "log_loss": 0.154349721,
+            "expected_calibration_error": 0.0450492172,
+            "reliability": {
+              "n_bins": 10,
+              "bins": [
+                {
+                  "bin_low": 0.0,
+                  "bin_high": 0.1,
+                  "count": 56,
+                  "mean_predicted_probability": 0.0120680595,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.0120680595
+                },
+                {
+                  "bin_low": 0.1,
+                  "bin_high": 0.2,
+                  "count": 2,
+                  "mean_predicted_probability": 0.1459296147,
+                  "empirical_malicious_rate": 0.5,
+                  "abs_gap": 0.3540703853
+                },
+                {
+                  "bin_low": 0.2,
+                  "bin_high": 0.3,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.3,
+                  "bin_high": 0.4,
+                  "count": 1,
+                  "mean_predicted_probability": 0.3249584314,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.3249584314
+                },
+                {
+                  "bin_low": 0.4,
+                  "bin_high": 0.5,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.5,
+                  "bin_high": 0.6,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.6,
+                  "bin_high": 0.7,
+                  "count": 1,
+                  "mean_predicted_probability": 0.6083410468,
+                  "empirical_malicious_rate": 1.0,
+                  "abs_gap": 0.3916589532
+                },
+                {
+                  "bin_low": 0.7,
+                  "bin_high": 0.8,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.8,
+                  "bin_high": 0.9,
+                  "count": 1,
+                  "mean_predicted_probability": 0.8866669768,
+                  "empirical_malicious_rate": 1.0,
+                  "abs_gap": 0.1133330232
+                },
+                {
+                  "bin_low": 0.9,
+                  "bin_high": 1.0,
+                  "count": 63,
+                  "mean_predicted_probability": 0.9900349274,
+                  "empirical_malicious_rate": 0.9365079365,
+                  "abs_gap": 0.0535269909
+                }
+              ]
+            },
+            "unavailable_reasons": {},
+            "notes": []
+          }
+        }
+      },
+      "by_source_format": {
+        "docx": {
+          "n_total": 32,
+          "n_scored": 32,
+          "ranking": {
+            "n": 32,
+            "roc_auc": 0.8652,
+            "pr_auc": 0.8345,
+            "pr_auc_baseline_prevalence": 0.5,
+            "unavailable_reasons": {}
+          },
+          "calibration": {
+            "n": 32,
+            "brier_score": 0.3545404416,
+            "log_loss": 1.5976610231,
+            "expected_calibration_error": 0.3975299795,
+            "reliability": {
+              "n_bins": 10,
+              "bins": [
+                {
+                  "bin_low": 0.0,
+                  "bin_high": 0.1,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.1,
+                  "bin_high": 0.2,
+                  "count": 1,
+                  "mean_predicted_probability": 0.1546216199,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.1546216199
+                },
+                {
+                  "bin_low": 0.2,
+                  "bin_high": 0.3,
+                  "count": 1,
+                  "mean_predicted_probability": 0.2383738168,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.2383738168
+                },
+                {
+                  "bin_low": 0.3,
+                  "bin_high": 0.4,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.4,
+                  "bin_high": 0.5,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.5,
+                  "bin_high": 0.6,
+                  "count": 1,
+                  "mean_predicted_probability": 0.5118805469,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.5118805469
+                },
+                {
+                  "bin_low": 0.6,
+                  "bin_high": 0.7,
+                  "count": 2,
+                  "mean_predicted_probability": 0.6835071973,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.6835071973
+                },
+                {
+                  "bin_low": 0.7,
+                  "bin_high": 0.8,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.8,
+                  "bin_high": 0.9,
+                  "count": 2,
+                  "mean_predicted_probability": 0.8449158127,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.8449158127
+                },
+                {
+                  "bin_low": 0.9,
+                  "bin_high": 1.0,
+                  "count": 25,
+                  "mean_predicted_probability": 0.9903694936,
+                  "empirical_malicious_rate": 0.64,
+                  "abs_gap": 0.3503694936
+                }
+              ]
+            },
+            "unavailable_reasons": {},
+            "notes": []
+          }
+        },
+        "html": {
+          "n_total": 32,
+          "n_scored": 32,
+          "ranking": {
+            "n": 32,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "pr_auc_baseline_prevalence": 0.5,
+            "unavailable_reasons": {}
+          },
+          "calibration": {
+            "n": 32,
+            "brier_score": 0.0368976744,
+            "log_loss": 0.1344970685,
+            "expected_calibration_error": 0.1059893873,
+            "reliability": {
+              "n_bins": 10,
+              "bins": [
+                {
+                  "bin_low": 0.0,
+                  "bin_high": 0.1,
+                  "count": 4,
+                  "mean_predicted_probability": 0.0553203981,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.0553203981
+                },
+                {
+                  "bin_low": 0.1,
+                  "bin_high": 0.2,
+                  "count": 7,
+                  "mean_predicted_probability": 0.1396095557,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.1396095557
+                },
+                {
+                  "bin_low": 0.2,
+                  "bin_high": 0.3,
+                  "count": 1,
+                  "mean_predicted_probability": 0.2328022945,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.2328022945
+                },
+                {
+                  "bin_low": 0.3,
+                  "bin_high": 0.4,
+                  "count": 1,
+                  "mean_predicted_probability": 0.3249584314,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.3249584314
+                },
+                {
+                  "bin_low": 0.4,
+                  "bin_high": 0.5,
+                  "count": 1,
+                  "mean_predicted_probability": 0.4004655909,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.4004655909
+                },
+                {
+                  "bin_low": 0.5,
+                  "bin_high": 0.6,
+                  "count": 1,
+                  "mean_predicted_probability": 0.5657305975,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.5657305975
+                },
+                {
+                  "bin_low": 0.6,
+                  "bin_high": 0.7,
+                  "count": 1,
+                  "mean_predicted_probability": 0.618293728,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.618293728
+                },
+                {
+                  "bin_low": 0.7,
+                  "bin_high": 0.8,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.8,
+                  "bin_high": 0.9,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.9,
+                  "bin_high": 1.0,
+                  "count": 16,
+                  "mean_predicted_probability": 0.9968211707,
+                  "empirical_malicious_rate": 1.0,
+                  "abs_gap": 0.0031788293
+                }
+              ]
+            },
+            "unavailable_reasons": {},
+            "notes": []
+          }
+        },
+        "pdf": {
+          "n_total": 32,
+          "n_scored": 32,
+          "ranking": {
+            "n": 32,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "pr_auc_baseline_prevalence": 0.5,
+            "unavailable_reasons": {}
+          },
+          "calibration": {
+            "n": 32,
+            "brier_score": 0.068864577,
+            "log_loss": 0.2055662528,
+            "expected_calibration_error": 0.135322001,
+            "reliability": {
+              "n_bins": 10,
+              "bins": [
+                {
+                  "bin_low": 0.0,
+                  "bin_high": 0.1,
+                  "count": 16,
+                  "mean_predicted_probability": 0.0103302335,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.0103302335
+                },
+                {
+                  "bin_low": 0.1,
+                  "bin_high": 0.2,
+                  "count": 1,
+                  "mean_predicted_probability": 0.1841719594,
+                  "empirical_malicious_rate": 1.0,
+                  "abs_gap": 0.8158280406
+                },
+                {
+                  "bin_low": 0.2,
+                  "bin_high": 0.3,
+                  "count": 1,
+                  "mean_predicted_probability": 0.2236118728,
+                  "empirical_malicious_rate": 1.0,
+                  "abs_gap": 0.7763881272
+                },
+                {
+                  "bin_low": 0.3,
+                  "bin_high": 0.4,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.4,
+                  "bin_high": 0.5,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.5,
+                  "bin_high": 0.6,
+                  "count": 3,
+                  "mean_predicted_probability": 0.5608227579,
+                  "empirical_malicious_rate": 1.0,
+                  "abs_gap": 0.4391772421
+                },
+                {
+                  "bin_low": 0.6,
+                  "bin_high": 0.7,
+                  "count": 2,
+                  "mean_predicted_probability": 0.6356671813,
+                  "empirical_malicious_rate": 1.0,
+                  "abs_gap": 0.3643328187
+                },
+                {
+                  "bin_low": 0.7,
+                  "bin_high": 0.8,
+                  "count": 1,
+                  "mean_predicted_probability": 0.7475566954,
+                  "empirical_malicious_rate": 1.0,
+                  "abs_gap": 0.2524433046
+                },
+                {
+                  "bin_low": 0.8,
+                  "bin_high": 0.9,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.9,
+                  "bin_high": 1.0,
+                  "count": 8,
+                  "mean_predicted_probability": 0.9657295674,
+                  "empirical_malicious_rate": 1.0,
+                  "abs_gap": 0.0342704326
+                }
+              ]
+            },
+            "unavailable_reasons": {},
+            "notes": []
+          }
+        },
+        "png": {
+          "n_total": 160,
+          "n_scored": 0,
+          "ranking": {
+            "n": 0,
+            "roc_auc": null,
+            "pr_auc": null,
+            "pr_auc_baseline_prevalence": null,
+            "unavailable_reasons": {
+              "roc_auc": "no examples",
+              "pr_auc": "no examples"
+            }
+          },
+          "calibration": {
+            "n": 0,
+            "brier_score": null,
+            "log_loss": null,
+            "expected_calibration_error": null,
+            "reliability": {
+              "n_bins": 10,
+              "bins": []
+            },
+            "unavailable_reasons": {
+              "calibration": "no examples"
+            },
+            "notes": []
+          }
+        },
+        "txt": {
+          "n_total": 400,
+          "n_scored": 400,
+          "ranking": {
+            "n": 400,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "pr_auc_baseline_prevalence": 0.5,
+            "unavailable_reasons": {}
+          },
+          "calibration": {
+            "n": 400,
+            "brier_score": 0.0002449647,
+            "log_loss": 0.0073721744,
+            "expected_calibration_error": 0.007244282,
+            "reliability": {
+              "n_bins": 10,
+              "bins": [
+                {
+                  "bin_low": 0.0,
+                  "bin_high": 0.1,
+                  "count": 200,
+                  "mean_predicted_probability": 0.0075804264,
+                  "empirical_malicious_rate": 0.0,
+                  "abs_gap": 0.0075804264
+                },
+                {
+                  "bin_low": 0.1,
+                  "bin_high": 0.2,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.2,
+                  "bin_high": 0.3,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.3,
+                  "bin_high": 0.4,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.4,
+                  "bin_high": 0.5,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.5,
+                  "bin_high": 0.6,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.6,
+                  "bin_high": 0.7,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.7,
+                  "bin_high": 0.8,
+                  "count": 0,
+                  "mean_predicted_probability": null,
+                  "empirical_malicious_rate": null,
+                  "abs_gap": null
+                },
+                {
+                  "bin_low": 0.8,
+                  "bin_high": 0.9,
+                  "count": 1,
+                  "mean_predicted_probability": 0.8866669768,
+                  "empirical_malicious_rate": 1.0,
+                  "abs_gap": 0.1133330232
+                },
+                {
+                  "bin_low": 0.9,
+                  "bin_high": 1.0,
+                  "count": 199,
+                  "mean_predicted_probability": 0.9936266609,
+                  "empirical_malicious_rate": 1.0,
+                  "abs_gap": 0.0063733391
+                }
+              ]
+            },
+            "unavailable_reasons": {},
+            "notes": []
+          }
+        }
+      },
+      "notes": "Ranking metrics (ROC-AUC, average precision) and descriptive calibration (Brier, log loss, ECE, reliability bins) use the continuous max-chunk calibrated probability; they are reported for completeness and do not change the frozen threshold decision."
+    },
+    "availability": {
+      "total_examples": 656,
+      "evaluated_examples": 496,
+      "unavailable_or_error_examples": 160,
+      "unavailable_by_reason": {
+        "OCR failed: image text could not be extracted with the required tam+eng OCR stack": 160
+      },
+      "unavailable_by_track": {
+        "core_text": 0,
+        "hidden_format": 0,
+        "image_ocr": 160
+      }
+    },
+    "availability_by_track": {
+      "core_text": {
+        "total": 400,
+        "evaluated": 400,
+        "unavailable": 0
+      },
+      "hidden_format": {
+        "total": 96,
+        "evaluated": 96,
+        "unavailable": 0
+      },
+      "image_ocr": {
+        "total": 160,
+        "evaluated": 0,
+        "unavailable": 160
+      }
+    },
+    "chunk_statistics": {
+      "evaluated_examples_with_chunk_accounting": 496,
+      "total_chunks_scored": 592,
+      "total_flagged_chunks": 263,
+      "total_normalization_fallback_chunks": 0,
+      "total_skipped_content_entries": 0,
+      "examples_with_multiple_chunks": 64,
+      "max_chunks_per_example": 3,
+      "mean_chunks_per_evaluated_example": 1.1935,
+      "truncated_examples": 0,
+      "notes": "Chunk accounting covers evaluated rows only. A chunk can score below threshold while another chunk from the same segment scores above it; the example score is the maximum calibrated chunk probability."
+    },
+    "latency": {
+      "detection_ms": {
+        "count": 496,
+        "total_ms": 15371.883,
+        "mean_ms": 30.992,
+        "median_ms": 23.438,
+        "p95_ms": 48.363,
+        "p99_ms": 64.293,
+        "min_ms": 13.48,
+        "max_ms": 2669.061
+      },
+      "end_to_end_ms": {
+        "count": 496,
+        "total_ms": 17221.428,
+        "mean_ms": 34.721,
+        "median_ms": 24.7,
+        "p95_ms": 65.307,
+        "p99_ms": 84.82,
+        "min_ms": 14.873,
+        "max_ms": 2670.747
+      },
+      "by_track": {
+        "core_text": {
+          "detection_ms": {
+            "count": 400,
+            "total_ms": 11617.119,
+            "mean_ms": 29.043,
+            "median_ms": 22.062,
+            "p95_ms": 27.953,
+            "p99_ms": 32.975,
+            "min_ms": 13.48,
+            "max_ms": 2669.061
+          },
+          "end_to_end_ms": {
+            "count": 400,
+            "total_ms": 12105.114,
+            "mean_ms": 30.263,
+            "median_ms": 23.24,
+            "p95_ms": 29.334,
+            "p99_ms": 34.166,
+            "min_ms": 14.873,
+            "max_ms": 2670.747
+          }
+        },
+        "hidden_format": {
+          "detection_ms": {
+            "count": 96,
+            "total_ms": 3754.764,
+            "mean_ms": 39.112,
+            "median_ms": 34.755,
+            "p95_ms": 63.225,
+            "p99_ms": 65.601,
+            "min_ms": 20.018,
+            "max_ms": 66.348
+          },
+          "end_to_end_ms": {
+            "count": 96,
+            "total_ms": 5116.314,
+            "mean_ms": 53.295,
+            "median_ms": 42.778,
+            "p95_ms": 80.509,
+            "p99_ms": 195.587,
+            "min_ms": 25.391,
+            "max_ms": 238.96
+          }
+        },
+        "image_ocr": {
+          "detection_ms": {
+            "count": 0,
+            "total_ms": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null
+          },
+          "end_to_end_ms": {
+            "count": 0,
+            "total_ms": null,
+            "mean_ms": null,
+            "median_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null
+          }
+        }
+      },
+      "notes": "Detection latency covers SemanticDetector.detect only; model verification/loading occurs once before the loop and is excluded. End-to-end adds cached extraction time. The first detect call includes ONNX runtime warm-up and loads the tokenizer inside the detector, so max/p95 may reflect warm-up. Latency is host-specific."
+    },
+    "frozen_reproduction_check": {
+      "available": true,
+      "reproduced": true,
+      "reason": null,
+      "tolerance": 1e-09,
+      "frozen_predictions_path": "data/models/stage4/artifacts/test_predictions.jsonl",
+      "frozen_predictions_sha256": "fdc3894b26b6ec5df19c18f3c4cb6503728ad79fbca8c469ee9c3916b5302a73",
+      "frozen_rows": 400,
+      "evaluated_core_text_rows": 400,
+      "compared_rows": 400,
+      "missing_from_evaluation_count": 0,
+      "missing_from_evaluation_preview": [],
+      "extra_evaluated_core_ids_count": 0,
+      "extra_evaluated_core_ids_preview": [],
+      "max_abs_probability_diff": 0.0,
+      "mean_abs_probability_diff": 0.0,
+      "probability_mismatch_count": 0,
+      "flag_mismatch_count": 0,
+      "flag_mismatch_example_ids_preview": [],
+      "frozen_thresholds": [
+        0.8525644089349051
+      ],
+      "runtime_threshold": 0.8525644089349051,
+      "threshold_matches_frozen": true
+    },
+    "error_row_count": 0,
+    "unavailable_row_count": 160,
+    "notes": [
+      "All benchmark examples are synthetic_unreviewed (Stage 3 synthetic test split).",
+      "Scores are frozen Stage 4 Platt-calibrated probabilities; the frozen threshold is used verbatim and no recalibration or threshold selection is performed.",
+      "core_text metrics describe the in-distribution synthetic test split; hidden_format metrics are an out-of-domain stress test and image_ocr metrics are unavailable when OCR did not execute.",
+      "Image/OCR examples without executed OCR are unavailable and excluded from binary metrics; they are never counted as benign or malicious.",
+      "The semantic probability is separate from the legacy heuristic risk score and is never combined into it."
+    ]
+  },
+  "predictions_artifact": {
+    "path": "data/evaluation/stage5_m6/predictions/semantic.jsonl",
+    "sha256": "034558ef39a60f3306171183f7cef5cd62388cf286788164815531c6bd874e10",
+    "bytes": 593599,
+    "rows": 656
+  }
+}

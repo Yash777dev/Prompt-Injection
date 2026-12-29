@@ -3,10 +3,14 @@ Plain text extractor.
 """
 from __future__ import annotations
 
-from app.analysis.content import finalize_extraction, make_content_segment
+from app.analysis.content import (
+    finalize_extraction,
+    make_content_segment,
+    set_extracted_or_no_text_status,
+)
 from app.extractors.base import char_count, word_count
 from app.schemas.content import SegmentType, SourceLocation
-from app.schemas.models import ExtractionResult
+from app.schemas.models import ExtractionResult, ExtractionStatus
 
 
 def extract_txt(content: bytes) -> ExtractionResult:
@@ -19,6 +23,7 @@ def extract_txt(content: bytes) -> ExtractionResult:
             text="",
             warnings=[f"Decode error: {e}"],
             provenance="txt",
+            extraction_status=ExtractionStatus.FAILED,
         )
 
     result = ExtractionResult(
@@ -45,4 +50,5 @@ def extract_txt(content: bytes) -> ExtractionResult:
             )
         )
 
-    return finalize_extraction(result, segments)
+    finalize_extraction(result, segments)
+    return set_extracted_or_no_text_status(result)

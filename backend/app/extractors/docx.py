@@ -15,11 +15,12 @@ from app.analysis.content import (
     allocate_segment_id,
     finalize_extraction,
     make_content_segment,
+    set_extracted_or_no_text_status,
 )
 from app.core.deps import check_dependency
 from app.extractors.base import char_count, word_count
 from app.schemas.content import SegmentType, SourceLocation
-from app.schemas.models import ContentSegment, ExtractionResult
+from app.schemas.models import ContentSegment, ExtractionResult, ExtractionStatus
 
 
 def _inspect_paragraph_runs(para: Any) -> Tuple[str, List[Dict[str, Any]]]:
@@ -103,6 +104,7 @@ def extract_docx(content: bytes) -> ExtractionResult:
             text="",
             warnings=[f"python-docx not available: {docx_dep.install_hint}."],
             provenance="docx",
+            extraction_status=ExtractionStatus.UNAVAILABLE,
         )
 
     import docx as docx_lib
@@ -244,7 +246,8 @@ def extract_docx(content: bytes) -> ExtractionResult:
             provenance="docx_xml",
             warnings=warnings,
         )
-        return finalize_extraction(result, segments)
+        finalize_extraction(result, segments)
+        return set_extracted_or_no_text_status(result)
 
     except Exception as e:
         return ExtractionResult(
@@ -252,4 +255,5 @@ def extract_docx(content: bytes) -> ExtractionResult:
             text="",
             warnings=[f"DOCX extraction failed: {e}"],
             provenance="docx",
+            extraction_status=ExtractionStatus.FAILED,
         )

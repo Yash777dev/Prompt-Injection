@@ -2,8 +2,9 @@ import { useEffect, useState, useMemo } from 'react';
 import { getScan, getScanHistory } from '../services/api';
 import type { ScanResult } from '../types';
 import { FindingsList } from '../components/FindingsList';
+import { Stage5AnalysisPanel } from '../components/Stage5AnalysisPanel';
 import { RiskBadge, Alert, LoadingCenter, EmptyState } from '../components/UI';
-import { RefreshCw, Search, FileSpreadsheet, CheckCircle2 } from 'lucide-react';
+import { RefreshCw, Search, FileSpreadsheet } from 'lucide-react';
 
 export default function Findings() {
   const [scans, setScans] = useState<any[]>([]);
@@ -189,19 +190,16 @@ export default function Findings() {
                   Processing: {selectedDetails.processing_time_ms}ms
                 </div>
 
-                {selectedDetails.findings && selectedDetails.findings.length > 0 ? (
-                  <FindingsList findings={selectedDetails.findings} />
-                ) : (
-                  <div style={{ textAlign: 'center', padding: '36px 20px', color: 'var(--text-muted)' }}>
-                    <div style={{ display: 'inline-flex', marginBottom: 12 }}>
-                      <CheckCircle2 size={38} color="#10B981" strokeWidth={2.5} />
-                    </div>
-                    <p style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: 16 }}>No suspicious findings detected.</p>
-                    <p style={{ fontSize: 13, marginTop: 4 }}>
-                      Clean scan does not prove absolute safety. Heuristic checks only.
-                    </p>
+                {selectedDetails.analysis && (
+                  <div style={{ marginBottom: 16 }}>
+                    <Stage5AnalysisPanel analysis={selectedDetails.analysis} title="Stage 5 Detector Analysis (stored scan)" />
                   </div>
                 )}
+
+                <FindingsList
+                  findings={selectedDetails.findings ?? []}
+                  analysis={selectedDetails.analysis}
+                />
               </div>
             ) : (
               <EmptyState

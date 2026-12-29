@@ -16,6 +16,7 @@ from app.analysis.content import (
     allocate_segment_id,
     finalize_extraction,
     make_content_segment,
+    set_extracted_or_no_text_status,
 )
 from app.core.deps import check_dependency
 from app.extractors.base import char_count, word_count
@@ -82,7 +83,8 @@ def extract_html(content: bytes) -> ExtractionResult:
                     document_end=len(text),
                 )
             )
-        return finalize_extraction(result, segments)
+        finalize_extraction(result, segments)
+        return set_extracted_or_no_text_status(result)
 
     from bs4 import BeautifulSoup, Comment
 
@@ -261,4 +263,5 @@ def extract_html(content: bytes) -> ExtractionResult:
         provenance="html_parsed",
         warnings=warnings,
     )
-    return finalize_extraction(result, segments)
+    finalize_extraction(result, segments)
+    return set_extracted_or_no_text_status(result)

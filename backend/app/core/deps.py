@@ -65,7 +65,9 @@ def check_tesseract_binary() -> DependencyStatus:
     """Check if Tesseract OCR binary is installed and executable."""
     try:
         import pytesseract
+        from app.core.ocr_runtime import configure_tesseract
 
+        configure_tesseract(pytesseract)
         pytesseract.get_tesseract_version()
         return DependencyStatus(
             name="tesseract-binary",

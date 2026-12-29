@@ -15,6 +15,7 @@ from app.schemas.models import (
     EvalReport,
     EvidenceSpan,
     ExtractionResult,
+    ExtractionStatus,
     Finding,
     FindingType,
     LanguageLabel,
@@ -29,6 +30,16 @@ from app.schemas.models import (
     Severity,
     SourceLocation,
     SupportStatus,
+)
+from app.schemas.stage5 import (
+    STAGE5_SCHEMA_VERSION,
+    EvidenceProvenance,
+    EvidenceRole,
+    LinkedEvidence,
+    SemanticAvailabilityState,
+    SemanticModelAvailability,
+    SemanticUnavailableReason,
+    Stage5AnalysisMetadata,
 )
 
 __all__ = [
@@ -45,6 +56,7 @@ __all__ = [
     "EvalReport",
     "EvidenceSpan",
     "ExtractionResult",
+    "ExtractionStatus",
     "Finding",
     "FindingType",
     "LanguageLabel",
@@ -59,4 +71,12 @@ __all__ = [
     "Severity",
     "SourceLocation",
     "SupportStatus",
+    "STAGE5_SCHEMA_VERSION",
+    "EvidenceProvenance",
+    "EvidenceRole",
+    "LinkedEvidence",
+    "SemanticAvailabilityState",
+    "SemanticModelAvailability",
+    "SemanticUnavailableReason",
+    "Stage5AnalysisMetadata",
 ]

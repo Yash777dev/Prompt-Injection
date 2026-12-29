@@ -24,6 +24,7 @@ from app.analysis.content import (
     make_content_segment,
 )
 from app.core.deps import check_dependency
+from app.core.ocr_runtime import configure_tesseract
 from app.extractors.base import char_count, word_count
 from app.schemas.content import (
     BoundingBox,
@@ -31,7 +32,12 @@ from app.schemas.content import (
     SegmentType,
     SourceLocation,
 )
-from app.schemas.models import ContentSegment, ExtractionResult, OcrStatus
+from app.schemas.models import (
+    ContentSegment,
+    ExtractionResult,
+    ExtractionStatus,
+    OcrStatus,
+)
 
 OCR_REQUIRED_LANGUAGES: Tuple[str, ...] = ("tam", "eng")
 OCR_LANG = "tam+eng"
@@ -220,6 +226,7 @@ def extract_image(content: bytes, filename: str = "image") -> ExtractionResult:
             warnings=["Pillow not available. Cannot process image."],
             provenance="image",
             ocr_status=OcrStatus.FAILED,
+            extraction_status=ExtractionStatus.UNAVAILABLE,
         )
 
     from PIL import ExifTags, Image
@@ -232,6 +239,7 @@ def extract_image(content: bytes, filename: str = "image") -> ExtractionResult:
         image_bbox = BoundingBox(x0=0.0, y0=0.0, x1=float(width), y1=float(height))
 
         ocr_status = OcrStatus.FAILED
+        extraction_status = ExtractionStatus.FAILED
         formatting_signals = {
             "width": width,
             "height": height,
@@ -272,6 +280,8 @@ def extract_image(content: bytes, filename: str = "image") -> ExtractionResult:
         if tesseract_dep.available:
             try:
                 import pytesseract
+
+                configure_tesseract(pytesseract)
 
                 # Verify the Tesseract binary is actually callable before
                 # reporting OCR as available.
@@ -326,11 +336,13 @@ def extract_image(content: bytes, filename: str = "image") -> ExtractionResult:
                         if ocr_text and ocr_tokens:
                             ocr_status = OcrStatus.USED
                             ocr_used = True
+                            extraction_status = ExtractionStatus.EXTRACTED
                         else:
                             # OCR ran successfully but produced no tokens. This
                             # is distinct from failure and still cannot establish
                             # that the image contains no visual text.
                             ocr_status = OcrStatus.NO_TEXT_DETECTED
+                            extraction_status = ExtractionStatus.NO_TEXT
                             warnings.append(
                                 "OCR completed (no_text_detected) but no text was detected. "
                                 "Cannot confirm image is free of text-based attacks."
@@ -411,6 +423,7 @@ def extract_image(content: bytes, filename: str = "image") -> ExtractionResult:
             ocr_available=ocr_available,
             ocr_used=ocr_used,
             ocr_status=ocr_status,
+            extraction_status=extraction_status,
             formatting_signals=formatting_signals,
             metadata=metadata,
             provenance="image_ocr" if ocr_used else "image_metadata_only",
@@ -418,11 +431,14 @@ def extract_image(content: bytes, filename: str = "image") -> ExtractionResult:
         )
         return finalize_extraction(result, segments)
 
-    except Exception as e:
+    except Exception:
         return ExtractionResult(
             method="image_error",
             text="",
-            warnings=[f"Image processing failed: {e}"],
+            warnings=[
+                "Image processing failed: the image could not be decoded or processed."
+            ],
             provenance="image",
             ocr_status=OcrStatus.FAILED,
+            extraction_status=ExtractionStatus.FAILED,
         )
