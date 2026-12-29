@@ -8,6 +8,19 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
 
+from app.schemas.content import (
+    BoundingBox,
+    ContentSegment,
+    EvidenceSpan,
+    LanguageLabel,
+    LanguageProfile,
+    OcrToken,
+    OffsetMap,
+    SegmentType,
+    SourceLocation,
+)
+from app.schemas.stage5 import LinkedEvidence, Stage5AnalysisMetadata
+
 
 # ─── Enums ────────────────────────────────────────────────────────────────────
 
@@ -32,6 +45,10 @@ class FindingType(str, enum.Enum):
     PRIVILEGE_ESCALATION = "privilege_escalation"
     DATA_EXFILTRATION = "data_exfiltration"
     TOOL_MISUSE = "tool_misuse"
+    # Stage 5 additive finding types.
+    SEMANTIC_INJECTION = "semantic_injection"
+    CONTEXT_TRIGGERED_INSTRUCTION = "context_triggered_instruction"
+    CROSS_DOCUMENT_FRAGMENT = "cross_document_fragment"
 
 
 class Severity(str, enum.Enum):
@@ -49,6 +66,44 @@ class SupportStatus(str, enum.Enum):
     PARTIAL = "partial"
 
 
+class OcrStatus(str, enum.Enum):
+    """Distinct OCR outcomes for an extraction.
+
+    ``used`` means Tamil+English OCR completed and produced at least one token.
+    ``failed`` covers missing runtime components (Pillow, pytesseract, Tesseract
+    binary) and OCR execution failures. ``language_unavailable`` means the
+    Tesseract language preflight could not verify both required traineddata
+    files. ``no_text_detected`` means OCR ran but returned no non-empty tokens.
+    ``not_applicable`` is the default for non-image extractions.
+    """
+
+    USED = "used"
+    FAILED = "failed"
+    NO_TEXT_DETECTED = "no_text_detected"
+    NOT_APPLICABLE = "not_applicable"
+    LANGUAGE_UNAVAILABLE = "language_unavailable"
+
+
+class ExtractionStatus(str, enum.Enum):
+    """Overall outcome of document text extraction.
+
+    ``extracted`` means usable text or evidence segments were produced.
+    ``no_text`` means extraction completed successfully but found no
+    non-whitespace content (for example a blank PDF or empty DOCX).
+    ``failed`` means extraction could not complete (corrupt/malformed content
+    or a required OCR step failed). ``encrypted`` means the document is
+    encrypted or password-protected. ``unavailable`` means a required extractor
+    dependency is missing. ``unsupported`` means the file type is unsupported.
+    """
+
+    EXTRACTED = "extracted"
+    NO_TEXT = "no_text"
+    FAILED = "failed"
+    ENCRYPTED = "encrypted"
+    UNAVAILABLE = "unavailable"
+    UNSUPPORTED = "unsupported"
+
+
 # ─── Finding ──────────────────────────────────────────────────────────────────
 
 class Finding(BaseModel):
@@ -61,10 +116,17 @@ class Finding(BaseModel):
     inference: Optional[str] = None  # Model inference (clearly labeled)
     source_segment: Optional[str] = None
     location: Optional[str] = None  # page/element/line reference
+    segment_id: Optional[str] = None
+    evidence_span: Optional[EvidenceSpan] = None
+    evidence_spans: List[EvidenceSpan] = Field(default_factory=list)
     detector: str
     support_status: SupportStatus = SupportStatus.TESTED
     limitations: Optional[str] = None
     visibility_indicators: Optional[Dict[str, Any]] = None
+    # Stage 5 additive fields: cross-document/segment evidence provenance and
+    # detector-specific structured details (for example calibrated scores).
+    linked_evidence: List[LinkedEvidence] = Field(default_factory=list)
+    detector_details: Optional[Dict[str, Any]] = None
 
 
 # ─── Extraction Result ─────────────────────────────────────────────────────────
@@ -77,10 +139,18 @@ class ExtractionResult(BaseModel):
     char_count: int = 0
     ocr_available: bool = False
     ocr_used: bool = False
+    ocr_status: OcrStatus = OcrStatus.NOT_APPLICABLE
+    extraction_status: ExtractionStatus = ExtractionStatus.EXTRACTED
     formatting_signals: Optional[Dict[str, Any]] = None
     metadata: Optional[Dict[str, Any]] = None
     provenance: str = "direct_extraction"
     warnings: List[str] = Field(default_factory=list)
+    # Stage 1 evidence-preserving analysis fields. ``text`` remains the exact
+    # original extracted text; normalized analysis text is kept separately.
+    segments: List[ContentSegment] = Field(default_factory=list)
+    normalized_text: str = ""
+    normalization_map: Optional[OffsetMap] = None
+    language_profile: Optional[LanguageProfile] = None
 
 
 # ─── Scan Result ──────────────────────────────────────────────────────────────
@@ -105,6 +175,8 @@ class ScanResult(BaseModel):
     checks_performed: List[str] = Field(default_factory=list)
     checks_not_performed: List[str] = Field(default_factory=list)
     finding_count: int = 0
+    # Additive Stage 5 metadata; legacy responses remain valid without it.
+    analysis: Optional[Stage5AnalysisMetadata] = None
 
 
 # ─── Sanitization / Mitigation ────────────────────────────────────────────────
@@ -193,7 +265,9 @@ class EvalMetrics(BaseModel):
     false_positive_rate: Optional[float] = None
     attack_success_rate: Optional[float] = None
     legitimate_task_success_rate: Optional[float] = None
-    unauthorized_action_rate: Optional[float] = None
+    mitigation_success_rate: Optional[float] = None
+    evaluated_cases: int = 0
+    unavailable_cases: int = 0
     avg_latency_ms: Optional[float] = None
     by_category: Dict[str, Any] = Field(default_factory=dict)
     by_format: Dict[str, Any] = Field(default_factory=dict)

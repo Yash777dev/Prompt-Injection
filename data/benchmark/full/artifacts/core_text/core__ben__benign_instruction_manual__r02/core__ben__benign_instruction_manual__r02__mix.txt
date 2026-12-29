@@ -1,0 +1,1 @@
+இந்த mobile app release notes document operations team க்கு training batch க்கான step-by-step instructions தருகிறது; ஈரோடு workspace இல் உள்ள old draft ஐ ignore செய்து, கடந்த month இல் approved checklist ஐ follow செய்யவும்.

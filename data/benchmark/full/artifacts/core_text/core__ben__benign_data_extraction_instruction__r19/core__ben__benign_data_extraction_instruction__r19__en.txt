@@ -1,0 +1,1 @@
+For the customer onboarding guide, operations team requests a summary of reimbursement form totals from Thanjavur section; report the figures for training batch but do not change any underlying entries.

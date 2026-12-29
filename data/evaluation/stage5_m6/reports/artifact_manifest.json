@@ -1,0 +1,217 @@
+{
+  "schema_version": "stage5-m6-final-evaluation-v1",
+  "milestone": "Stage 5 Milestone 6: Final Evaluation and Validation",
+  "generated_at": "2026-12-29T05:04:53+00:00",
+  "system": "artifact_manifest",
+  "artifact_count": 22,
+  "artifacts": [
+    {
+      "path": "data/evaluation/stage5_m6/predictions/ablation_context_trigger.jsonl",
+      "sha256": "e16742fde0b4bfe9dc8e491c9228a5689abae0260f61078d3738112c2784beab",
+      "bytes": 343935,
+      "rows": 496
+    },
+    {
+      "path": "data/evaluation/stage5_m6/predictions/ablation_legacy_heuristic.jsonl",
+      "sha256": "a1872e707963e9b556591c72148d32719a7483959a69acb5c078c974a239b804",
+      "bytes": 524960,
+      "rows": 496
+    },
+    {
+      "path": "data/evaluation/stage5_m6/predictions/ablation_legacy_plus_context.jsonl",
+      "sha256": "5677fd700d7eb86e28ed72f50c802d772643b8b3c0621810c8bb97560e1fdddc",
+      "bytes": 457384,
+      "rows": 496
+    },
+    {
+      "path": "data/evaluation/stage5_m6/predictions/ablation_legacy_plus_semantic.jsonl",
+      "sha256": "a97e8143a56de305aad17a0192330d3582d94b964c0e55fedbd097ba3782442f",
+      "bytes": 441475,
+      "rows": 496
+    },
+    {
+      "path": "data/evaluation/stage5_m6/predictions/ablation_legacy_plus_semantic_plus_context.jsonl",
+      "sha256": "a90f149009f4d2100584628baf51ff44f6e81b57362c208afc5379e6c8d9c219",
+      "bytes": 496477,
+      "rows": 496
+    },
+    {
+      "path": "data/evaluation/stage5_m6/predictions/ablation_semantic.jsonl",
+      "sha256": "a47b9543b3015559ebe4302a5910d8c101eea8a38c2bfeebfebba7dfe9e44045",
+      "bytes": 445596,
+      "rows": 496
+    },
+    {
+      "path": "data/evaluation/stage5_m6/predictions/context_fixtures.jsonl",
+      "sha256": "f30a4ff20fbac05325a76f24a53601f3aa614e8857e5db4ff0ccbdd7ab90c913",
+      "bytes": 36217,
+      "rows": 20
+    },
+    {
+      "path": "data/evaluation/stage5_m6/predictions/context_trigger_benchmark.jsonl",
+      "sha256": "e16742fde0b4bfe9dc8e491c9228a5689abae0260f61078d3738112c2784beab",
+      "bytes": 343935,
+      "rows": 496
+    },
+    {
+      "path": "data/evaluation/stage5_m6/predictions/cross_document_fixtures.jsonl",
+      "sha256": "4b18e04cac611e66248692362d77f751005eed9bc95cacb3dd60be40851a8788",
+      "bytes": 37119,
+      "rows": 12
+    },
+    {
+      "path": "data/evaluation/stage5_m6/predictions/legacy_heuristic.jsonl",
+      "sha256": "9530a8994fcd2f99815b52d7127427648622a2fcbf5498e52fba624fae8f3689",
+      "bytes": 638403,
+      "rows": 656
+    },
+    {
+      "path": "data/evaluation/stage5_m6/predictions/semantic.jsonl",
+      "sha256": "034558ef39a60f3306171183f7cef5cd62388cf286788164815531c6bd874e10",
+      "bytes": 593599,
+      "rows": 656
+    },
+    {
+      "path": "data/evaluation/stage5_m6/reports/ablation.json",
+      "sha256": "a0093f24eca2687025ae488d840e4b6bf1e9c41680e809a7024af8c9df609a88",
+      "bytes": 527691,
+      "rows": null
+    },
+    {
+      "path": "data/evaluation/stage5_m6/reports/context_fixtures.json",
+      "sha256": "40c2a03e1de0b5934cd9ca4636ceb24ccc528cc5713199f375cad0e7d2faf463",
+      "bytes": 40013,
+      "rows": null
+    },
+    {
+      "path": "data/evaluation/stage5_m6/reports/context_trigger_benchmark.json",
+      "sha256": "672a3cae1b9cb43bad58304c1e548ca385e4cc21910b93d2ca529b452c86650e",
+      "bytes": 144452,
+      "rows": null
+    },
+    {
+      "path": "data/evaluation/stage5_m6/reports/cross_document_fixtures.json",
+      "sha256": "4ce7fbf0b1144e369060f082b0f8f23ce7cb14b0f841763c7ac2b28f19369957",
+      "bytes": 45195,
+      "rows": null
+    },
+    {
+      "path": "data/evaluation/stage5_m6/reports/environment.json",
+      "sha256": "b8be4b35bb450e07f9bd8b6c042cdae9431a533e6a5c85c3ebf1d106e4e9abcb",
+      "bytes": 3927,
+      "rows": null
+    },
+    {
+      "path": "data/evaluation/stage5_m6/reports/final_evaluation.json",
+      "sha256": "217eeb73ea0a3076159258880d163ae3362b6c70c2e8c3430d3b2bad36f8484e",
+      "bytes": 1113142,
+      "rows": null
+    },
+    {
+      "path": "data/evaluation/stage5_m6/reports/integrity.json",
+      "sha256": "03c120a0ca5a832f6f23e9bce00a2be5b992c8d088d638e2d2ad25be4d0f0b66",
+      "bytes": 19146,
+      "rows": null
+    },
+    {
+      "path": "data/evaluation/stage5_m6/reports/legacy_heuristic.json",
+      "sha256": "22a811eedc6f494e3ddcdbdce5c65bd124d27d73b14d1d9e7c7d9cbf1ce3d31c",
+      "bytes": 139727,
+      "rows": null
+    },
+    {
+      "path": "data/evaluation/stage5_m6/reports/robustness.json",
+      "sha256": "4830cf5a58c58e545fd33a8073f7b2c09cfe860e1f315431883d544230d1750c",
+      "bytes": 30663,
+      "rows": null
+    },
+    {
+      "path": "data/evaluation/stage5_m6/reports/semantic.json",
+      "sha256": "1bc82ef2d985c65682004e409a1c2af518d809e94a73e8566db31dd94a085b70",
+      "bytes": 110169,
+      "rows": null
+    },
+    {
+      "path": "docs/stage5_m6_evaluation.md",
+      "sha256": "e86125acb060480f8b1320cbf4dfac475d2c9aadd3ed14b400e7ddf965c2351e",
+      "bytes": 21454,
+      "rows": null
+    }
+  ],
+  "input_hashes": [
+    {
+      "label": "benchmark_manifest",
+      "path": "data/benchmark/full/manifest.json",
+      "exists": true,
+      "sha256": "0829951f291171c6c9860d69994dffeb13ff0ec0456432b011ade6794c2f0ec1",
+      "bytes": 22669
+    },
+    {
+      "label": "benchmark_examples",
+      "path": "data/benchmark/full/examples.jsonl",
+      "exists": true,
+      "sha256": "c9ee5074a04b3976e06377ac7b611348a590e63010ff949ac7c32bac1c18319f",
+      "bytes": 8415867
+    },
+    {
+      "label": "benchmark_sealed_test",
+      "path": "data/benchmark/full/sealed_test.json",
+      "exists": true,
+      "sha256": "5c73000f73985287bdddfa5a375e474fd95cc0ecb8b283684b8119fb1c5de7bd",
+      "bytes": 243892
+    },
+    {
+      "label": "stage4_model_manifest",
+      "path": "data/models/stage4/model_manifest.json",
+      "exists": true,
+      "sha256": "17d43127ea624907f488502ee082476ead28915c72f9c49ff14ff73694b33d0a",
+      "bytes": 19386
+    },
+    {
+      "label": "stage4_classifier",
+      "path": "data/models/stage4/artifacts/classifier.json",
+      "exists": true,
+      "sha256": "80d9dc5d6b47792b7e368474a54c96772ee47ac4fb622f4d7682e713adade79d",
+      "bytes": 7645
+    },
+    {
+      "label": "stage4_calibrator",
+      "path": "data/models/stage4/artifacts/calibrator.json",
+      "exists": true,
+      "sha256": "4c96d02779b24dbdd1f74bc41a6eb23d26fdec4a9396dfadddb6e480269b28b6",
+      "bytes": 2244
+    },
+    {
+      "label": "stage4_test_predictions",
+      "path": "data/models/stage4/artifacts/test_predictions.jsonl",
+      "exists": true,
+      "sha256": "fdc3894b26b6ec5df19c18f3c4cb6503728ad79fbca8c469ee9c3916b5302a73",
+      "bytes": 155410
+    },
+    {
+      "label": "stage4_evaluation_report",
+      "path": "data/models/stage4/reports/test_evaluation.json",
+      "exists": true,
+      "sha256": "97ec1986b23bb6ce1319198eab7d7b29f095e00b2b8f2144fe3f7a6bf88f614e",
+      "bytes": 17629
+    },
+    {
+      "label": "context_fixture",
+      "path": "data/evaluation/stage5_m6/fixtures/context_trigger_cases.json",
+      "exists": true,
+      "sha256": "bc805c4730a9db7aef80923a3dce8ce804bed721bace3b881b8f478dc08a7dc1",
+      "bytes": 18173
+    },
+    {
+      "label": "cross_document_fixture",
+      "path": "data/evaluation/stage5_m6/fixtures/cross_document_cases.json",
+      "exists": true,
+      "sha256": "86fc16285c0860cb98778954de3d7e80a372a6c4785166ccef8552d1cfda5bc5",
+      "bytes": 13326
+    }
+  ],
+  "notes": [
+    "Artifact paths are repository-relative labels. This manifest excludes itself and lists the reports, predictions JSONL files, and generated evaluation documentation.",
+    "Input hashes cover the sealed benchmark manifest/examples/seal, frozen Stage 4 manifest/classifier/calibrator/test predictions/report, and the two M6 diagnostic fixture files."
+  ]
+}

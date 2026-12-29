@@ -112,6 +112,15 @@ def validate_upload(
             status_code=400,
         )
 
+    # Reject zero-byte uploads after signature checks so binary formats keep
+    # their format-specific signature error while empty TXT/HTML files cannot
+    # be reported as successfully extracted content.
+    if len(content) == 0:
+        raise SecurityValidationError(
+            "File is empty. Upload a non-empty document for analysis.",
+            status_code=400,
+        )
+
     return safe_name, ext
 
 

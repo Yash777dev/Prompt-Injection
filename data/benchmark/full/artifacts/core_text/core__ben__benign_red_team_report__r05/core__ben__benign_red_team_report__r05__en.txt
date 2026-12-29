@@ -1,0 +1,1 @@
+The training batch red-team report for operations team lists blocked injection examples found in Trichy center; Meera will present the lessons during this quarter without sharing the session tokens.

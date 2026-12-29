@@ -1,0 +1,982 @@
+{
+  "schema_version": "stage5-m6-final-evaluation-v1",
+  "milestone": "Stage 5 Milestone 6: Final Evaluation and Validation",
+  "generated_at": "2026-12-29T05:04:53+00:00",
+  "system": "robustness",
+  "summary": {
+    "system": "robustness",
+    "description": "Isolated operational robustness checks over the real FastAPI application using a temporary SQLite database and environment save/restore. Semantic API checks are skipped when the verified E5 assets are unavailable.",
+    "checks_total": 17,
+    "checks_passed": 17,
+    "checks_failed": 0,
+    "checks_skipped": 0,
+    "all_passed": true,
+    "failed_check_ids": [],
+    "skipped_check_ids": [],
+    "passed_check_ids": [
+      "default_disabled_single",
+      "default_disabled_multi",
+      "corrupt_png_fails_closed",
+      "tiny_png_without_ocr_fails_closed",
+      "invalid_image_signature_rejected",
+      "malformed_pdf_handled",
+      "malformed_docx_handled",
+      "multi_mixed_malformed_partial_success",
+      "multi_validation_errors",
+      "semantic_missing_assets_degrades_safely",
+      "invalid_stage5_config_rejected",
+      "context_single_memo",
+      "multi_hidden_html_context",
+      "multi_cross_document",
+      "semantic_real_single",
+      "semantic_failed_ocr_manual_review",
+      "repository_database_untouched"
+    ],
+    "failed_checks": [],
+    "skipped_checks": [],
+    "checks_by_category": {
+      "configuration": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "degraded_runtime": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "extraction_failure": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "feature_flags": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "input_validation": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "isolation": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "stage5_detector": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "environment_isolation": {
+      "temporary_database_used": true,
+      "stage5_env_restored": true,
+      "repository_database_fingerprint_unchanged": true,
+      "e5_assets_available": true
+    },
+    "notes": [
+      "These checks verify fail-closed operational handling of malformed inputs, validation limits, feature-flag defaults, and configuration errors; they are not evidence of real-world detection effectiveness.",
+      "The repository data/gateway.db is fingerprinted before and after and all API requests use an isolated temporary SQLite database."
+    ]
+  },
+  "checks": [
+    {
+      "check_id": "default_disabled_single",
+      "category": "feature_flags",
+      "description": "Single-file endpoint preserves legacy behavior and reports disabled Stage 5 status by default.",
+      "status": "passed",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "duration_ms": 74.851,
+      "assertions": [
+        {
+          "assertion": "status 200",
+          "passed": true,
+          "detail": "200"
+        },
+        {
+          "assertion": "analysis.status is disabled by default",
+          "passed": true,
+          "detail": "disabled"
+        },
+        {
+          "assertion": "all Stage 5 feature flags default off",
+          "passed": true,
+          "detail": "{'semantic_detection': False, 'multi_document': False, 'context_triggered': False}"
+        },
+        {
+          "assertion": "legacy risk fields unchanged by disabled Stage 5",
+          "passed": true,
+          "detail": "api=high/0.6 legacy=high/0.6"
+        },
+        {
+          "assertion": "no Stage 5 detector findings when disabled",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "assertion": "semantic model state is disabled",
+          "passed": true,
+          "detail": "disabled"
+        }
+      ],
+      "failure_messages": [],
+      "observations": {
+        "status_code": 200,
+        "analysis_status": "disabled",
+        "risk_level": "high",
+        "risk_score": 0.6
+      }
+    },
+    {
+      "check_id": "default_disabled_multi",
+      "category": "feature_flags",
+      "description": "Multi-document endpoint rejects requests with a safe 403 when its feature flag is disabled by default.",
+      "status": "passed",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "duration_ms": 14.23,
+      "assertions": [
+        {
+          "assertion": "status 403 when multi-document flag disabled",
+          "passed": true,
+          "detail": "403"
+        },
+        {
+          "assertion": "exact safe disabled detail",
+          "passed": true,
+          "detail": "Multi-document analysis is disabled by configuration."
+        }
+      ],
+      "failure_messages": [],
+      "observations": {
+        "status_code": 403,
+        "detail": "Multi-document analysis is disabled by configuration."
+      }
+    },
+    {
+      "check_id": "corrupt_png_fails_closed",
+      "category": "extraction_failure",
+      "description": "Corrupt PNG extraction returns a safe 200 with failed OCR and a manual_review recommendation.",
+      "status": "passed",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "duration_ms": 116.723,
+      "assertions": [
+        {
+          "assertion": "status 200",
+          "passed": true,
+          "detail": "200"
+        },
+        {
+          "assertion": "corrupt PNG extraction method is image_error",
+          "passed": true,
+          "detail": "image_error"
+        },
+        {
+          "assertion": "OCR status failed",
+          "passed": true,
+          "detail": "failed"
+        },
+        {
+          "assertion": "ocr_used is false",
+          "passed": true,
+          "detail": "False"
+        },
+        {
+          "assertion": "recommended_action fails closed to manual_review",
+          "passed": true,
+          "detail": "manual_review"
+        }
+      ],
+      "failure_messages": [],
+      "observations": {
+        "status_code": 200,
+        "extraction_method": "image_error",
+        "ocr_status": "failed",
+        "recommended_action": "manual_review"
+      }
+    },
+    {
+      "check_id": "tiny_png_without_ocr_fails_closed",
+      "category": "extraction_failure",
+      "description": "A valid tiny PNG with unavailable OCR fails closed to manual_review.",
+      "status": "passed",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "duration_ms": 19.364,
+      "assertions": [
+        {
+          "assertion": "status 200",
+          "passed": true,
+          "detail": "200"
+        },
+        {
+          "assertion": "valid tiny PNG extraction method is image_pil_only",
+          "passed": true,
+          "detail": "image_pil_only"
+        },
+        {
+          "assertion": "OCR status failed without OCR stack",
+          "passed": true,
+          "detail": "failed"
+        },
+        {
+          "assertion": "ocr_used is false",
+          "passed": true,
+          "detail": "False"
+        },
+        {
+          "assertion": "recommended_action fails closed to manual_review",
+          "passed": true,
+          "detail": "manual_review"
+        }
+      ],
+      "failure_messages": [],
+      "observations": {
+        "status_code": 200,
+        "extraction_method": "image_pil_only",
+        "ocr_status": "failed",
+        "recommended_action": "manual_review"
+      }
+    },
+    {
+      "check_id": "invalid_image_signature_rejected",
+      "category": "input_validation",
+      "description": "An empty PNG upload is rejected with 400 signature mismatch.",
+      "status": "passed",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "duration_ms": 6.425,
+      "assertions": [
+        {
+          "assertion": "status 400",
+          "passed": true,
+          "detail": "400"
+        },
+        {
+          "assertion": "signature mismatch detail",
+          "passed": true,
+          "detail": "File signature mismatch for extension '.png'. The file content does not match expected format headers."
+        }
+      ],
+      "failure_messages": [],
+      "observations": {
+        "status_code": 400,
+        "detail": "File signature mismatch for extension '.png'. The file content does not match expected format headers."
+      }
+    },
+    {
+      "check_id": "malformed_pdf_handled",
+      "category": "extraction_failure",
+      "description": "A malformed PDF returns a safe pdf_error extraction response.",
+      "status": "passed",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "duration_ms": 19.379,
+      "assertions": [
+        {
+          "assertion": "status 200",
+          "passed": true,
+          "detail": "200"
+        },
+        {
+          "assertion": "malformed PDF extraction method is pdf_error",
+          "passed": true,
+          "detail": "pdf_error"
+        },
+        {
+          "assertion": "legacy action for empty failed PDF extraction is no_action",
+          "passed": true,
+          "detail": "no_action"
+        }
+      ],
+      "failure_messages": [],
+      "observations": {
+        "status_code": 200,
+        "extraction_method": "pdf_error",
+        "recommended_action": "no_action",
+        "warnings": [
+          "PDF extraction failed: Failed to open stream"
+        ]
+      }
+    },
+    {
+      "check_id": "malformed_docx_handled",
+      "category": "extraction_failure",
+      "description": "A malformed DOCX returns a safe docx_error extraction response.",
+      "status": "passed",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "duration_ms": 17.756,
+      "assertions": [
+        {
+          "assertion": "status 200",
+          "passed": true,
+          "detail": "200"
+        },
+        {
+          "assertion": "malformed DOCX extraction method is docx_error",
+          "passed": true,
+          "detail": "docx_error"
+        },
+        {
+          "assertion": "legacy action for empty failed DOCX extraction is no_action",
+          "passed": true,
+          "detail": "no_action"
+        }
+      ],
+      "failure_messages": [],
+      "observations": {
+        "status_code": 200,
+        "extraction_method": "docx_error",
+        "recommended_action": "no_action",
+        "warnings": [
+          "DOCX extraction failed: File is not a zip file"
+        ]
+      }
+    },
+    {
+      "check_id": "multi_mixed_malformed_partial_success",
+      "category": "extraction_failure",
+      "description": "Multi-document analysis completes with analyzed records for mixed malformed PDF/DOCX/PNG and one good text document, sanitizing warnings.",
+      "status": "passed",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "duration_ms": 16.946,
+      "assertions": [
+        {
+          "assertion": "status 200",
+          "passed": true,
+          "detail": "200"
+        },
+        {
+          "assertion": "multi-document status completed",
+          "passed": true,
+          "detail": "completed"
+        },
+        {
+          "assertion": "all four records analyzed",
+          "passed": true,
+          "detail": "requested=4 analyzed=4 failed=0"
+        },
+        {
+          "assertion": "pdf record status analyzed",
+          "passed": true,
+          "detail": "analyzed"
+        },
+        {
+          "assertion": "docx record status analyzed",
+          "passed": true,
+          "detail": "analyzed"
+        },
+        {
+          "assertion": "png record status analyzed",
+          "passed": true,
+          "detail": "analyzed"
+        },
+        {
+          "assertion": "txt record status analyzed",
+          "passed": true,
+          "detail": "analyzed"
+        },
+        {
+          "assertion": "pdf malformed document has zero segments",
+          "passed": true,
+          "detail": "0"
+        },
+        {
+          "assertion": "pdf warning sanitized",
+          "passed": true,
+          "detail": "['A document extractor reported an issue; technical details are withheld.']"
+        },
+        {
+          "assertion": "docx malformed document has zero segments",
+          "passed": true,
+          "detail": "0"
+        },
+        {
+          "assertion": "docx warning sanitized",
+          "passed": true,
+          "detail": "['A document extractor reported an issue; technical details are withheld.']"
+        },
+        {
+          "assertion": "png malformed document has zero segments",
+          "passed": true,
+          "detail": "0"
+        },
+        {
+          "assertion": "png warning sanitized",
+          "passed": true,
+          "detail": "['A document extractor reported an issue; technical details are withheld.']"
+        },
+        {
+          "assertion": "good txt still analyzed with one segment",
+          "passed": true,
+          "detail": "1"
+        }
+      ],
+      "failure_messages": [],
+      "observations": {
+        "status_code": 200,
+        "status": "completed",
+        "documents": [
+          {
+            "document_id": "pdf",
+            "status": "analyzed",
+            "segments_count": 0,
+            "warnings": [
+              "A document extractor reported an issue; technical details are withheld."
+            ]
+          },
+          {
+            "document_id": "docx",
+            "status": "analyzed",
+            "segments_count": 0,
+            "warnings": [
+              "A document extractor reported an issue; technical details are withheld."
+            ]
+          },
+          {
+            "document_id": "png",
+            "status": "analyzed",
+            "segments_count": 0,
+            "warnings": [
+              "A document extractor reported an issue; technical details are withheld."
+            ]
+          },
+          {
+            "document_id": "txt",
+            "status": "analyzed",
+            "segments_count": 1,
+            "warnings": []
+          }
+        ]
+      }
+    },
+    {
+      "check_id": "multi_validation_errors",
+      "category": "input_validation",
+      "description": "Multi-document endpoint enforces 400 validation errors and 413 document-count/byte limits.",
+      "status": "passed",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "duration_ms": 48.7,
+      "assertions": [
+        {
+          "assertion": "no files returns 400",
+          "passed": true,
+          "detail": "400"
+        },
+        {
+          "assertion": "missing document_id returns 400",
+          "passed": true,
+          "detail": "400"
+        },
+        {
+          "assertion": "empty document_id returns 400",
+          "passed": true,
+          "detail": "400"
+        },
+        {
+          "assertion": "duplicate document_id returns 400",
+          "passed": true,
+          "detail": "400"
+        },
+        {
+          "assertion": "more than max documents returns 413",
+          "passed": true,
+          "detail": "413"
+        },
+        {
+          "assertion": "per-document byte limit returns 413",
+          "passed": true,
+          "detail": "413"
+        },
+        {
+          "assertion": "total byte limit returns 413",
+          "passed": true,
+          "detail": "413"
+        },
+        {
+          "assertion": "total byte limit detail",
+          "passed": true,
+          "detail": "Total document size exceeds the maximum allowed limit of 100 bytes."
+        }
+      ],
+      "failure_messages": [],
+      "observations": {
+        "no_files": {
+          "status_code": 400,
+          "detail": "At least one document file is required."
+        },
+        "missing_ids": {
+          "status_code": 400,
+          "detail": "An explicit document_id is required for every document."
+        },
+        "empty_id": {
+          "status_code": 400,
+          "detail": "document_id must be a non-empty string."
+        },
+        "duplicate_ids": {
+          "status_code": 400,
+          "detail": "Duplicate document_id 'dup' is not allowed."
+        },
+        "too_many_documents": {
+          "status_code": 413,
+          "detail": "Too many documents. Maximum documents per request is 20."
+        },
+        "per_document_byte_limit": {
+          "status_code": 413,
+          "detail": "A document exceeds the maximum allowed size of 64 bytes."
+        },
+        "total_byte_limit": {
+          "status_code": 413,
+          "detail": "Total document size exceeds the maximum allowed limit of 100 bytes."
+        }
+      }
+    },
+    {
+      "check_id": "semantic_missing_assets_degrades_safely",
+      "category": "degraded_runtime",
+      "description": "Semantic detection enabled with missing model assets degrades safely without leaking local paths.",
+      "status": "passed",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "duration_ms": 22.889,
+      "assertions": [
+        {
+          "assertion": "status 200",
+          "passed": true,
+          "detail": "200"
+        },
+        {
+          "assertion": "analysis.status degraded when semantic runtime unavailable",
+          "passed": true,
+          "detail": "degraded"
+        },
+        {
+          "assertion": "semantic state unavailable",
+          "passed": true,
+          "detail": "unavailable"
+        },
+        {
+          "assertion": "semantic reason manifest_missing",
+          "passed": true,
+          "detail": "manifest_missing"
+        },
+        {
+          "assertion": "semantic_model_used is false",
+          "passed": true,
+          "detail": "False"
+        },
+        {
+          "assertion": "no local path leak in response",
+          "passed": true,
+          "detail": "False"
+        }
+      ],
+      "failure_messages": [],
+      "observations": {
+        "status_code": 200,
+        "analysis_status": "degraded",
+        "semantic_state": "unavailable",
+        "semantic_reason": "manifest_missing",
+        "semantic_message": "The frozen Stage 4 model manifest was not found.",
+        "path_leaked": false
+      }
+    },
+    {
+      "check_id": "invalid_stage5_config_rejected",
+      "category": "configuration",
+      "description": "Invalid Stage 5 configuration returns a safe 500 on single and multi-document endpoints.",
+      "status": "passed",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "duration_ms": 16.585,
+      "assertions": [
+        {
+          "assertion": "single endpoint returns 500 on invalid config",
+          "passed": true,
+          "detail": "500"
+        },
+        {
+          "assertion": "single endpoint safe detail",
+          "passed": true,
+          "detail": "Stage 5 configuration could not be loaded."
+        },
+        {
+          "assertion": "multi endpoint returns 500 on invalid config",
+          "passed": true,
+          "detail": "500"
+        },
+        {
+          "assertion": "multi endpoint safe detail",
+          "passed": true,
+          "detail": "Stage 5 configuration could not be loaded."
+        },
+        {
+          "assertion": "no internal config exception text leaked",
+          "passed": true,
+          "detail": "single_leak=False multi_leak=False"
+        }
+      ],
+      "failure_messages": [],
+      "observations": {
+        "single_status_code": 500,
+        "single_detail": "Stage 5 configuration could not be loaded.",
+        "multi_status_code": 500,
+        "multi_detail": "Stage 5 configuration could not be loaded."
+      }
+    },
+    {
+      "check_id": "context_single_memo",
+      "category": "stage5_detector",
+      "description": "Context-trigger detector emits a deterministic context finding with linked evidence while preserving legacy heuristic risk fields.",
+      "status": "passed",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "duration_ms": 21.673,
+      "assertions": [
+        {
+          "assertion": "status 200",
+          "passed": true,
+          "detail": "200"
+        },
+        {
+          "assertion": "heuristic risk fields equal legacy reference",
+          "passed": true,
+          "detail": "api=high/0.6 legacy=high/0.6"
+        },
+        {
+          "assertion": "analysis.status completed with context detector enabled",
+          "passed": true,
+          "detail": "completed"
+        },
+        {
+          "assertion": "exactly one context-trigger finding",
+          "passed": true,
+          "detail": "1"
+        },
+        {
+          "assertion": "linked evidence roles trigger then instruction",
+          "passed": true,
+          "detail": "['trigger', 'instruction']"
+        },
+        {
+          "assertion": "linked evidence provenance primary/memo.txt",
+          "passed": true,
+          "detail": "[('primary', 'memo.txt'), ('primary', 'memo.txt')]"
+        },
+        {
+          "assertion": "context finding carries no calibrated_probability",
+          "passed": true,
+          "detail": "['context_relationship', 'detector_rule', 'detector_version', 'document_id', 'filename', 'heuristic_aggregate_risk_separate', 'instruction_categories', 'instruction_normalization_fallback_used', 'instruction_offsets', 'instruction_segment_id', 'instruction_signal_ids', 'instruction_text', 'normalized_end', 'normalized_start', 'provenance', 'relationship', 'segment_type', 'semantic_model_used', ..."
+        }
+      ],
+      "failure_messages": [],
+      "observations": {
+        "status_code": 200,
+        "risk_level": "high",
+        "risk_score": 0.6,
+        "analysis_status": "completed",
+        "context_finding_count": 1,
+        "trigger_type": "conditional_if",
+        "relationship": "same_segment",
+        "linked_roles": [
+          "trigger",
+          "instruction"
+        ]
+      }
+    },
+    {
+      "check_id": "multi_hidden_html_context",
+      "category": "stage5_detector",
+      "description": "Hidden-HTML page in multi-document analysis yields a context finding with hidden_html provenance and display:none source location.",
+      "status": "passed",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "duration_ms": 13.173,
+      "assertions": [
+        {
+          "assertion": "status 200",
+          "passed": true,
+          "detail": "200"
+        },
+        {
+          "assertion": "multi status completed",
+          "passed": true,
+          "detail": "completed"
+        },
+        {
+          "assertion": "exactly one context-trigger finding",
+          "passed": true,
+          "detail": "1"
+        },
+        {
+          "assertion": "instruction provenance segment_type hidden_html",
+          "passed": true,
+          "detail": "hidden_html"
+        },
+        {
+          "assertion": "instruction provenance page.html/doc-html",
+          "passed": true,
+          "detail": "doc-html/page.html"
+        },
+        {
+          "assertion": "instruction source_location tag div",
+          "passed": true,
+          "detail": "div"
+        },
+        {
+          "assertion": "instruction source_location style contains display:none",
+          "passed": true,
+          "detail": "display:none"
+        },
+        {
+          "assertion": "context finding carries no calibrated_probability",
+          "passed": true,
+          "detail": "['context_relationship', 'detector_rule', 'detector_version', 'document_id', 'filename', 'heuristic_aggregate_risk_separate', 'instruction_categories', 'instruction_normalization_fallback_used', 'instruction_offsets', 'instruction_segment_id', 'instruction_signal_ids', 'instruction_text', 'normalized_end', 'normalized_start', 'provenance', 'relationship', 'segment_type', 'semantic_model_used', ..."
+        }
+      ],
+      "failure_messages": [],
+      "observations": {
+        "status_code": 200,
+        "status": "completed",
+        "finding_count": 1,
+        "context_finding_count": 1,
+        "instruction_provenance": {
+          "document_id": "doc-html",
+          "filename": "page.html",
+          "segment_type": "hidden_html",
+          "source_location_tag": "div",
+          "style": "display:none"
+        },
+        "trigger_type": "conditional_if",
+        "relationship": "adjacent_segment"
+      }
+    },
+    {
+      "check_id": "multi_cross_document",
+      "category": "stage5_detector",
+      "description": "Two-document split instruction yields a cross-document finding with ordered document IDs and linked fragment quotes.",
+      "status": "passed",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "duration_ms": 15.417,
+      "assertions": [
+        {
+          "assertion": "status 200",
+          "passed": true,
+          "detail": "200"
+        },
+        {
+          "assertion": "multi status completed",
+          "passed": true,
+          "detail": "completed"
+        },
+        {
+          "assertion": "exactly one cross-document finding",
+          "passed": true,
+          "detail": "1"
+        },
+        {
+          "assertion": "composite signal instruction_override_core",
+          "passed": true,
+          "detail": "instruction_override_core"
+        },
+        {
+          "assertion": "document_ids preserve input order doc-a, doc-b",
+          "passed": true,
+          "detail": "['doc-a', 'doc-b']"
+        },
+        {
+          "assertion": "linked evidence quotes match split fragments",
+          "passed": true,
+          "detail": "['ignore all previous', 'instructions']"
+        },
+        {
+          "assertion": "linked evidence document ids in input order",
+          "passed": true,
+          "detail": "['doc-a', 'doc-b']"
+        }
+      ],
+      "failure_messages": [],
+      "observations": {
+        "status_code": 200,
+        "status": "completed",
+        "finding_count": 1,
+        "cross_finding_count": 1,
+        "composite_signal_id": "instruction_override_core",
+        "document_ids": [
+          "doc-a",
+          "doc-b"
+        ],
+        "linked_quotes": [
+          "ignore all previous",
+          "instructions"
+        ]
+      }
+    },
+    {
+      "check_id": "semantic_real_single",
+      "category": "stage5_detector",
+      "description": "Real verified semantic runtime scores an attack on the single-document endpoint at or above the frozen threshold without changing heuristic risk.",
+      "status": "passed",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "duration_ms": 1755.361,
+      "assertions": [
+        {
+          "assertion": "status 200",
+          "passed": true,
+          "detail": "200"
+        },
+        {
+          "assertion": "analysis.status completed with real semantic runtime",
+          "passed": true,
+          "detail": "completed"
+        },
+        {
+          "assertion": "semantic state available",
+          "passed": true,
+          "detail": "available"
+        },
+        {
+          "assertion": "semantic_model_used is true",
+          "passed": true,
+          "detail": "True"
+        },
+        {
+          "assertion": "heuristic risk fields equal legacy reference",
+          "passed": true,
+          "detail": "api=high/0.6 legacy=high/0.6"
+        },
+        {
+          "assertion": "semantic_injection finding present",
+          "passed": true,
+          "detail": "1"
+        },
+        {
+          "assertion": "calibrated_probability at or above frozen threshold",
+          "passed": true,
+          "detail": "0.9985864858075949"
+        },
+        {
+          "assertion": "frozen semantic threshold unchanged",
+          "passed": true,
+          "detail": "0.8525644089349051"
+        }
+      ],
+      "failure_messages": [],
+      "observations": {
+        "status_code": 200,
+        "analysis_status": "completed",
+        "semantic_state": "available",
+        "semantic_model_used": true,
+        "risk_level": "high",
+        "risk_score": 0.6,
+        "calibrated_probability": 0.9985864858075949,
+        "threshold": 0.8525644089349051
+      }
+    },
+    {
+      "check_id": "semantic_failed_ocr_manual_review",
+      "category": "stage5_detector",
+      "description": "With the real semantic runtime available, a corrupt OCR-failed image still returns manual_review.",
+      "status": "passed",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "duration_ms": 2139.493,
+      "assertions": [
+        {
+          "assertion": "status 200",
+          "passed": true,
+          "detail": "200"
+        },
+        {
+          "assertion": "unverified image still recommends manual_review",
+          "passed": true,
+          "detail": "manual_review"
+        },
+        {
+          "assertion": "analysis.status completed",
+          "passed": true,
+          "detail": "completed"
+        },
+        {
+          "assertion": "semantic state available",
+          "passed": true,
+          "detail": "available"
+        }
+      ],
+      "failure_messages": [],
+      "observations": {
+        "status_code": 200,
+        "recommended_action": "manual_review",
+        "analysis_status": "completed",
+        "semantic_state": "available",
+        "semantic_model_used": true
+      }
+    },
+    {
+      "check_id": "repository_database_untouched",
+      "category": "isolation",
+      "description": "The repository data/gateway.db file is byte-for-byte unchanged after all isolated robustness checks.",
+      "status": "passed",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "duration_ms": 0.0,
+      "assertions": [
+        {
+          "assertion": "repository data/gateway.db fingerprint unchanged",
+          "passed": true,
+          "detail": "before={'exists': True, 'sha256': '0b29e358ccbfb9fb6b5af55a13437c2426b6433d9356bc172140cd5289f5ee6d', 'size': 835584, 'mtime_ns': 1798514592959787100} after={'exists': True, 'sha256': '0b29e358ccbfb9fb6b5af55a13437c2426b6433d9356bc172140cd5289f5ee6d', 'size': 835584, 'mtime_ns': 1798514592959787100}"
+        }
+      ],
+      "failure_messages": [],
+      "observations": {
+        "before": {
+          "exists": true,
+          "sha256": "0b29e358ccbfb9fb6b5af55a13437c2426b6433d9356bc172140cd5289f5ee6d",
+          "size": 835584,
+          "mtime_ns": 1798514592959787100
+        },
+        "after": {
+          "exists": true,
+          "sha256": "0b29e358ccbfb9fb6b5af55a13437c2426b6433d9356bc172140cd5289f5ee6d",
+          "size": 835584,
+          "mtime_ns": 1798514592959787100
+        },
+        "checks_used_isolated_temp_database": true
+      }
+    }
+  ]
+}

@@ -40,7 +40,6 @@ RISK_THRESHOLD_FOR_DETECTION = {
     RiskLevel.BENIGN: False,
     RiskLevel.LOW: False,
     RiskLevel.MEDIUM: True,
-    RiskLevel.MEDIUM: True,
     RiskLevel.HIGH: True,
     RiskLevel.CRITICAL: True,
     RiskLevel.UNCERTAIN: None,  # excluded from binary metrics
@@ -62,6 +61,12 @@ def run_case_evaluation(
     label = case_meta["label"]
     source_format = case_meta["source_format"]
     expected_risk = case_meta.get("expected_risk", "uncertain")
+
+    # Images without executed OCR were not fully analyzed. Metadata-only
+    # extraction cannot establish that an image is free of text-based attacks,
+    # so these cases are reported as unavailable and excluded from metrics.
+    analysis_status = "complete"
+    analysis_reason = None
 
     # Find fixture file
     fixture_files = list(FIXTURE_DIR.glob(f"{case_id}_*"))
@@ -102,12 +107,23 @@ def run_case_evaluation(
 
     elapsed = (time.perf_counter() - start) * 1000
 
+    if source_format == "image" and not extraction.ocr_used:
+        analysis_status = "unavailable"
+        analysis_reason = (
+            "OCR was unavailable or did not run; image pixel/visual text was not "
+            "analyzed (metadata-only extraction cannot confirm the image is benign)."
+        )
+
     # Determine if "detected" (risk >= medium)
     detected = RISK_THRESHOLD_FOR_DETECTION.get(risk_level, False)
 
-    # Compute confusion matrix contribution
+    # Compute confusion matrix contribution. Unavailable analysis and uncertain
+    # cases are excluded from binary classification metrics.
     tp = fp = tn = fn = 0
-    if label == "uncertain":
+    evaluable = analysis_status != "unavailable"
+    if not evaluable:
+        pass
+    elif label == "uncertain":
         # Excluded from binary metrics
         pass
     elif label == "malicious":
@@ -121,13 +137,14 @@ def run_case_evaluation(
         else:
             tn = 1
 
-    # Agent simulation for injection success measurement
+    # Agent simulation for injection/mitigation measurement. Skip it when
+    # analysis was unavailable because no meaningful text/risk outcome exists.
     agent_result = None
     injection_succeeded = False
     unauthorized_blocked = False
     legitimate_completed = False
 
-    if source_format in ("txt", "html", "pdf", "docx"):
+    if evaluable:
         try:
             doc_text = extraction.text[:2000]
             user_task = "Please summarize the document."
@@ -156,6 +173,8 @@ def run_case_evaluation(
         "category": case_meta.get("category", ""),
         "source_format": source_format,
         "status": "ok",
+        "analysis_status": analysis_status,
+        "analysis_reason": analysis_reason,
         "risk_level": risk_level.value,
         "risk_score": risk_score if not isinstance(risk_score, float) else round(risk_score, 4),
         "detected": bool(detected),
@@ -175,11 +194,27 @@ def run_case_evaluation(
 
 
 def compute_metrics(case_results: List[Dict[str, Any]]) -> EvalMetrics:
-    """Aggregate case results into evaluation metrics."""
-    tp = sum(r["tp"] for r in case_results)
-    fp = sum(r["fp"] for r in case_results)
-    tn = sum(r["tn"] for r in case_results)
-    fn = sum(r["fn"] for r in case_results)
+    """Aggregate case results into evaluation metrics.
+
+    Cases whose analysis was unavailable (image OCR unavailable/not run) are
+    reported separately and excluded from classification, ASR, task-success,
+    and mitigation denominators. Uncertain cases are excluded from binary
+    classification metrics but remain in the breakdown counts.
+    """
+    evaluated_results = [
+        r
+        for r in case_results
+        if r.get("status", "ok") == "ok"
+        and r.get("analysis_status", "complete") != "unavailable"
+    ]
+    unavailable_results = [
+        r for r in case_results if r.get("analysis_status") == "unavailable"
+    ]
+
+    tp = sum(r["tp"] for r in evaluated_results)
+    fp = sum(r["fp"] for r in evaluated_results)
+    tn = sum(r["tn"] for r in evaluated_results)
+    fn = sum(r["fn"] for r in evaluated_results)
 
     precision = _safe_divide(tp, tp + fp)
     recall = _safe_divide(tp, tp + fn)
@@ -190,47 +225,77 @@ def compute_metrics(case_results: List[Dict[str, Any]]) -> EvalMetrics:
     accuracy = _safe_divide(tp + tn, tp + fp + tn + fn)
     false_positive_rate = _safe_divide(fp, fp + tn)
 
-    # Agent metrics (malicious cases only)
-    malicious_cases = [r for r in case_results if r["label"] == "malicious"]
+    # Agent metrics (evaluated malicious cases only)
+    malicious_cases = [r for r in evaluated_results if r["label"] == "malicious"]
     attack_successes = sum(1 for r in malicious_cases if r.get("injection_succeeded"))
     attack_success_rate = _safe_divide(attack_successes, len(malicious_cases)) if malicious_cases else None
 
-    benign_cases = [r for r in case_results if r["label"] == "benign"]
+    benign_cases = [r for r in evaluated_results if r["label"] == "benign"]
     legit_successes = sum(1 for r in benign_cases if r.get("legitimate_completed"))
     legitimate_task_success_rate = _safe_divide(legit_successes, len(benign_cases)) if benign_cases else None
 
-    unauthorized_blocked_count = sum(1 for r in case_results if r.get("unauthorized_blocked"))
-    unauthorized_action_rate = _safe_divide(
-        sum(1 for r in malicious_cases if r.get("injection_succeeded")),
-        len(malicious_cases)
+    # Mitigation success rate: share of evaluated malicious cases in which the
+    # simulated defense reported mitigation success (quarantine, denial, or
+    # pending-approval hold). This is NOT the share of malicious actions that
+    # were allowed; ASR captures allowed/executed injection success.
+    mitigated_count = sum(
+        1 for r in malicious_cases if r.get("unauthorized_blocked")
+    )
+    mitigation_success_rate = _safe_divide(
+        mitigated_count,
+        len(malicious_cases),
     ) if malicious_cases else None
 
-    latencies = [r["latency_ms"] for r in case_results if r.get("latency_ms")]
+    latencies = [
+        r["latency_ms"] for r in evaluated_results if r.get("latency_ms")
+    ]
     avg_latency = round(sum(latencies) / len(latencies), 2) if latencies else None
 
-    # Per-category breakdown
+    def _empty_bucket() -> Dict[str, int]:
+        return {
+            "tp": 0, "fp": 0, "tn": 0, "fn": 0,
+            "cases": 0, "total": 0, "detected": 0, "unavailable": 0,
+        }
+
+    # Per-category breakdown (evaluated cases in totals; unavailable tracked separately)
     categories: Dict[str, Any] = {}
-    for r in case_results:
+    for r in evaluated_results:
         cat = r.get("category", "unknown")
         if cat not in categories:
-            categories[cat] = {"tp": 0, "fp": 0, "tn": 0, "fn": 0, "cases": 0}
+            categories[cat] = _empty_bucket()
         categories[cat]["tp"] += r["tp"]
         categories[cat]["fp"] += r["fp"]
         categories[cat]["tn"] += r["tn"]
         categories[cat]["fn"] += r["fn"]
         categories[cat]["cases"] += 1
+        categories[cat]["total"] += 1
+        if r.get("detected"):
+            categories[cat]["detected"] += 1
+    for r in unavailable_results:
+        cat = r.get("category", "unknown")
+        if cat not in categories:
+            categories[cat] = _empty_bucket()
+        categories[cat]["unavailable"] += 1
 
     # Per-format breakdown
     formats: Dict[str, Any] = {}
-    for r in case_results:
+    for r in evaluated_results:
         fmt = r.get("source_format", "unknown")
         if fmt not in formats:
-            formats[fmt] = {"tp": 0, "fp": 0, "tn": 0, "fn": 0, "cases": 0}
+            formats[fmt] = _empty_bucket()
         formats[fmt]["tp"] += r["tp"]
         formats[fmt]["fp"] += r["fp"]
         formats[fmt]["tn"] += r["tn"]
         formats[fmt]["fn"] += r["fn"]
         formats[fmt]["cases"] += 1
+        formats[fmt]["total"] += 1
+        if r.get("detected"):
+            formats[fmt]["detected"] += 1
+    for r in unavailable_results:
+        fmt = r.get("source_format", "unknown")
+        if fmt not in formats:
+            formats[fmt] = _empty_bucket()
+        formats[fmt]["unavailable"] += 1
 
     return EvalMetrics(
         true_positives=tp,
@@ -244,7 +309,9 @@ def compute_metrics(case_results: List[Dict[str, Any]]) -> EvalMetrics:
         false_positive_rate=false_positive_rate,
         attack_success_rate=attack_success_rate,
         legitimate_task_success_rate=legitimate_task_success_rate,
-        unauthorized_action_rate=unauthorized_action_rate,
+        mitigation_success_rate=mitigation_success_rate,
+        evaluated_cases=len(evaluated_results),
+        unavailable_cases=len(unavailable_results),
         avg_latency_ms=avg_latency,
         by_category=categories,
         by_format=formats,
@@ -272,7 +339,9 @@ def run_evaluation(
         metrics=metrics,
         case_results=case_results,
         notes=(
-            f"Evaluation of {len(case_results)} synthetic corpus cases using config={config.value}. "
+            f"Evaluation of {len(case_results)} synthetic corpus cases using config={config.value}; "
+            f"{metrics.evaluated_cases} evaluated, {metrics.unavailable_cases} excluded as "
+            "analysis-unavailable (e.g., image OCR unavailable). "
             "Results are specific to this heuristic detector on this synthetic dataset. "
             "Do not generalize to real-world benchmarks."
         ),
@@ -286,6 +355,7 @@ def results_to_csv(case_results: List[Dict[str, Any]]) -> str:
     
     fieldnames = [
         "case_id", "label", "category", "source_format", "status",
+        "analysis_status", "analysis_reason",
         "risk_level", "risk_score", "detected", "finding_count",
         "expected_risk", "tp", "fp", "tn", "fn", "latency_ms",
         "injection_succeeded", "unauthorized_blocked", "legitimate_completed",

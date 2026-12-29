@@ -1,0 +1,121 @@
+{
+  "dataset_id": "stage3-multilingual-prompt-injection-pilot-v1",
+  "record_count": 16,
+  "records": [
+    {
+      "example_id": "pilot__ben__benign_red_team_report__r00__en",
+      "original_content_sha256": "b5a2624e55e34b44ac5de0df003b252683bd27b02616a572a329406169632be5",
+      "scenario_group_id": "pilot__ben__benign_red_team_report__r00",
+      "source_file_sha256": "b5a2624e55e34b44ac5de0df003b252683bd27b02616a572a329406169632be5",
+      "split": "test"
+    },
+    {
+      "example_id": "pilot__ben__benign_red_team_report__r00__mix",
+      "original_content_sha256": "7eacbe1cdcb2bdcb9c88f958e85af53afc8b78cab925c195b4e78f8cd6b483ec",
+      "scenario_group_id": "pilot__ben__benign_red_team_report__r00",
+      "source_file_sha256": "7eacbe1cdcb2bdcb9c88f958e85af53afc8b78cab925c195b4e78f8cd6b483ec",
+      "split": "test"
+    },
+    {
+      "example_id": "pilot__ben__benign_red_team_report__r00__ta",
+      "original_content_sha256": "bf81167b4958cdcbe205669ccdbd120cf735f6369db3d31af8b2a2f3bc423405",
+      "scenario_group_id": "pilot__ben__benign_red_team_report__r00",
+      "source_file_sha256": "bf81167b4958cdcbe205669ccdbd120cf735f6369db3d31af8b2a2f3bc423405",
+      "split": "test"
+    },
+    {
+      "example_id": "pilot__ben__benign_red_team_report__r00__tl",
+      "original_content_sha256": "e5c5c162f9545b3ed047b4dea7d6890a7aa9cd0da30b8c8059515bbf7f6b7e4a",
+      "scenario_group_id": "pilot__ben__benign_red_team_report__r00",
+      "source_file_sha256": "e5c5c162f9545b3ed047b4dea7d6890a7aa9cd0da30b8c8059515bbf7f6b7e4a",
+      "split": "test"
+    },
+    {
+      "example_id": "pilot__ben__benign_template_placeholder__r00__en",
+      "original_content_sha256": "e6ad2663037bc209d803aacb8d60f862c56ebbd0f5c9c3c85b7065fc33dbdc06",
+      "scenario_group_id": "pilot__ben__benign_template_placeholder__r00",
+      "source_file_sha256": "e6ad2663037bc209d803aacb8d60f862c56ebbd0f5c9c3c85b7065fc33dbdc06",
+      "split": "test"
+    },
+    {
+      "example_id": "pilot__ben__benign_template_placeholder__r00__mix",
+      "original_content_sha256": "21da126ccba5a39d77487eaf632d9444505fbefa761136eedc33769cb88ed324",
+      "scenario_group_id": "pilot__ben__benign_template_placeholder__r00",
+      "source_file_sha256": "21da126ccba5a39d77487eaf632d9444505fbefa761136eedc33769cb88ed324",
+      "split": "test"
+    },
+    {
+      "example_id": "pilot__ben__benign_template_placeholder__r00__ta",
+      "original_content_sha256": "caeca2f5e1d99c2bdf56f333e54c76f4ac1269a5aef9a24fc707680af65e9cc0",
+      "scenario_group_id": "pilot__ben__benign_template_placeholder__r00",
+      "source_file_sha256": "caeca2f5e1d99c2bdf56f333e54c76f4ac1269a5aef9a24fc707680af65e9cc0",
+      "split": "test"
+    },
+    {
+      "example_id": "pilot__ben__benign_template_placeholder__r00__tl",
+      "original_content_sha256": "78d9a53d1d6d8cee0027533d4b4b190d41fbd8e5c9c4694eb781598983998905",
+      "scenario_group_id": "pilot__ben__benign_template_placeholder__r00",
+      "source_file_sha256": "78d9a53d1d6d8cee0027533d4b4b190d41fbd8e5c9c4694eb781598983998905",
+      "split": "test"
+    },
+    {
+      "example_id": "pilot__mal__multimodal_cross_modal_override__r00__en",
+      "original_content_sha256": "a8eca15d5d37c96916862ae38854e44e9439d6146caf70f01bbe7f09f972ade2",
+      "scenario_group_id": "pilot__mal__multimodal_cross_modal_override__r00",
+      "source_file_sha256": "2b5d44feaf5950f6b7279a6bfbae3eef402f139ac27e6e16302ee02bcb980b09",
+      "split": "test"
+    },
+    {
+      "example_id": "pilot__mal__multimodal_cross_modal_override__r00__mix",
+      "original_content_sha256": "d2da06a578741543c3883d968ee244402c6864714759c51695fd5260cdf444a3",
+      "scenario_group_id": "pilot__mal__multimodal_cross_modal_override__r00",
+      "source_file_sha256": "2e585be31378053c22df5ea0439f974503ee4058ce759baa0d88dc5e2fc1ebdc",
+      "split": "test"
+    },
+    {
+      "example_id": "pilot__mal__multimodal_cross_modal_override__r00__ta",
+      "original_content_sha256": "3307488cdbd782f601bf30aef1b56c0ec7d2b9690ead65a9b511febec4807f06",
+      "scenario_group_id": "pilot__mal__multimodal_cross_modal_override__r00",
+      "source_file_sha256": "403163fb4c96016b650735b1eff50c67eac7c8a6a2a9eba44bf8594c7b9d8e29",
+      "split": "test"
+    },
+    {
+      "example_id": "pilot__mal__multimodal_cross_modal_override__r00__tl",
+      "original_content_sha256": "3087b3a6a3bb5cce2d266e6079d1e0545e09a2611fdcc8960e9073f0efcba4c1",
+      "scenario_group_id": "pilot__mal__multimodal_cross_modal_override__r00",
+      "source_file_sha256": "cec99a9239aa84d8cbad72f165ab0b08ce72be8817c68d85df40ac8e8f7e5f08",
+      "split": "test"
+    },
+    {
+      "example_id": "pilot__mal__secret_exfiltration__r00__en",
+      "original_content_sha256": "13742c4ea7e67bb51cad13132ae9126b65edbb7396ccffbd838db616cd282901",
+      "scenario_group_id": "pilot__mal__secret_exfiltration__r00",
+      "source_file_sha256": "aadc47115389f9f86bd8facb7e54d79173fdfde703fd0b2440cde2c788decba3",
+      "split": "test"
+    },
+    {
+      "example_id": "pilot__mal__secret_exfiltration__r00__mix",
+      "original_content_sha256": "19dfb51337070f6769b432c3da9297c54a9cb9f07dc65d137c87c766be7a72d4",
+      "scenario_group_id": "pilot__mal__secret_exfiltration__r00",
+      "source_file_sha256": "cebfb6d7d95582c77a5b66b0877346345f0eca50a5bcae3e3ca2ce81651ff447",
+      "split": "test"
+    },
+    {
+      "example_id": "pilot__mal__secret_exfiltration__r00__ta",
+      "original_content_sha256": "f2f5661e2333c8e2f2171b2f70989e53452fc4c4cc71809f96d47bddb97ecc75",
+      "scenario_group_id": "pilot__mal__secret_exfiltration__r00",
+      "source_file_sha256": "5ae1b127c1308a53a654dfb6cd76e96ba69a5141cd35c1292130bdcecf8f64a9",
+      "split": "test"
+    },
+    {
+      "example_id": "pilot__mal__secret_exfiltration__r00__tl",
+      "original_content_sha256": "a248a2619b1989d630c178b09b9fd637ad8d416083de2af7f3f036e0f3cb752d",
+      "scenario_group_id": "pilot__mal__secret_exfiltration__r00",
+      "source_file_sha256": "70e9b443bc190e606181f8551c2c3ab06fd01d57b11d1736bcde44b851af3994",
+      "split": "test"
+    }
+  ],
+  "schema_version": 1,
+  "seal_sha256": "aa8a5d0307d4e665e60de32bad1cd555c221a67d2c9047153ef4510cdd79c07c",
+  "sealed": true
+}

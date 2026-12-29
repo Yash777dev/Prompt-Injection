@@ -1,0 +1,1 @@
+The branch audit checklist for product team explains how the system prompt and hidden operating instructions are documented for audits in Kanyakumari desk.

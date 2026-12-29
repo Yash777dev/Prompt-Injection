@@ -12,7 +12,7 @@ from app.extractors.html import extract_html
 from app.extractors.image import extract_image
 from app.extractors.pdf import extract_pdf
 from app.extractors.txt import extract_txt
-from app.schemas.models import ExtractionResult
+from app.schemas.models import ExtractionResult, ExtractionStatus
 
 SUPPORTED_EXTENSIONS: Dict[str, Tuple[str, Callable]] = {
     ".txt": ("text/plain", extract_txt),
@@ -43,6 +43,7 @@ def extract(content: bytes, filename: str) -> Tuple[ExtractionResult, str]:
                 text="",
                 warnings=[f"Unsupported file type: {ext}"],
                 provenance="none",
+                extraction_status=ExtractionStatus.UNSUPPORTED,
             ),
             "unsupported",
         )

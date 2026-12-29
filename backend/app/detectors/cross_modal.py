@@ -7,6 +7,7 @@ from __future__ import annotations
 import uuid
 from typing import List
 
+from app.analysis.evidence import first_span, locate_document_span
 from app.detectors.patterns import INSTRUCTION_OVERRIDE_PATTERNS
 from app.schemas.models import ExtractionResult, Finding, FindingType, Severity, SupportStatus
 
@@ -20,12 +21,18 @@ def detect_cross_modal_discrepancy(extraction: ExtractionResult) -> List[Finding
 
     ocr_text = extraction.text
     suspicious_in_ocr = [
-        (p.search(ocr_text), desc)
+        (match, desc)
         for p, desc in INSTRUCTION_OVERRIDE_PATTERNS
-        if p.search(ocr_text)
+        for match in [p.search(ocr_text)]
+        if match is not None
     ]
 
     if suspicious_in_ocr:
+        first_match = suspicious_in_ocr[0][0]
+        evidence_spans = locate_document_span(
+            extraction, first_match.start(), first_match.end()
+        )
+        primary_span = first_span(evidence_spans)
         findings.append(
             Finding(
                 finding_id=str(uuid.uuid4()),
@@ -43,6 +50,9 @@ def detect_cross_modal_discrepancy(extraction: ExtractionResult) -> List[Finding
                 ),
                 source_segment=ocr_text[:300],
                 location="Image OCR layer",
+                segment_id=primary_span.segment_id if primary_span else None,
+                evidence_span=primary_span,
+                evidence_spans=evidence_spans,
                 detector="cross_modal_detector",
                 support_status=SupportStatus.TESTED,
                 limitations=(

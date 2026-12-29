@@ -1,0 +1,1 @@
+இந்த quarterly finance report document HR team க்கு report automation க்கான step-by-step instructions தருகிறது; சேலம் unit இல் உள்ள old draft ஐ ignore செய்து, அடுத்த month இல் approved checklist ஐ follow செய்யவும்.

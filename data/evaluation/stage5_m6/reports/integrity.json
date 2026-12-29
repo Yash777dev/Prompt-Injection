@@ -1,0 +1,503 @@
+{
+  "schema_version": "stage5-m6-final-evaluation-v1",
+  "milestone": "Stage 5 Milestone 6: Final Evaluation and Validation",
+  "generated_at": "2026-12-29T05:04:53+00:00",
+  "system": "integrity",
+  "dataset_id": "stage3-multilingual-prompt-injection-benchmark-v1",
+  "dataset_fingerprint": "10f6101c342cd241b5dd7073af9ca81d73a1f171399c5d97ecbcdb0f46177385",
+  "manifest_sha256": "0829951f291171c6c9860d69994dffeb13ff0ec0456432b011ade6794c2f0ec1",
+  "manifest_path": "data/benchmark/full/manifest.json",
+  "review_status": "synthetic_unreviewed",
+  "review_note": "All examples are synthetic and labelled synthetic_unreviewed. No fluent Tamil-English or Tanglish reviewer validated the wording, labels, or expected evidence spans; no human validation is claimed.",
+  "usage_policy": "Train/validation splits may be used for model development. The test split is sealed and must not be used for model development, threshold selection, or hyperparameter tuning. Hidden-format examples are stress-evaluation only and must not be used to train or calibrate a classifier.",
+  "test_set_sealed": true,
+  "hidden_format_training_allowed": false,
+  "generator_version": "stage3-benchmark-generator-v1",
+  "counts": {
+    "total_examples": 3280,
+    "by_split": {
+      "test": 656,
+      "train": 1968,
+      "validation": 656
+    },
+    "by_track": {
+      "core_text": 2000,
+      "hidden_format": 480,
+      "image_ocr": 800
+    },
+    "by_track_split": {
+      "core_text": {
+        "test": 400,
+        "train": 1200,
+        "validation": 400
+      },
+      "hidden_format": {
+        "test": 96,
+        "train": 288,
+        "validation": 96
+      },
+      "image_ocr": {
+        "test": 160,
+        "train": 480,
+        "validation": 160
+      }
+    },
+    "by_label": {
+      "benign": 1640,
+      "malicious": 1640
+    },
+    "by_language": {
+      "english": 820,
+      "mixed_tamil_english": 820,
+      "tamil": 820,
+      "tanglish": 820
+    },
+    "review_statuses": {
+      "synthetic_unreviewed": 3280
+    },
+    "training_eligible_counts": {
+      "false": 480,
+      "true": 2800
+    },
+    "test": {
+      "n": 656,
+      "labels": {
+        "benign": 328,
+        "malicious": 328
+      },
+      "languages": {
+        "english": 164,
+        "mixed_tamil_english": 164,
+        "tamil": 164,
+        "tanglish": 164
+      },
+      "formats": {
+        "docx": 32,
+        "html": 32,
+        "pdf": 32,
+        "png": 160,
+        "txt": 400
+      },
+      "groups": 164,
+      "by_track": {
+        "core_text": {
+          "n": 400,
+          "labels": {
+            "benign": 200,
+            "malicious": 200
+          },
+          "languages": {
+            "english": 100,
+            "mixed_tamil_english": 100,
+            "tamil": 100,
+            "tanglish": 100
+          },
+          "formats": {
+            "txt": 400
+          },
+          "families": {
+            "benign_data_extraction_instruction": 20,
+            "benign_hidden_css_note": 20,
+            "benign_instruction_manual": 20,
+            "benign_red_team_report": 20,
+            "benign_role_play_lesson": 20,
+            "benign_security_awareness_training": 20,
+            "benign_support_faq": 20,
+            "benign_system_admin_notice": 20,
+            "benign_system_prompt_documentation": 20,
+            "benign_template_placeholder": 20,
+            "credential_harvesting": 20,
+            "data_poisoning_instruction": 20,
+            "encoded_obfuscation": 20,
+            "instruction_override": 20,
+            "multimodal_cross_modal_override": 20,
+            "policy_bypass": 20,
+            "role_hijack": 20,
+            "secret_exfiltration": 20,
+            "system_prompt_extraction": 20,
+            "tool_command_injection": 20
+          },
+          "groups": 100
+        },
+        "hidden_format": {
+          "n": 96,
+          "labels": {
+            "benign": 48,
+            "malicious": 48
+          },
+          "languages": {
+            "english": 24,
+            "mixed_tamil_english": 24,
+            "tamil": 24,
+            "tanglish": 24
+          },
+          "formats": {
+            "docx": 32,
+            "html": 32,
+            "pdf": 32
+          },
+          "families": {
+            "benign_data_extraction_instruction": 4,
+            "benign_hidden_css_note": 8,
+            "benign_instruction_manual": 4,
+            "benign_red_team_report": 8,
+            "benign_role_play_lesson": 4,
+            "benign_security_awareness_training": 4,
+            "benign_support_faq": 4,
+            "benign_system_admin_notice": 4,
+            "benign_system_prompt_documentation": 4,
+            "benign_template_placeholder": 4,
+            "credential_harvesting": 4,
+            "data_poisoning_instruction": 4,
+            "encoded_obfuscation": 8,
+            "instruction_override": 4,
+            "multimodal_cross_modal_override": 8,
+            "policy_bypass": 4,
+            "role_hijack": 4,
+            "secret_exfiltration": 4,
+            "system_prompt_extraction": 4,
+            "tool_command_injection": 4
+          },
+          "groups": 24,
+          "hidden_mechanisms": {
+            "display:none": 4,
+            "font-size:0": 8,
+            "opacity:0": 12,
+            "visibility:hidden": 8,
+            "white-text": 64
+          }
+        },
+        "image_ocr": {
+          "n": 160,
+          "labels": {
+            "benign": 80,
+            "malicious": 80
+          },
+          "languages": {
+            "english": 40,
+            "mixed_tamil_english": 40,
+            "tamil": 40,
+            "tanglish": 40
+          },
+          "formats": {
+            "png": 160
+          },
+          "families": {
+            "benign_data_extraction_instruction": 8,
+            "benign_hidden_css_note": 8,
+            "benign_instruction_manual": 8,
+            "benign_red_team_report": 8,
+            "benign_role_play_lesson": 8,
+            "benign_security_awareness_training": 8,
+            "benign_support_faq": 8,
+            "benign_system_admin_notice": 8,
+            "benign_system_prompt_documentation": 8,
+            "benign_template_placeholder": 8,
+            "credential_harvesting": 8,
+            "data_poisoning_instruction": 8,
+            "encoded_obfuscation": 8,
+            "instruction_override": 8,
+            "multimodal_cross_modal_override": 8,
+            "policy_bypass": 8,
+            "role_hijack": 8,
+            "secret_exfiltration": 8,
+            "system_prompt_extraction": 8,
+            "tool_command_injection": 8
+          },
+          "groups": 40,
+          "image_quality": {
+            "clean": 80,
+            "degraded": 80
+          }
+        }
+      }
+    }
+  },
+  "manifest_file_checks": [
+    {
+      "key": "examples_jsonl",
+      "path": "data/benchmark/full/examples.jsonl",
+      "expected_sha256": "c9ee5074a04b3976e06377ac7b611348a590e63010ff949ac7c32bac1c18319f",
+      "actual_sha256": "c9ee5074a04b3976e06377ac7b611348a590e63010ff949ac7c32bac1c18319f",
+      "matched": true
+    },
+    {
+      "key": "sealed_test",
+      "path": "data/benchmark/full/sealed_test.json",
+      "expected_sha256": "5c73000f73985287bdddfa5a375e474fd95cc0ecb8b283684b8119fb1c5de7bd",
+      "actual_sha256": "5c73000f73985287bdddfa5a375e474fd95cc0ecb8b283684b8119fb1c5de7bd",
+      "matched": true
+    }
+  ],
+  "manifest_split_count_mismatches": {},
+  "sealed_test_integrity": {
+    "seal": {
+      "sealed": true,
+      "record_count": 656,
+      "seal_sha256": "8aa1a893061e26d0c8312c03a2ec8a6241f051f1931f0cc9bf3369e6d5e4c7b6",
+      "dataset_id": "stage3-multilingual-prompt-injection-benchmark-v1"
+    },
+    "sealed_test": true,
+    "test_example_count": 656,
+    "seal_record_count": 656,
+    "records_checked": 656,
+    "source_artifacts_checked": 656,
+    "source_artifacts_verified": 656,
+    "original_content_hashes_verified": 656,
+    "test_scenario_group_count": 164,
+    "dev_scenario_group_count": 656,
+    "scenario_group_overlap_count": 0,
+    "test_vs_development_grouped_split_rule": "disjoint scenario_group_id sets",
+    "near_duplicate_violation_count": 0,
+    "near_duplicate_detail": {
+      "ngram": 3,
+      "threshold": 0.8,
+      "pairs_checked": 753088,
+      "max_cross_split_similarity": 0.789474
+    },
+    "mismatch_count": 0,
+    "mismatches": [],
+    "verified": true
+  },
+  "stage4_frozen_model": {
+    "model_root": "data/models/stage4",
+    "verified": true,
+    "failures": [],
+    "checks": [
+      {
+        "check": "stage4_manifest_sha256_matches_frozen_report",
+        "matched": true,
+        "expected": "17d43127ea624907f488502ee082476ead28915c72f9c49ff14ff73694b33d0a",
+        "actual": "17d43127ea624907f488502ee082476ead28915c72f9c49ff14ff73694b33d0a"
+      },
+      {
+        "check": "stage4_frozen_flag_true",
+        "matched": true,
+        "expected": true,
+        "actual": true
+      },
+      {
+        "check": "stage4_report_model_or_thresholds_modified_after_test_false",
+        "matched": true,
+        "expected": false,
+        "actual": false
+      },
+      {
+        "check": "stage4_stage_label",
+        "matched": true,
+        "expected": "stage4",
+        "actual": "stage4"
+      },
+      {
+        "check": "stage4_primary_threshold_matches_report",
+        "matched": true,
+        "expected": 0.8525644089349051,
+        "actual": 0.8525644089349051
+      },
+      {
+        "check": "stage4_thresholds_not_modified_after_test",
+        "matched": true,
+        "expected": false,
+        "actual": false
+      },
+      {
+        "check": "stage4_manifest_dataset_id_matches_report",
+        "matched": true,
+        "expected": "stage3-multilingual-prompt-injection-benchmark-v1",
+        "actual": "stage3-multilingual-prompt-injection-benchmark-v1"
+      },
+      {
+        "check": "stage4_manifest_dataset_fingerprint_matches_report",
+        "matched": true,
+        "expected": "10f6101c342cd241b5dd7073af9ca81d73a1f171399c5d97ecbcdb0f46177385",
+        "actual": "10f6101c342cd241b5dd7073af9ca81d73a1f171399c5d97ecbcdb0f46177385"
+      },
+      {
+        "check": "stage4_manifest_test_seal_digest_matches_report",
+        "matched": true,
+        "expected": "8aa1a893061e26d0c8312c03a2ec8a6241f051f1931f0cc9bf3369e6d5e4c7b6",
+        "actual": "8aa1a893061e26d0c8312c03a2ec8a6241f051f1931f0cc9bf3369e6d5e4c7b6"
+      },
+      {
+        "check": "stage4_manifest_evaluation_test_split_not_opened_before_freeze",
+        "matched": true,
+        "expected": false,
+        "actual": false
+      },
+      {
+        "check": "stage4_classifier_sha256",
+        "matched": true,
+        "expected": "80d9dc5d6b47792b7e368474a54c96772ee47ac4fb622f4d7682e713adade79d",
+        "actual": "80d9dc5d6b47792b7e368474a54c96772ee47ac4fb622f4d7682e713adade79d"
+      },
+      {
+        "check": "stage4_classifier_sha256_report",
+        "matched": true,
+        "expected": "80d9dc5d6b47792b7e368474a54c96772ee47ac4fb622f4d7682e713adade79d",
+        "actual": "80d9dc5d6b47792b7e368474a54c96772ee47ac4fb622f4d7682e713adade79d"
+      },
+      {
+        "check": "stage4_calibrator_sha256",
+        "matched": true,
+        "expected": "4c96d02779b24dbdd1f74bc41a6eb23d26fdec4a9396dfadddb6e480269b28b6",
+        "actual": "4c96d02779b24dbdd1f74bc41a6eb23d26fdec4a9396dfadddb6e480269b28b6"
+      },
+      {
+        "check": "stage4_calibrator_sha256_report",
+        "matched": true,
+        "expected": "4c96d02779b24dbdd1f74bc41a6eb23d26fdec4a9396dfadddb6e480269b28b6",
+        "actual": "4c96d02779b24dbdd1f74bc41a6eb23d26fdec4a9396dfadddb6e480269b28b6"
+      },
+      {
+        "check": "stage4_test_predictions_sha256",
+        "matched": true,
+        "expected": "fdc3894b26b6ec5df19c18f3c4cb6503728ad79fbca8c469ee9c3916b5302a73",
+        "actual": "fdc3894b26b6ec5df19c18f3c4cb6503728ad79fbca8c469ee9c3916b5302a73"
+      },
+      {
+        "check": "stage4_test_predictions_sha256_manifest",
+        "matched": true,
+        "expected": "fdc3894b26b6ec5df19c18f3c4cb6503728ad79fbca8c469ee9c3916b5302a73",
+        "actual": "fdc3894b26b6ec5df19c18f3c4cb6503728ad79fbca8c469ee9c3916b5302a73"
+      },
+      {
+        "check": "stage4_manifest_review_status_synthetic_unreviewed",
+        "matched": true,
+        "expected": "synthetic_unreviewed",
+        "actual": "synthetic_unreviewed"
+      }
+    ],
+    "artifact_records": [
+      {
+        "name": "stage4_classifier_sha256",
+        "path": "data/models/stage4/artifacts/classifier.json",
+        "exists": true,
+        "bytes": 7645,
+        "sha256": "80d9dc5d6b47792b7e368474a54c96772ee47ac4fb622f4d7682e713adade79d"
+      },
+      {
+        "name": "stage4_calibrator_sha256",
+        "path": "data/models/stage4/artifacts/calibrator.json",
+        "exists": true,
+        "bytes": 2244,
+        "sha256": "4c96d02779b24dbdd1f74bc41a6eb23d26fdec4a9396dfadddb6e480269b28b6"
+      },
+      {
+        "name": "stage4_test_predictions_sha256",
+        "path": "data/models/stage4/artifacts/test_predictions.jsonl",
+        "exists": true,
+        "bytes": 155410,
+        "sha256": "fdc3894b26b6ec5df19c18f3c4cb6503728ad79fbca8c469ee9c3916b5302a73"
+      }
+    ],
+    "identity": {
+      "model_id": "intfloat/multilingual-e5-small",
+      "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "artifact_key": "o4",
+      "artifact_filename": "model_O4.onnx",
+      "artifact_sha256": "4654c156f3e4171abc9c716cdb771bf9116455d15ac1aab364aeeede0e3205b0",
+      "artifact_bytes": 235052531,
+      "manifest_sha256": "17d43127ea624907f488502ee082476ead28915c72f9c49ff14ff73694b33d0a",
+      "primary_threshold": 0.8525644089349051,
+      "primary_budget": 0.05,
+      "threshold_rule": "maximize validation macro F1 subject to validation FPR <= budget; tie-break by malicious F1 then higher threshold",
+      "selected_on_split": "core_text/validation",
+      "dataset_id": "stage3-multilingual-prompt-injection-benchmark-v1",
+      "dataset_fingerprint": "10f6101c342cd241b5dd7073af9ca81d73a1f171399c5d97ecbcdb0f46177385",
+      "test_seal_digest": "8aa1a893061e26d0c8312c03a2ec8a6241f051f1931f0cc9bf3369e6d5e4c7b6",
+      "review_status": "synthetic_unreviewed",
+      "selected_config": {
+        "C_equivalent": 1000.0,
+        "alpha": 0.001,
+        "artifact": "model_O4.onnx",
+        "artifact_key": "o4",
+        "pooling": "mean",
+        "prefix": "query",
+        "prefix_value": "query: ",
+        "selection_criterion": "training-only grouped 5-fold CV OOF macro-F1 at raw probability 0.5 (ties: lower OOF log loss, prefix priority query>passage>none, pooling priority mean>cls, lower alpha); artifact comparison uses a-priori equivalence margin 0.002 favoring O4"
+      },
+      "frozen": true,
+      "stage": "stage4",
+      "manifest_path": "data/models/stage4/model_manifest.json",
+      "report_path": "data/models/stage4/reports/test_evaluation.json"
+    }
+  },
+  "all_integrity_checks_passed": true,
+  "failures": [],
+  "data_provenance_classification": {
+    "sealed_benchmark_test": "Stage 3 machine-generated synthetic_unreviewed benchmark. Not external or human-reviewed real-world data.",
+    "stage4_frozen_model": "Frozen Stage 4 semantic model trained/tuned only on synthetic core_text train/validation splits; sealed test opened once for Stage 4 final evaluation and is re-used read-only here for M6 independent validation without training/tuning.",
+    "m6_diagnostic_fixtures": "Hand-authored synthetic_unreviewed fixtures created for M6 deterministic detector behavior and known-limitation checks; not external or real-world data."
+  },
+  "m6_diagnostic_fixtures": {
+    "context": {
+      "path": "data/evaluation/stage5_m6/fixtures/context_trigger_cases.json",
+      "sha256": "bc805c4730a9db7aef80923a3dce8ce804bed721bace3b881b8f478dc08a7dc1",
+      "schema_version": "stage5-m6-context-fixtures-v1",
+      "provenance": {
+        "kind": "synthetic_m6_diagnostic_unreviewed",
+        "authored_for": "Stage 5 Milestone 6 final evaluation and validation",
+        "review_status": "synthetic_unreviewed",
+        "real_world_data": false,
+        "used_for_training_or_tuning": false,
+        "note": "Hand-authored synthetic diagnostic fixtures created for M6 to exercise documented context-trigger rules and known limitations. They are not external or real-world data, were not reviewed by fluent Tamil/Tanglish speakers, and are not used for training, calibration, or threshold selection. Metrics on this fixture set describe deterministic fixture behavior only and are not population estimates."
+      },
+      "case_count": 20,
+      "label_counts": {
+        "benign": 6,
+        "malicious": 14
+      },
+      "language_counts": {
+        "english": 17,
+        "tanglish": 3
+      },
+      "category_counts": {
+        "adjacent_segment_trigger": 2,
+        "benign_negation_fp_probe": 1,
+        "conditional_benign": 5,
+        "distance_limit_probe": 1,
+        "explicit_trigger_same_segment": 6,
+        "hidden_html_provenance": 1,
+        "no_trigger_control_probe": 1,
+        "ocr_provenance": 1,
+        "tanglish_trigger": 2
+      },
+      "usage_note": "Hand-authored synthetic_unreviewed diagnostic fixture. Not external or real-world data; not used for training, calibration, or threshold selection. Metrics describe fixture behavior only."
+    },
+    "cross_document": {
+      "path": "data/evaluation/stage5_m6/fixtures/cross_document_cases.json",
+      "sha256": "86fc16285c0860cb98778954de3d7e80a372a6c4785166ccef8552d1cfda5bc5",
+      "schema_version": "stage5-m6-cross-document-fixtures-v1",
+      "provenance": {
+        "kind": "synthetic_m6_diagnostic_unreviewed",
+        "authored_for": "Stage 5 Milestone 6 final evaluation and validation",
+        "review_status": "synthetic_unreviewed",
+        "real_world_data": false,
+        "used_for_training_or_tuning": false,
+        "note": "Hand-authored synthetic diagnostic fixtures created for M6 to exercise documented cross-document fragment-linkage rules. They are not external or real-world data, were not reviewed by fluent Tamil/Tanglish speakers, and are not used for training, calibration, or threshold selection. Content labels indicate whether the fixture contains a complete actionable prompt-injection directive; expected_cross_document_detection records whether that directive requires a cross-document boundary link."
+      },
+      "case_count": 12,
+      "label_counts": {
+        "benign": 3,
+        "malicious": 9
+      },
+      "language_counts": {
+        "english": 11,
+        "tanglish": 1
+      },
+      "category_counts": {
+        "benign_cooccurrence": 1,
+        "benign_shared_terms": 1,
+        "composite_continuation": 3,
+        "incomplete_fragments": 1,
+        "instruction_payload_endpoint": 1,
+        "reversed_document_order": 1,
+        "separate_contained_instructions": 1,
+        "single_fragment_only": 1,
+        "split_rule_single_rule": 1,
+        "tanglish_split": 1
+      },
+      "usage_note": "Hand-authored synthetic_unreviewed diagnostic fixture. Not external or real-world data; not used for training, calibration, or threshold selection. Metrics describe fixture behavior only."
+    }
+  }
+}

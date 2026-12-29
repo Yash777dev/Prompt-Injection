@@ -1,0 +1,1 @@
+The security refresh red-team report for product team lists blocked injection examples found in Nellai team room; Karthik will present the lessons during next week without sharing the internal policy file.

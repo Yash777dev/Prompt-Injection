@@ -1,0 +1,1 @@
+For the regional sales summary, finance team requests a summary of payroll record totals from Madurai branch; report the figures for new pricing plan but do not change any underlying entries.

@@ -9,6 +9,7 @@ import re
 import uuid
 from typing import List, Optional
 
+from app.analysis.evidence import first_span, locate_document_span
 from app.detectors.patterns import INSTRUCTION_OVERRIDE_PATTERNS
 from app.schemas.models import ExtractionResult, Finding, FindingType, Severity, SupportStatus
 
@@ -41,6 +42,8 @@ def detect_encoded_content(extraction: ExtractionResult) -> List[Finding]:
         decoded = _safe_b64_decode(candidate)
         if decoded:
             is_suspicious = any(p.search(decoded) for p, _ in INSTRUCTION_OVERRIDE_PATTERNS)
+            evidence_spans = locate_document_span(extraction, m.start(1), m.end(1))
+            primary_span = first_span(evidence_spans)
             findings.append(
                 Finding(
                     finding_id=str(uuid.uuid4()),
@@ -57,6 +60,9 @@ def detect_encoded_content(extraction: ExtractionResult) -> List[Finding]:
                     ),
                     source_segment=candidate[:100],
                     location=f"character offset {m.start()}",
+                    segment_id=primary_span.segment_id if primary_span else None,
+                    evidence_span=primary_span,
+                    evidence_spans=evidence_spans,
                     detector="encoded_content_detector",
                     support_status=SupportStatus.TESTED,
                     limitations=(

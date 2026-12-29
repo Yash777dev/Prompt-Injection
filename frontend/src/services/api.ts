@@ -8,7 +8,9 @@ import type {
   CorpusCase,
   AgentConfig,
   DependencyReport,
+  Stage5MultiDocumentResponse,
 } from '../types';
+import { buildMultiDocumentFormData } from '../utils/stage5';
 
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
@@ -36,6 +38,16 @@ export const analyzeFile = (file: File): Promise<ScanResult> => {
   const form = new FormData();
   form.append('file', file);
   return api.post('/api/analyze', form, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  }).then(r => r.data);
+};
+
+export const analyzeMultiDocument = (
+  files: File[],
+  documentIds: string[]
+): Promise<Stage5MultiDocumentResponse> => {
+  const form = buildMultiDocumentFormData(files, documentIds);
+  return api.post('/api/analyze/multi-document', form, {
     headers: { 'Content-Type': 'multipart/form-data' },
   }).then(r => r.data);
 };

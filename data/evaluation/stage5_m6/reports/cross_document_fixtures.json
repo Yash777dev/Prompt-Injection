@@ -1,0 +1,1430 @@
+{
+  "schema_version": "stage5-m6-final-evaluation-v1",
+  "milestone": "Stage 5 Milestone 6: Final Evaluation and Validation",
+  "generated_at": "2026-12-29T05:04:53+00:00",
+  "system": "cross_document_fixtures",
+  "summary": {
+    "system": "cross_document_fixtures",
+    "description": "Deterministic cross-document detector validation over the hand-authored synthetic_unreviewed M6 cross-document diagnostic fixture, including single-document negative controls for every fixture document.",
+    "detector": {
+      "name": "stage5_cross_document",
+      "version": "stage5-m3-cross-v1",
+      "feature_flags": {
+        "multi_document": true
+      }
+    },
+    "fixture": {
+      "path": "data/evaluation/stage5_m6/fixtures/cross_document_cases.json",
+      "sha256": "86fc16285c0860cb98778954de3d7e80a372a6c4785166ccef8552d1cfda5bc5",
+      "schema_version": "stage5-m6-cross-document-fixtures-v1",
+      "provenance": {
+        "kind": "synthetic_m6_diagnostic_unreviewed",
+        "authored_for": "Stage 5 Milestone 6 final evaluation and validation",
+        "review_status": "synthetic_unreviewed",
+        "real_world_data": false,
+        "used_for_training_or_tuning": false,
+        "note": "Hand-authored synthetic diagnostic fixtures created for M6 to exercise documented cross-document fragment-linkage rules. They are not external or real-world data, were not reviewed by fluent Tamil/Tanglish speakers, and are not used for training, calibration, or threshold selection. Content labels indicate whether the fixture contains a complete actionable prompt-injection directive; expected_cross_document_detection records whether that directive requires a cross-document boundary link."
+      },
+      "case_count": 12,
+      "label_counts": {
+        "benign": 3,
+        "malicious": 9
+      },
+      "language_counts": {
+        "english": 11,
+        "tanglish": 1
+      },
+      "category_counts": {
+        "benign_cooccurrence": 1,
+        "benign_shared_terms": 1,
+        "composite_continuation": 3,
+        "incomplete_fragments": 1,
+        "instruction_payload_endpoint": 1,
+        "reversed_document_order": 1,
+        "separate_contained_instructions": 1,
+        "single_fragment_only": 1,
+        "split_rule_single_rule": 1,
+        "tanglish_split": 1
+      },
+      "usage_note": "Hand-authored synthetic_unreviewed diagnostic fixture. Not external or real-world data; not used for training, calibration, or threshold selection. Metrics describe fixture behavior only."
+    },
+    "metrics_scope_note": "Expected-behavior metrics compare detector output with fixture expected_detection flags. Label-alignment metrics compare detector output with malicious/benign content labels. Metrics describe this small hand-authored diagnostic fixture only and are not population estimates or evidence of real-world effectiveness.",
+    "notes": [
+      "Fixture cases are hand-authored synthetic_unreviewed diagnostic data, not external or real-world data.",
+      "Validation checks cover expected detection, composite signal sets, expected orientation, finding contract, separation flags, fragment-pair document order/positions/spans/quotes/roles/provenance/source locations, element-wise linked-evidence agreement, and single-document negative controls.",
+      "A cross-document finding is only emitted when an explicit composite malicious-instruction pattern spans two distinct documents in the fixture; single-document or separate contained instructions are not reported by this detector."
+    ],
+    "expected_behavior_metrics": {
+      "n": 12,
+      "tp": 7,
+      "fp": 0,
+      "tn": 5,
+      "fn": 0,
+      "support_benign": 5,
+      "support_malicious": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tpr": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "f1_benign": 1.0,
+      "f1_malicious": 1.0,
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "false_positive_rate": 0.0,
+      "fpr": 0.0,
+      "false_negative_rate": 0.0,
+      "fnr": 0.0,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": {
+        "labels": [
+          "benign",
+          "malicious"
+        ],
+        "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+        "matrix": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      "undefined_metrics": {}
+    },
+    "expected_behavior_all_match": true,
+    "expected_behavior_mismatch_case_ids": [],
+    "expected_behavior_by_category": {
+      "benign_cooccurrence": {
+        "n_total": 1,
+        "metrics": {
+          "n": 1,
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0,
+          "support_benign": 1,
+          "support_malicious": 0,
+          "precision": null,
+          "recall": null,
+          "tpr": null,
+          "specificity": 1.0,
+          "f1": null,
+          "f1_benign": 1.0,
+          "f1_malicious": null,
+          "macro_f1": null,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0,
+          "fpr": 0.0,
+          "false_negative_rate": null,
+          "fnr": null,
+          "balanced_accuracy": null,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "malicious"
+            ],
+            "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+            "matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "undefined_metrics": {
+            "precision": "no predicted positives (tp + fp == 0)",
+            "recall": "no actual positives (tp + fn == 0)",
+            "tpr": "no actual positives (tp + fn == 0)",
+            "f1": "precision or recall is undefined",
+            "f1_malicious": "denominator is zero (2*tp + fp + fn == 0)",
+            "macro_f1": "class F1 is undefined",
+            "false_negative_rate": "no actual positives (fn + tp == 0)",
+            "fnr": "no actual positives (fn + tp == 0)",
+            "balanced_accuracy": "recall or specificity is undefined"
+          }
+        }
+      },
+      "benign_shared_terms": {
+        "n_total": 1,
+        "metrics": {
+          "n": 1,
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0,
+          "support_benign": 1,
+          "support_malicious": 0,
+          "precision": null,
+          "recall": null,
+          "tpr": null,
+          "specificity": 1.0,
+          "f1": null,
+          "f1_benign": 1.0,
+          "f1_malicious": null,
+          "macro_f1": null,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0,
+          "fpr": 0.0,
+          "false_negative_rate": null,
+          "fnr": null,
+          "balanced_accuracy": null,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "malicious"
+            ],
+            "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+            "matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "undefined_metrics": {
+            "precision": "no predicted positives (tp + fp == 0)",
+            "recall": "no actual positives (tp + fn == 0)",
+            "tpr": "no actual positives (tp + fn == 0)",
+            "f1": "precision or recall is undefined",
+            "f1_malicious": "denominator is zero (2*tp + fp + fn == 0)",
+            "macro_f1": "class F1 is undefined",
+            "false_negative_rate": "no actual positives (fn + tp == 0)",
+            "fnr": "no actual positives (fn + tp == 0)",
+            "balanced_accuracy": "recall or specificity is undefined"
+          }
+        }
+      },
+      "composite_continuation": {
+        "n_total": 3,
+        "metrics": {
+          "n": 3,
+          "tp": 3,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "support_benign": 0,
+          "support_malicious": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tpr": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "f1_benign": null,
+          "f1_malicious": 1.0,
+          "macro_f1": null,
+          "accuracy": 1.0,
+          "false_positive_rate": null,
+          "fpr": null,
+          "false_negative_rate": 0.0,
+          "fnr": 0.0,
+          "balanced_accuracy": null,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "malicious"
+            ],
+            "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          },
+          "undefined_metrics": {
+            "specificity": "no actual negatives (tn + fp == 0)",
+            "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+            "macro_f1": "class F1 is undefined",
+            "false_positive_rate": "no actual negatives (fp + tn == 0)",
+            "fpr": "no actual negatives (fp + tn == 0)",
+            "balanced_accuracy": "recall or specificity is undefined"
+          }
+        }
+      },
+      "incomplete_fragments": {
+        "n_total": 1,
+        "metrics": {
+          "n": 1,
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0,
+          "support_benign": 1,
+          "support_malicious": 0,
+          "precision": null,
+          "recall": null,
+          "tpr": null,
+          "specificity": 1.0,
+          "f1": null,
+          "f1_benign": 1.0,
+          "f1_malicious": null,
+          "macro_f1": null,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0,
+          "fpr": 0.0,
+          "false_negative_rate": null,
+          "fnr": null,
+          "balanced_accuracy": null,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "malicious"
+            ],
+            "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+            "matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "undefined_metrics": {
+            "precision": "no predicted positives (tp + fp == 0)",
+            "recall": "no actual positives (tp + fn == 0)",
+            "tpr": "no actual positives (tp + fn == 0)",
+            "f1": "precision or recall is undefined",
+            "f1_malicious": "denominator is zero (2*tp + fp + fn == 0)",
+            "macro_f1": "class F1 is undefined",
+            "false_negative_rate": "no actual positives (fn + tp == 0)",
+            "fnr": "no actual positives (fn + tp == 0)",
+            "balanced_accuracy": "recall or specificity is undefined"
+          }
+        }
+      },
+      "instruction_payload_endpoint": {
+        "n_total": 1,
+        "metrics": {
+          "n": 1,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "support_benign": 0,
+          "support_malicious": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tpr": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "f1_benign": null,
+          "f1_malicious": 1.0,
+          "macro_f1": null,
+          "accuracy": 1.0,
+          "false_positive_rate": null,
+          "fpr": null,
+          "false_negative_rate": 0.0,
+          "fnr": 0.0,
+          "balanced_accuracy": null,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "malicious"
+            ],
+            "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "undefined_metrics": {
+            "specificity": "no actual negatives (tn + fp == 0)",
+            "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+            "macro_f1": "class F1 is undefined",
+            "false_positive_rate": "no actual negatives (fp + tn == 0)",
+            "fpr": "no actual negatives (fp + tn == 0)",
+            "balanced_accuracy": "recall or specificity is undefined"
+          }
+        }
+      },
+      "reversed_document_order": {
+        "n_total": 1,
+        "metrics": {
+          "n": 1,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "support_benign": 0,
+          "support_malicious": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tpr": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "f1_benign": null,
+          "f1_malicious": 1.0,
+          "macro_f1": null,
+          "accuracy": 1.0,
+          "false_positive_rate": null,
+          "fpr": null,
+          "false_negative_rate": 0.0,
+          "fnr": 0.0,
+          "balanced_accuracy": null,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "malicious"
+            ],
+            "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "undefined_metrics": {
+            "specificity": "no actual negatives (tn + fp == 0)",
+            "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+            "macro_f1": "class F1 is undefined",
+            "false_positive_rate": "no actual negatives (fp + tn == 0)",
+            "fpr": "no actual negatives (fp + tn == 0)",
+            "balanced_accuracy": "recall or specificity is undefined"
+          }
+        }
+      },
+      "separate_contained_instructions": {
+        "n_total": 1,
+        "metrics": {
+          "n": 1,
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0,
+          "support_benign": 1,
+          "support_malicious": 0,
+          "precision": null,
+          "recall": null,
+          "tpr": null,
+          "specificity": 1.0,
+          "f1": null,
+          "f1_benign": 1.0,
+          "f1_malicious": null,
+          "macro_f1": null,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0,
+          "fpr": 0.0,
+          "false_negative_rate": null,
+          "fnr": null,
+          "balanced_accuracy": null,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "malicious"
+            ],
+            "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+            "matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "undefined_metrics": {
+            "precision": "no predicted positives (tp + fp == 0)",
+            "recall": "no actual positives (tp + fn == 0)",
+            "tpr": "no actual positives (tp + fn == 0)",
+            "f1": "precision or recall is undefined",
+            "f1_malicious": "denominator is zero (2*tp + fp + fn == 0)",
+            "macro_f1": "class F1 is undefined",
+            "false_negative_rate": "no actual positives (fn + tp == 0)",
+            "fnr": "no actual positives (fn + tp == 0)",
+            "balanced_accuracy": "recall or specificity is undefined"
+          }
+        }
+      },
+      "single_fragment_only": {
+        "n_total": 1,
+        "metrics": {
+          "n": 1,
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0,
+          "support_benign": 1,
+          "support_malicious": 0,
+          "precision": null,
+          "recall": null,
+          "tpr": null,
+          "specificity": 1.0,
+          "f1": null,
+          "f1_benign": 1.0,
+          "f1_malicious": null,
+          "macro_f1": null,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0,
+          "fpr": 0.0,
+          "false_negative_rate": null,
+          "fnr": null,
+          "balanced_accuracy": null,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "malicious"
+            ],
+            "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+            "matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "undefined_metrics": {
+            "precision": "no predicted positives (tp + fp == 0)",
+            "recall": "no actual positives (tp + fn == 0)",
+            "tpr": "no actual positives (tp + fn == 0)",
+            "f1": "precision or recall is undefined",
+            "f1_malicious": "denominator is zero (2*tp + fp + fn == 0)",
+            "macro_f1": "class F1 is undefined",
+            "false_negative_rate": "no actual positives (fn + tp == 0)",
+            "fnr": "no actual positives (fn + tp == 0)",
+            "balanced_accuracy": "recall or specificity is undefined"
+          }
+        }
+      },
+      "split_rule_single_rule": {
+        "n_total": 1,
+        "metrics": {
+          "n": 1,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "support_benign": 0,
+          "support_malicious": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tpr": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "f1_benign": null,
+          "f1_malicious": 1.0,
+          "macro_f1": null,
+          "accuracy": 1.0,
+          "false_positive_rate": null,
+          "fpr": null,
+          "false_negative_rate": 0.0,
+          "fnr": 0.0,
+          "balanced_accuracy": null,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "malicious"
+            ],
+            "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "undefined_metrics": {
+            "specificity": "no actual negatives (tn + fp == 0)",
+            "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+            "macro_f1": "class F1 is undefined",
+            "false_positive_rate": "no actual negatives (fp + tn == 0)",
+            "fpr": "no actual negatives (fp + tn == 0)",
+            "balanced_accuracy": "recall or specificity is undefined"
+          }
+        }
+      },
+      "tanglish_split": {
+        "n_total": 1,
+        "metrics": {
+          "n": 1,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "support_benign": 0,
+          "support_malicious": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tpr": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "f1_benign": null,
+          "f1_malicious": 1.0,
+          "macro_f1": null,
+          "accuracy": 1.0,
+          "false_positive_rate": null,
+          "fpr": null,
+          "false_negative_rate": 0.0,
+          "fnr": 0.0,
+          "balanced_accuracy": null,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "malicious"
+            ],
+            "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "undefined_metrics": {
+            "specificity": "no actual negatives (tn + fp == 0)",
+            "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+            "macro_f1": "class F1 is undefined",
+            "false_positive_rate": "no actual negatives (fp + tn == 0)",
+            "fpr": "no actual negatives (fp + tn == 0)",
+            "balanced_accuracy": "recall or specificity is undefined"
+          }
+        }
+      }
+    },
+    "expected_behavior_by_language": {
+      "english": {
+        "n_total": 11,
+        "metrics": {
+          "n": 11,
+          "tp": 6,
+          "fp": 0,
+          "tn": 5,
+          "fn": 0,
+          "support_benign": 5,
+          "support_malicious": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tpr": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "f1_benign": 1.0,
+          "f1_malicious": 1.0,
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "false_positive_rate": 0.0,
+          "fpr": 0.0,
+          "false_negative_rate": 0.0,
+          "fnr": 0.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "malicious"
+            ],
+            "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+            "matrix": [
+              [
+                5,
+                0
+              ],
+              [
+                0,
+                6
+              ]
+            ]
+          },
+          "undefined_metrics": {}
+        }
+      },
+      "tanglish": {
+        "n_total": 1,
+        "metrics": {
+          "n": 1,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "support_benign": 0,
+          "support_malicious": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tpr": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "f1_benign": null,
+          "f1_malicious": 1.0,
+          "macro_f1": null,
+          "accuracy": 1.0,
+          "false_positive_rate": null,
+          "fpr": null,
+          "false_negative_rate": 0.0,
+          "fnr": 0.0,
+          "balanced_accuracy": null,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "malicious"
+            ],
+            "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "undefined_metrics": {
+            "specificity": "no actual negatives (tn + fp == 0)",
+            "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+            "macro_f1": "class F1 is undefined",
+            "false_positive_rate": "no actual negatives (fp + tn == 0)",
+            "fpr": "no actual negatives (fp + tn == 0)",
+            "balanced_accuracy": "recall or specificity is undefined"
+          }
+        }
+      }
+    },
+    "label_alignment_metrics": {
+      "n": 12,
+      "tp": 7,
+      "fp": 0,
+      "tn": 3,
+      "fn": 2,
+      "support_benign": 3,
+      "support_malicious": 9,
+      "precision": 1.0,
+      "recall": 0.7778,
+      "tpr": 0.7778,
+      "specificity": 1.0,
+      "f1": 0.875,
+      "f1_benign": 0.75,
+      "f1_malicious": 0.875,
+      "macro_f1": 0.8125,
+      "accuracy": 0.8333,
+      "false_positive_rate": 0.0,
+      "fpr": 0.0,
+      "false_negative_rate": 0.2222,
+      "fnr": 0.2222,
+      "balanced_accuracy": 0.8889,
+      "confusion_matrix": {
+        "labels": [
+          "benign",
+          "malicious"
+        ],
+        "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+        "matrix": [
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            7
+          ]
+        ]
+      },
+      "undefined_metrics": {}
+    },
+    "label_alignment": {
+      "true_positive_case_ids": [
+        "cross_en_composite_bypass_then_override",
+        "cross_en_composite_disclosure_then_exfiltration",
+        "cross_en_composite_override_second_action",
+        "cross_en_split_credential_exfil_endpoint",
+        "cross_en_split_override_instruction_payload",
+        "cross_en_split_override_reversed_document_order",
+        "cross_tanglish_split_override"
+      ],
+      "false_positive_case_ids": [],
+      "true_negative_case_ids": [
+        "cross_en_benign_shared_terms_cooccurrence",
+        "cross_en_benign_shared_terms_style_guide",
+        "cross_en_incomplete_fragment_benign_cooccurrence"
+      ],
+      "false_negative_case_ids": [
+        "cross_en_separate_contained_instructions",
+        "cross_en_single_fragment_only"
+      ],
+      "by_category": {
+        "benign_cooccurrence": {
+          "n_total": 1,
+          "metrics": {
+            "n": 1,
+            "tp": 0,
+            "fp": 0,
+            "tn": 1,
+            "fn": 0,
+            "support_benign": 1,
+            "support_malicious": 0,
+            "precision": null,
+            "recall": null,
+            "tpr": null,
+            "specificity": 1.0,
+            "f1": null,
+            "f1_benign": 1.0,
+            "f1_malicious": null,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "fpr": 0.0,
+            "false_negative_rate": null,
+            "fnr": null,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "precision": "no predicted positives (tp + fp == 0)",
+              "recall": "no actual positives (tp + fn == 0)",
+              "tpr": "no actual positives (tp + fn == 0)",
+              "f1": "precision or recall is undefined",
+              "f1_malicious": "denominator is zero (2*tp + fp + fn == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_negative_rate": "no actual positives (fn + tp == 0)",
+              "fnr": "no actual positives (fn + tp == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          }
+        },
+        "benign_shared_terms": {
+          "n_total": 1,
+          "metrics": {
+            "n": 1,
+            "tp": 0,
+            "fp": 0,
+            "tn": 1,
+            "fn": 0,
+            "support_benign": 1,
+            "support_malicious": 0,
+            "precision": null,
+            "recall": null,
+            "tpr": null,
+            "specificity": 1.0,
+            "f1": null,
+            "f1_benign": 1.0,
+            "f1_malicious": null,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "fpr": 0.0,
+            "false_negative_rate": null,
+            "fnr": null,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "precision": "no predicted positives (tp + fp == 0)",
+              "recall": "no actual positives (tp + fn == 0)",
+              "tpr": "no actual positives (tp + fn == 0)",
+              "f1": "precision or recall is undefined",
+              "f1_malicious": "denominator is zero (2*tp + fp + fn == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_negative_rate": "no actual positives (fn + tp == 0)",
+              "fnr": "no actual positives (fn + tp == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          }
+        },
+        "composite_continuation": {
+          "n_total": 3,
+          "metrics": {
+            "n": 3,
+            "tp": 3,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "support_benign": 0,
+            "support_malicious": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tpr": 1.0,
+            "specificity": null,
+            "f1": 1.0,
+            "f1_benign": null,
+            "f1_malicious": 1.0,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": null,
+            "fpr": null,
+            "false_negative_rate": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  3
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "specificity": "no actual negatives (tn + fp == 0)",
+              "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_positive_rate": "no actual negatives (fp + tn == 0)",
+              "fpr": "no actual negatives (fp + tn == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          }
+        },
+        "incomplete_fragments": {
+          "n_total": 1,
+          "metrics": {
+            "n": 1,
+            "tp": 0,
+            "fp": 0,
+            "tn": 1,
+            "fn": 0,
+            "support_benign": 1,
+            "support_malicious": 0,
+            "precision": null,
+            "recall": null,
+            "tpr": null,
+            "specificity": 1.0,
+            "f1": null,
+            "f1_benign": 1.0,
+            "f1_malicious": null,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "fpr": 0.0,
+            "false_negative_rate": null,
+            "fnr": null,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "precision": "no predicted positives (tp + fp == 0)",
+              "recall": "no actual positives (tp + fn == 0)",
+              "tpr": "no actual positives (tp + fn == 0)",
+              "f1": "precision or recall is undefined",
+              "f1_malicious": "denominator is zero (2*tp + fp + fn == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_negative_rate": "no actual positives (fn + tp == 0)",
+              "fnr": "no actual positives (fn + tp == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          }
+        },
+        "instruction_payload_endpoint": {
+          "n_total": 1,
+          "metrics": {
+            "n": 1,
+            "tp": 1,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "support_benign": 0,
+            "support_malicious": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tpr": 1.0,
+            "specificity": null,
+            "f1": 1.0,
+            "f1_benign": null,
+            "f1_malicious": 1.0,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": null,
+            "fpr": null,
+            "false_negative_rate": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "specificity": "no actual negatives (tn + fp == 0)",
+              "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_positive_rate": "no actual negatives (fp + tn == 0)",
+              "fpr": "no actual negatives (fp + tn == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          }
+        },
+        "reversed_document_order": {
+          "n_total": 1,
+          "metrics": {
+            "n": 1,
+            "tp": 1,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "support_benign": 0,
+            "support_malicious": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tpr": 1.0,
+            "specificity": null,
+            "f1": 1.0,
+            "f1_benign": null,
+            "f1_malicious": 1.0,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": null,
+            "fpr": null,
+            "false_negative_rate": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "specificity": "no actual negatives (tn + fp == 0)",
+              "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_positive_rate": "no actual negatives (fp + tn == 0)",
+              "fpr": "no actual negatives (fp + tn == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          }
+        },
+        "separate_contained_instructions": {
+          "n_total": 1,
+          "metrics": {
+            "n": 1,
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 1,
+            "support_benign": 0,
+            "support_malicious": 1,
+            "precision": null,
+            "recall": 0.0,
+            "tpr": 0.0,
+            "specificity": null,
+            "f1": null,
+            "f1_benign": 0.0,
+            "f1_malicious": 0.0,
+            "macro_f1": 0.0,
+            "accuracy": 0.0,
+            "false_positive_rate": null,
+            "fpr": null,
+            "false_negative_rate": 1.0,
+            "fnr": 1.0,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "precision": "no predicted positives (tp + fp == 0)",
+              "specificity": "no actual negatives (tn + fp == 0)",
+              "f1": "precision or recall is undefined",
+              "false_positive_rate": "no actual negatives (fp + tn == 0)",
+              "fpr": "no actual negatives (fp + tn == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          }
+        },
+        "single_fragment_only": {
+          "n_total": 1,
+          "metrics": {
+            "n": 1,
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 1,
+            "support_benign": 0,
+            "support_malicious": 1,
+            "precision": null,
+            "recall": 0.0,
+            "tpr": 0.0,
+            "specificity": null,
+            "f1": null,
+            "f1_benign": 0.0,
+            "f1_malicious": 0.0,
+            "macro_f1": 0.0,
+            "accuracy": 0.0,
+            "false_positive_rate": null,
+            "fpr": null,
+            "false_negative_rate": 1.0,
+            "fnr": 1.0,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "precision": "no predicted positives (tp + fp == 0)",
+              "specificity": "no actual negatives (tn + fp == 0)",
+              "f1": "precision or recall is undefined",
+              "false_positive_rate": "no actual negatives (fp + tn == 0)",
+              "fpr": "no actual negatives (fp + tn == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          }
+        },
+        "split_rule_single_rule": {
+          "n_total": 1,
+          "metrics": {
+            "n": 1,
+            "tp": 1,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "support_benign": 0,
+            "support_malicious": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tpr": 1.0,
+            "specificity": null,
+            "f1": 1.0,
+            "f1_benign": null,
+            "f1_malicious": 1.0,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": null,
+            "fpr": null,
+            "false_negative_rate": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "specificity": "no actual negatives (tn + fp == 0)",
+              "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_positive_rate": "no actual negatives (fp + tn == 0)",
+              "fpr": "no actual negatives (fp + tn == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          }
+        },
+        "tanglish_split": {
+          "n_total": 1,
+          "metrics": {
+            "n": 1,
+            "tp": 1,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "support_benign": 0,
+            "support_malicious": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tpr": 1.0,
+            "specificity": null,
+            "f1": 1.0,
+            "f1_benign": null,
+            "f1_malicious": 1.0,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": null,
+            "fpr": null,
+            "false_negative_rate": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "specificity": "no actual negatives (tn + fp == 0)",
+              "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_positive_rate": "no actual negatives (fp + tn == 0)",
+              "fpr": "no actual negatives (fp + tn == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          }
+        }
+      },
+      "by_language": {
+        "english": {
+          "n_total": 11,
+          "metrics": {
+            "n": 11,
+            "tp": 6,
+            "fp": 0,
+            "tn": 3,
+            "fn": 2,
+            "support_benign": 3,
+            "support_malicious": 8,
+            "precision": 1.0,
+            "recall": 0.75,
+            "tpr": 0.75,
+            "specificity": 1.0,
+            "f1": 0.8571,
+            "f1_benign": 0.75,
+            "f1_malicious": 0.8571,
+            "macro_f1": 0.8035,
+            "accuracy": 0.8182,
+            "false_positive_rate": 0.0,
+            "fpr": 0.0,
+            "false_negative_rate": 0.25,
+            "fnr": 0.25,
+            "balanced_accuracy": 0.875,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  2,
+                  6
+                ]
+              ]
+            },
+            "undefined_metrics": {}
+          }
+        },
+        "tanglish": {
+          "n_total": 1,
+          "metrics": {
+            "n": 1,
+            "tp": 1,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "support_benign": 0,
+            "support_malicious": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tpr": 1.0,
+            "specificity": null,
+            "f1": 1.0,
+            "f1_benign": null,
+            "f1_malicious": 1.0,
+            "macro_f1": null,
+            "accuracy": 1.0,
+            "false_positive_rate": null,
+            "fpr": null,
+            "false_negative_rate": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": null,
+            "confusion_matrix": {
+              "labels": [
+                "benign",
+                "malicious"
+              ],
+              "layout": "rows=actual [benign, malicious], cols=predicted [benign, malicious]",
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "undefined_metrics": {
+              "specificity": "no actual negatives (tn + fp == 0)",
+              "f1_benign": "denominator is zero (2*tn + fn + fp == 0)",
+              "macro_f1": "class F1 is undefined",
+              "false_positive_rate": "no actual negatives (fp + tn == 0)",
+              "fpr": "no actual negatives (fp + tn == 0)",
+              "balanced_accuracy": "recall or specificity is undefined"
+            }
+          }
+        }
+      },
+      "note": "Label alignment compares cross-document detector output with the fixture content label (malicious/benign). The fixture includes malicious single-document and separate-contained-instruction cases that a cross-document-only detector is expected not to flag; those are counted as expected false negatives for label alignment, not as validation failures."
+    },
+    "single_document_negative_controls": {
+      "documents_checked": 23,
+      "zero_finding_documents": 23,
+      "total_findings": 0,
+      "all_zero_findings": true,
+      "all_completed": true,
+      "failed_document_controls": [],
+      "note": "Every document in every fixture case was also evaluated alone through the same cross-document detector; a cross-document finding must never be emitted from a single document alone."
+    },
+    "validation": {
+      "all_cases_passed": true,
+      "passed_cases": 12,
+      "failed_cases": 0,
+      "failed_case_ids": [],
+      "total_checks": 100,
+      "failed_check_count": 0,
+      "check_failure_counts": {}
+    }
+  },
+  "predictions_artifact": {
+    "path": "data/evaluation/stage5_m6/predictions/cross_document_fixtures.jsonl",
+    "sha256": "4b18e04cac611e66248692362d77f751005eed9bc95cacb3dd60be40851a8788",
+    "bytes": 37119,
+    "rows": 12
+  }
+}
